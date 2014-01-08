@@ -15,6 +15,7 @@ rake db:seed
 
 ## Database schema
 To understand what I am talking about, first you will need to know what the ACL is and what it's schema is. There is a description and a basic schema in this paper: [Integrating User-Generated Content in the ACL Anthology](http://aclweb.org/anthology//W/W12/W12-3209.pdf)
+
 Of course the current schema is much more complicated and could be found in `db/schema.rb`. Have a look and try to understand how things are connected before diving in.
 
 ## Overview
@@ -35,6 +36,7 @@ codes = ['D', 'E', 'W'] # This is an example
 years = ('00'..'13').to_a + ('65'..'99').to_a
 ```
 Then we send an HTTP request to the anthology server and of it is HTTPOK, that means there is an anthology there and we will seed it using the `load_volume_xml` function.
+
 I think the code itself is self explanatory, so I will just go over some details of REXML. First, to get a lower level tag we use `parent.elements['child']`. To get the tag content, use `parent.elements['child'].text`. We can also get the tag attributes by using `doc.attributes['id']`. A good practice is to always check if a tag exists before accessing it in any way:
 ```
 @paper.address = p.elements['address'].text      if p.elements['address']
@@ -43,6 +45,7 @@ Along with the volume, we are also saving a front matter, which we consider a mo
 
 ## Seeding Venues and Events
 Venue is where an event took place, so Events are basically Venues with a year. The Event model is completely internal and as no meaning to the end user (as they can always select a Venue and a year which will yield an equivalent of a Event).
+
 The seeding itself is completely by hand as we are not provided with any files or whatsoever.
 ```
 Venue.create(acronym: 'ACL', name: 'ACL Annual Meeting', venueid: 'ACL')
