@@ -37,9 +37,9 @@ Here is how the map looks like:
 ```
 As you can see, the mapping is just `"volume anthology_id" => "VENUE_ACRONYM1 VENUE_ACRONYM2"`. If there is more than one joint venue (a joint meeting of 3 venues or more) then separate them with spaces: `"A00-1" => "NAACL ACL ANLP"`. 
 
-You should also note the if an anthology has multiple volumes, you will need to add them one by one, e.g. A00 has 4 volumes so you have to write 4 entries for A00-1, A00-2, A00-3, A00-4. This is for better performance and handling the case if not all volumes in a given anthology belong to the same venue, e.g. A00-1 belongs to NAACL but A00-2 does not... (This happens a lot in the workshops that we will talk about later).
+You should also note the if an anthology has multiple volumes, you will need to add them one by one, e.g. A00 has 4 volumes so you have to write 4 entries for A00-1, A00-2, A00-3, A00-4. This is for better performance and handling the case of volumes in a given anthology belonging to different venues, e.g. A00-1 belongs to NAACL but A00-2 does not... (This happens a lot in the workshops).
 
-(Examples given for easier understanding and are not necessarily correct)
+(Examples are given for easier understanding and are not necessarily correct.)
 
 ## Workshop Events
 Just like the Joint events, we use a hash map `db/ws_map.txt` to map all the workshops. Here is a sample:
