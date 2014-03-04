@@ -49,35 +49,12 @@ Venue is where an event took place, so Events are basically Venues with a year. 
 The seeding itself is completely by hand as we are not provided with any files or whatsoever.
 ```
 Venue.create(acronym: 'ACL', name: 'ACL Annual Meeting', venueid: 'ACL')
-Event.create(venue_id: @acl.id, year: '2013', kind: 'conference')
 ```
+Please go to the (Seeding Venues and Events)[https://github.com/zamakkat/acl/wiki/Seeding-Venues-and-Events] wiki page for a clearer and more updated description.
 
 ## Seeding SIGs
 The method is the same as Volumes, we have a list of SIGs and we check if there is a response from the acl server. If there is, we just use `load_sigs` to extract the SIGs and their relation to the Volumes. Here as of writing, ACL is using the yaml structure to store SIGs. The code is short and self explanatory.
 
-## Seeding individual volumes
-We have also copied all the seeding functions into a rake task so they can be performed one by one without having to reset the whole database. Here are some instructions on how to use these tasks.
-### Ingest single volume
-This is to help you seed only one xml volume. It is useful when a volume has been changed and you want to update it. The data can be pulled both locally or directly from the anthology. 
-To load a local xml file, put in the `local` directory like this: `local/C92.xml`. Then you can run this command (beware that there is no space between C92, the comma and true):
-```
-$ rake import:xml[C92,true]
-```
-To load it from the anthology website, you can just run any of the 2 commands:
-```
-$ rake import:xml[C92,false]
-$ rake import:xml[C92]
-```
-After you ingest a volume, all of the steps below must be run in order to link that volume correctly to Venues, Events, SIGs...
-### Relink and recreate SIG, Venue and Event to Volume mappings
-As stated above, each time a volume changes, you must relink the connections in the database. Each of these commands will issue a SQL query to truncate the respective tables and the mappings with volumes, then it will ingest them again.
-
-```
-$ rake import:sigs
-$ rake import:venues
-$ rake import:events
-```
-Keep in mind that the venues must always be run before the events.
 ## Conclusion
 Although there are constant checks for validation, the seeding process can sometimes get an error and stop. We haven't made any exception catching since we are in full control of the input and process and we think it is much better to crash loudly so we know that there is some problem in the anthology. Overall, we do hope that you find this guide useful and get things running fast in later iterations. We really tried to comment a lot :)
 
