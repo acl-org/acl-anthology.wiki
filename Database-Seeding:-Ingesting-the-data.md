@@ -50,7 +50,7 @@ The seeding itself is completely by hand as we are not provided with any files o
 ```
 Venue.create(acronym: 'ACL', name: 'ACL Annual Meeting', venueid: 'ACL')
 ```
-Please go to the (Seeding Venues and Events)[https://github.com/zamakkat/acl/wiki/Seeding-Venues-and-Events] wiki page for a clearer and more updated description.
+Please go to the [Seeding Venues and Events](https://github.com/zamakkat/acl/wiki/Seeding-Venues-and-Events) wiki page for a clearer and more updated description.
 
 ## Seeding SIGs
 The method is the same as Volumes, we have a list of SIGs and we check if there is a response from the acl server. If there is, we just use `load_sigs` to extract the SIGs and their relation to the Volumes. Here as of writing, ACL is using the yaml structure to store SIGs. The code is short and self explanatory.
