@@ -7,7 +7,11 @@ $ rake export:all_papers
 $ rake export:all_volumes
 $ rake export:all_xmls
 ```
-
+For individual items:
+```
+$ rake export:all_papers[W12-1001]
+$ rake export:all_volumes[W12-10]
+```
 # XML Export
 We allow export of all information in the ACL database to xml files in different formats. This can be used to backup the database or move it to a new webpage. The task can be found in `lib/tasks/xml_export.rake`.
 
