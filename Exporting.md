@@ -19,26 +19,26 @@ The code can be found in `lib/tasks/bib_export.rake` (As of writing, there MAY b
 
 To start the export, this 2 commands should be run FIRST as the other exports rely on them:
 ```
-$ rake export:export_paper_modsxml
-$ rake export:export_volume_modsxml
+$ rake export:paper_modsxml
+$ rake export:volume_modsxml
 ```
 After that, we can run all of the following commands in any order you prefer:
 ```
-$ rake export:export_paper_bib
-$ rake export:export_paper_ris
-$ rake export:export_paper_endf
-$ rake export:export_paper_word
-$ rake export:export_paper_dblp
-$ rake export:export_volume_bib
-$ rake export:export_volume_ris
-$ rake export:export_volume_endf
-$ rake export:export_volume_word
-$ rake export:export_volume_dblp
+$ rake export:paper_bib
+$ rake export:paper_ris
+$ rake export:paper_endf
+$ rake export:paper_word
+$ rake export:paper_dblp
+$ rake export:volume_bib
+$ rake export:volume_ris
+$ rake export:volume_endf
+$ rake export:volume_word
+$ rake export:volume_dblp
 ```
 You can also run all these commands with arguments to export for a specific paper or volume:
 ```
-$ rake export:export_paper_bib['D12-1002']
-$ rake export:export_volume_bib['D12-1']
+$ rake export:paper_bib['D12-1002']
+$ rake export:volume_bib['D12-1']
 ```
 
 # ACM
