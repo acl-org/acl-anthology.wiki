@@ -1,14 +1,25 @@
 # Seeding Venues
-As mentioned in [Seeding 1: Initial database seeding](https://github.com/zamakkat/acl/wiki/Seeding-1:-Initial-database-seeding), the Venues are seeded manually, i.e. they are hard-coded into both the seeding script in `db/seeds.rb` and the import rake task `lib/tasks/xml_import.rake`. To add new Venues, just add this line of code for each venue in the `create_venue` method (remember to edit both the 2 mentioned file to keep them up-to-date)
+The venues are stored in the `db/venues.txt` file. Here is a sample:
 ```
-Venue.create(acronym: 'ACL', name: 'ACL Annual Meeting', venue_type: 'ACL')
+"CL" 		=> "Computational Linguistics Journal:ACL",
+"TACL" 		=> "Transactions of the Association of the Computational Linguistics:ACL",
+"ACL" 		=> "ACL Annual Meeting:ACL",
 ```
+As you can see, the format is "ACRONYM" => "This is the name of the Venue:venue_type". The colon is chosen as it is quite unique but can be changed at any time. You will just need to change it in the text file and in these 2 files: `db/seeds.rb` and `lib/tasks/xml_import.rake`
+
 The acronym must be unique. venue_type is usually 'ACL' or 'Non ACL' but if there are new types you can just change venue_type to anything you want.
 
 When you are done, use one of the 2 methods [Seeding 1](https://github.com/zamakkat/acl/wiki/Seeding-1:-Initial-database-seeding) or [Seeding 2](https://github.com/zamakkat/acl/wiki/Seeding-2:-Individual-elements) to apply the changes. As of writing method 2 is preferred as it is safer (no need to delete the database):
 ```
 $ rake import:venues
 ```
+To show the venue in the home page, open the `app/controllers/home_controller.rb` and find these lines:
+```
+@acronyms_acl = ["CL", "TACL", "ACL", "EACL", "NAACL", "SEMEVAL", "ANLP", "EMNLP", "WS"]
+@acronyms_nonacl = ["COLING", "HLT", "IJCNLP", "LREC", "PACLIC", "ROCLING", "TINLAP", "ALTA", "RANLP", 
+  	"JEP/TALN/RECITAL", "MUC", "TIPSTER"]
+```
+These correspond to the 2 tables on the index page. Add the acronym of the new Venue accordingly.
 
 # Seeding Events
 AFTER the Venues are finished seeding, we can seed the events. There are a 3 levels of adding different volumes to events.
