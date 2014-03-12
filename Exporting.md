@@ -1,5 +1,13 @@
 We allow for the papers and volumes of the anthology be exported to various format for both referencing and importing into different digital libraries. All export functions are under the export namesapce and are called like this: `rake export:function['arguments']`. All output files are found in the `export` folder. Depending on file types, exports will be saved in different sub-directories.
 
+# Master commands
+Warning: as convenient they as are, these will be very slow!!!
+```
+$ rake export:all_papers
+$ rake export:all_volumes
+$ rake export:all_xmls
+```
+
 # XML Export
 We allow export of all information in the ACL database to xml files in different formats. This can be used to backup the database or move it to a new webpage. The task can be found in `lib/tasks/xml_export.rake`.
 
@@ -28,7 +36,6 @@ $ rake export:paper_bib
 $ rake export:paper_ris
 $ rake export:paper_endf
 $ rake export:paper_word
-$ rake export:paper_dblp
 $ rake export:volume_bib
 $ rake export:volume_ris
 $ rake export:volume_endf
