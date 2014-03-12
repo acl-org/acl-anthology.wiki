@@ -37,7 +37,7 @@ $ rake import:xml[false,C92]
 ```
 After you ingest a volume, all of the steps below must be run in order to link that volume correctly to Venues, Events, SIGs...
 
-### Seed SIGs, Venuse and Events
+### Seed SIGs, Venues and Events
 As stated above, each time a volume changes (or the database is recreated), you must relink the connections in the database. Each of these commands will issue a SQL query to truncate the respective tables and the mappings with volumes, then it will ingest them again.
 
 ```
