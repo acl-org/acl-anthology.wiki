@@ -40,11 +40,17 @@ After you ingest a volume, all of the steps below must be run in order to link t
 ### Seed SIGs, Venues and Events
 As stated above, each time a volume changes (or the database is recreated), you must relink the connections in the database. Each of these commands will issue a SQL query to truncate the respective tables and the mappings with volumes, then it will ingest them again.
 
+To import the sigs , we have 2 ways: using the online yaml files from the anthology website or using local files stored in the `import` directory like this `import/sigann.yaml`. The 2 corresponding commands are as follows:
 ```
-$ rake import:sigs
+For online import:
+$ rake import:sigs 
+For local import:
+$ rake import:sigs[true]
+```
+To import the venues and events use these commands. Keep in mind that the venues must always be run before the events. No internet connection is needed to run these commands. You can read more about them [here](https://github.com/zamakkat/acl/wiki/Seeding:-Venues-and-Events)
+```
 $ rake import:venues
 $ rake import:events
 ```
-Keep in mind that the venues must always be run before the events.
 
 After running all of these commands the anthology database should be completed and running (not fully). Continue to index the data and do the exports to make it fully functional.
