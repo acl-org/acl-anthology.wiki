@@ -47,7 +47,7 @@ $ rake import:sigs
 For local import:
 $ rake import:sigs[true]
 ```
-To import the venues and events use these commands. Keep in mind that the venues must always be run before the events. No internet connection is needed to run these commands. You can read more about them [here](https://github.com/zamakkat/acl/wiki/Seeding:-Venues-and-Events)
+To import the venues and events use these commands. Keep in mind that the venues must always be run before the events. No internet connection is needed to run these commands. You can read more about them [here](https://github.com/zamakkat/acl/wiki/Seeding:-Venues-and-Events).
 ```
 $ rake import:venues
 $ rake import:events
