@@ -7,4 +7,5 @@ Automatically runs when ingesting events. Can also be manually expired using thi
 rake cache:expire
 ```
 
-###To select a remote Solr server, change the address in `acl/config/solr.yml`
+###Remote Solr server
+Change the address in `acl/config/solr.yml`
