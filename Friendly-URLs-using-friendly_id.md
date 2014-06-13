@@ -3,7 +3,6 @@
 ## Intro
 I have fixed the URL problem. I am quite sure that for sigs, venues and events it won’t happen. For authors, as you might have noticed, there is also an id after the name, so there are no collisions there either. If you are interested, here is an explanation of why this happened and how I fixed it:
 
-======
 ## friendly_id
 Basically in the database there is a table to store the pretty URLs named friendly_id_slugs, which has these columns: slug(the friendly URL), sluggable_id(id of the model) and sluggable_type(model type). For example Volume with id 1 has a slug first-conference-on-applied-natural-language-processing.
 
@@ -15,8 +14,6 @@ The main function of the friendly_id_slugs table is to store the history of the 
 
 ## Solution
 Well my solution for fixing this was quite simple, I disabled the history mode for SIGs, Venues and Events. I think that these don’t change very often (if not at all) so shouldn’t be a problem. Of course the slugs are still generated each time we do the import.
-
-======
 
 ## Summary
 To summarize, the URL of sigs, venues and events will no longer collide thus there will be no ugly URLs. The author’s URLs have an added id next to their names to avoid collisions. All the changes have been pushed to the server.
