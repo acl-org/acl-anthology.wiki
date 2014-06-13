@@ -10,6 +10,7 @@ An analogy would be a hash that has the slug as a key and the Model and id as va
 The main function of the friendly_id_slugs table is to store the history of the slugs, that is if a slug changes, you can still access the link with both slugs. For example, if there is a slug named edward, then I change it to edward-duong, I can use any of them to access the same page. It is a kind of perma-link and is quite useful if anyone references a paper and then the author changes the name, thus changing the link. If we didn’t use this history, they wouldn't be able to access the paper using their old link.
 
 Well my solution for fixing this was quite simple, I disabled the history mode for SIGs, Venues and Events. I think that these don’t change very often (if not at all) so shouldn’t be a problem. Of course the slugs are still generated each time we do the import.
+
 ======
 
 To summarize, the URL of sigs, venues and events will no longer collide thus there will be no ugly URLs. The author’s URLs have an added id next to their names to avoid collisions. All the changes have been pushed to the server.
