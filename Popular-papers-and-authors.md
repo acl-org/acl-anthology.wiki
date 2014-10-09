@@ -4,4 +4,4 @@
 
 ## Popular Papers
 
-Replace above ``people'' with ``papers''
+Replace above ``people`` with ``papers``
