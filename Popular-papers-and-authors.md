@@ -2,6 +2,20 @@
 
     grep -vi bot ~/access_logs | grep -vi spider | grep -vi slurp | grep "GET /people/" | cut --delimiter=\" -f2 | sort | uniq -c |sort | tail |  cut --delimiter=\/ -f 3 | cut --delimiter=" " -f 1 | sort
 
+On 141010-access_logs, generates:
+
+    daren-ler-22530
+    fabien-cromieres
+    florian-domges-23990
+    ka-po-chow
+    ka-wai-chui-17297
+    liling-tan-21001
+    ole-eichhorn-26227
+    pushpak-bhattacharya-22859
+    rada-mihalcea-3878
+    ting-liu-3926
+
+
 ## Popular Papers
 
 Replace above ``people`` with ``papers``.  Generates:
