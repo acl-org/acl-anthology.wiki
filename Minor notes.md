@@ -24,6 +24,6 @@ To change the address of the Solr server to a remote one, change the address in 
 ### Updating the popular pages
 Run a variant of the following commands.
 ```
-grep -vi bot ~/141010-access_logs | grep -vi spider | grep -vi slurp | grep -vi \.bib | grep "GET /papers/" | cut --delimiter=\" -f2 | sort | uniq -c |sort -nr | tail -100
-grep -vi bot ~/141010-access_logs | grep -vi spider | grep -vi slurp | grep "GET /people/" | cut --delimiter=\" -f2 | sort | uniq -c |sort -nr | tail -100 |  cut --delimiter=\/ -f 3 | cut --delimiter=" " -f 1 | sort 
+grep -vi bot ~/141010-access_logs | grep -vi spider | grep -vi slurp | grep -vi \.bib | grep "GET /papers/" | cut --delimiter=\" -f2 | sort | uniq -c |sort -nr | head -100
+grep -vi bot ~/141010-access_logs | grep -vi spider | grep -vi slurp | grep "GET /people/" | cut --delimiter=\" -f2 | sort | uniq -c |sort -nr | head -100 |  cut --delimiter=\/ -f 3 | cut --delimiter=" " -f 1 | sort 
 ```
