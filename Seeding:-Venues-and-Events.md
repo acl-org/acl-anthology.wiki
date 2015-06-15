@@ -9,7 +9,7 @@ As you can see, the format is "ACRONYM" => "This is the name of the Venue:venue_
 
 The acronym must be unique. venue_type is usually 'ACL' or 'Non ACL' but if there are new types you can just change venue_type to anything you want.
 
-When you are done, use one of the 2 methods [Seeding 1](https://github.com/zamakkat/acl/wiki/Seeding-1:-Initial-database-seeding) or [Seeding 2](https://github.com/zamakkat/acl/wiki/Seeding-2:-Individual-elements) to apply the changes. As of writing method 2 is preferred as it is safer (no need to delete the database):
+When you are done, use one of the 2 methods [Seeding 1](https://github.com/WING-NUS/acl/wiki/Seeding-1:-Initial-database-seeding) or [Seeding 2](https://github.com/WING-NUS/acl/wiki/Seeding-2:-Individual-elements) to apply the changes. As of writing method 2 is preferred as it is safer (no need to delete the database):
 ```
 $ rake import:venues
 ```
