@@ -18,7 +18,7 @@ Usage:
 Pass depositor's name and email, proceeding, and the workshops to be ignored (optional) as parameter. Multiple workshops are separated by a whitespace.  Papers from non-ACL publishers will also be skipped. 
 
 ```	
-# <name, email, whole volume to import, offsets to exclude>
+# <name, email, whole volume to export, offsets to exclude>
 
 # Export XML for all volumes in W15, except for W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21
 $ rake export:doi_single['name','name@email.com','W15','W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21']
