@@ -18,14 +18,19 @@ Usage:
 Pass depositor's name and email, proceeding, and the workshops to be ignored (optional) as parameter. Multiple workshops are separated by a whitespace.  Papers from non-ACL publishers will also be skipped. 
 
 ```	
+# <name, email, whole volume to import, offsets to exclude>
+
+# Export XML for all volumes in W15, except for W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21
 $ rake export:doi_single['name','name@email.com','W15','W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21']
+
+# Export XML for all volumes in P15
 $ rake export:doi_single['name','name@email.com','P15']
 ```
 
 The saved data will be exported to the folder export/doi and each volume will be in a single CrossRef Import format XML file. Next, we upload the XML files on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome) to finish the registration process. After this, CrossRef will email the depositor for the submission status (e.g., successfully registered DOIs).
 
 # DOI Import
-We inject the generated DOIs (as an XML element \<doi\>...\</doi\>) into the XML files under import folder, allowing the DOIs to be imported to the database. The task can be found in `lib/tasks/doi_inject.rake`.
+We inject the generated DOIs (as an XML element \<doi\>...\</doi\>) into the Anthology ACL XML files under `import` folder, allowing the DOIs to be imported to the database. The task can be found in `lib/tasks/doi_inject.rake`.
 
 Usage:
 Please specify the proceeding and the workshops that should be skipped (optional) in the parameter. Multiple workshops are separated by a whitespace. Papers from non-ACL publishers and papers already having DOIs will also be skipped.
