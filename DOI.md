@@ -1,10 +1,10 @@
 DOIs are based on the ACL Anthology identifier.  The current rule is:
 
 ```
-BUG prefix/v1/acl_id 
+10.3115/v1/acl_id 
 ```
 
-e.g., some example
+e.g., 10.3115/v1/P14-1002
 
 Using this scheme, there are two tasks: 
 * a task to export this DOI assignation to a CrossRef Import XML format;
