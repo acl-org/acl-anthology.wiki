@@ -1,6 +1,18 @@
+DOIs are based on the ACL Anthology identifier.  The current rule is:
+
+```
+BUG prefix/v1/acl_id 
+```
+
+e.g., some example
+
+Using this scheme, there are two tasks: 
+* a task to export this DOI assignation to a CrossRef Import XML format;
+* a task to import this DOI assignation into our own ACL Anthology XML format by replacing the input file.
+
 # DOI Export
 
-We assign a digital object identifier (DOI) for paper published by ACL and export an XML file for DOI registration on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome). The task can be found in `lib/tasks/doi_export.rake`.
+We assign a digital object identifier (DOI) for each paper published by ACL and export an XML file for DOI registration on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome). The task can be found in `lib/tasks/doi_export.rake`.
 
 Usage:
 Pass depositor's name and email, proceeding, and the workshops to be ignored (optional) as parameter. Multiple workshops are separated by a whitespace.  Papers from non-ACL publishers will also be skipped. 
@@ -10,7 +22,7 @@ $ rake export:doi_single['name','name@email.com','W15','W15-01 W15-02 W15-03 W15
 $ rake export:doi_single['name','name@email.com','P15']
 ```
 
-The saved data will be exported to the folder export/doi and each volume will be in a single xml file. Next, we upload the xml files on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome) to finish the registration process. After this, CrossRef will email the depositor for the submission status (e.g., successfully registered DOIs).
+The saved data will be exported to the folder export/doi and each volume will be in a single CrossRef Import format XML file. Next, we upload the XML files on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome) to finish the registration process. After this, CrossRef will email the depositor for the submission status (e.g., successfully registered DOIs).
 
 # DOI Import
 We inject the generated DOIs (as an XML element \<doi\>...\</doi\>) into the XML files under import folder, allowing the DOIs to be imported to the database. The task can be found in `lib/tasks/doi_inject.rake`.
