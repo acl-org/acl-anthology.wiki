@@ -1,10 +1,12 @@
-DOIs are based on the ACL Anthology identifier.  The current rule is:
+DOIs are based on the ACL Anthology Identifier.  The current format is:
 
 ```
-10.3115/v1/acl_id 
+10.18653/v1/acl_id 
 ```
 
-e.g., 10.3115/v1/P14-1002
+e.g., 10.18653/v1/P16-1001
+
+(**N.B. ACL has two different DOI prefixes assigned to it.  For most non-legacy DOIs, you should be using (and the code should refer to 10.18653.  The other prefix is 10.3115, which was used by the ACL prior to 2016.**)
 
 Using this scheme, there are two tasks: 
 * a task to export this DOI assignation to a CrossRef Import XML format;
