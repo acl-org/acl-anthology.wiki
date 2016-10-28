@@ -27,11 +27,11 @@ After the seeding of all volumes is complete, proceed to seeding the SIGs, Venue
 ## Seed a single volume
 This is to help you seed only one xml of a volume. It is useful when a volume has been changed and you want to update it without having to reset everything. The data can be pulled both locally or directly from the anthology.
 
-To load a local xml file, put in the `local` directory like this: `local/C92.xml`. Then you just need to add the anthology_id as an argument like this (beware that there is no space between true, the comma and C92):
+To load a local xml file, put in the `import` directory like this: `import/C92.xml`. Then you just need to add the anthology_id as an argument like this (beware that there is no space between true, the comma and C92):
 ```
 $ rake import:xml[true,C92]
 ```
-To load it from the anthology website:
+To load it from the anthology website (**this form does not work for local installs, use local seeding**):
 ```
 $ rake import:xml[false,C92]
 ```
@@ -40,11 +40,11 @@ After you ingest a volume, all of the steps below must be run in order to link t
 ### Seed SIGs, Venues and Events
 As stated above, each time a volume changes (or the database is recreated), you must relink the connections in the database. Each of these commands will issue a SQL query to truncate the respective tables and the mappings with volumes, then it will ingest them again.
 
-To import the sigs , we have 2 ways: using the online yaml files from the anthology website or using local files stored in the `import` directory like this `import/sigann.yaml`. The 2 corresponding commands are as follows:
+To import the sigs, we have 2 ways: using the online yaml files from the anthology website or using local files stored in the `import` directory like this `import/sigann.yaml`. The 2 corresponding commands are as follows:
 ```
-For online import:
+For online import (**deprecated, should be removed, depends on external connection**):
 $ rake import:sigs 
-For local import:
+For local import (**preferred version**):
 $ rake import:sigs[true]
 ```
 To import the venues and events use these commands. Keep in mind that the venues must always be run before the events. No internet connection is needed to run these commands. You can read more about them [here](https://github.com/WING-NUS/acl/wiki/Seeding:-Venues-and-Events).
