@@ -1,10 +1,11 @@
-Welcome to the ACL Anthology wiki!
+Welcome to the ACL Anthology Rails App Wiki!
 
-This is the production code for the ACL Anthology (circa 2015)
+This is the production code for the ACL Anthology (circa 2016).
 
-Here you will find some basic guides that can help you start developing and/or maintaining the anthology.
+Here you will find some basic guides that can help you start developing and/or maintaining the Anthology.
+
+For installation, please read the fine [README](https://github.com/WING-NUS/acl#acl-anthology).
 
 * [Database Seeding: Ingesting the data](https://github.com/WING-NUS/acl/wiki/Seeding-1:-Initial-database-seeding)
 * [Export tasks](https://github.com/WING-NUS/acl/wiki/Exporting-to-various-formats)
 
-[README](https://github.com/WING-NUS/acl#acl-anthology)
