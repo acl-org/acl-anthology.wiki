@@ -50,7 +50,7 @@ acluser@ce1479e519c1:~$ ./setup.sh
 
 4. Now go to `http://localhost:3000` in your browser and you should see the ACL anthology web app running. **NOTE**: the links to PDFs and bib files etc. will not work since they are not on your local machine. Min-Yen says he is working on addressing that. Note also search will not work since it requires Apache Solr 3.5 - which is too old and does not work inside the docker container properly.
 
-5. Hit Ctrl-C to quit the app, make changes to the source code, and re-run `rails s` to see the changes reflected in the web app.
+5. Hit Ctrl-C to quit the app, make changes to the source code (using `emacs` and `vim` installed inside the container), and re-run `rails s` to see the changes reflected in the web app.
 
 6. You can create branches and push code from inside the container as you would normally do.
 
