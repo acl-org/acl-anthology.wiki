@@ -29,7 +29,7 @@ acluser@ce1479e519c1:~$ ./setup.sh
 
  This command: 
   - starts the database server
-  - clones the anthology webapp repository to the `anthology` subdirectory under /
+  - clones the anthology webapp repository to the `anthology` subdirectory under `/home/acluser`
   - tells git your name and email
   - installs all of the dependencies
 
