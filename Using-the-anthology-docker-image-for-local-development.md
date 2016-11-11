@@ -56,6 +56,6 @@ acluser@ce1479e519c1:~$ ./setup.sh
 
 ### Technical Notes
  
-1. Another (possibly preferable) way to do development would be to check out the git repository outside the docker container and simply mount it inside the container as part of the `docker run` command. However, this is extremely slow due to the way the filesystem mounting currently works Docker for Mac.
+1. Another (possibly preferable) way to do development would be to check out the git repository outside the docker container and simply mount it inside the container as part of the `docker run` command. However, this is extremely slow due to the way the filesystem mounting currently works in Docker for Mac. See [this thread](https://forums.docker.com/t/file-access-in-mounted-volumes-extremely-slow-cpu-bound/8076/1) for more details.
 
 2. You might find that Docker takes up a lot of free space as you continue to use it. This can be problematic on Mac laptops with smaller SSDs. To reclaim your space, you can click on the Docker icon in the menubar, go to Preferences -> Uninstall/Reset and then click on "Reset to factory defaults". 
