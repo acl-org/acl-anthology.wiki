@@ -8,4 +8,4 @@
 
 # Tutorial given the NoDaLiDa 1999 cdrom files
 
-Attached in the issue is a zipfile created from what publication chairs typically export.  They export a file '''proceedings.tgz'''
+Attached in the issue is a zipfile created from what publication chairs typically export.  They export a file proceedings.tgz from STARTv2, which we only use the cdrom/ subdirectory (currently).
