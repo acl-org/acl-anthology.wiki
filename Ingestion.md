@@ -15,3 +15,5 @@ We can implement the transformation using the script you can find in this reposi
 In general the result must always be a file with a three character name of the form "letter indicating the conference + 2 numbers indicating the year". Once we have generated the .xml file, we move it to our server under `path_to_aclanthology_repositiory/import/`.
 
 Finally we have to import the file content. We can do this by calling (in the main folder of the repository): `rake import:xml[true,W99]`. In the general case we can replace "W99" with the name of the conference we are ingesting.
+
+The PDF files for the conference are currently being stored inside the `public/pdf` directory. If the import file is called `W99`, then all files should be placed inside the `public/pdf/W/W99/` subdirectory.
