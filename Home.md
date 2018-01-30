@@ -6,6 +6,7 @@ Here you will find some basic guides that can help you start developing and/or m
 
 For installation, please read the fine [README](https://github.com/WING-NUS/acl#acl-anthology).
 
+* [Ingestion](https://github.com/acl-org/acl-anthology/wiki/Ingestion)
 * [Database Seeding: Ingesting the data](https://github.com/WING-NUS/acl/wiki/Seeding-1:-Initial-database-seeding)
 * [Export tasks](https://github.com/WING-NUS/acl/wiki/Exporting-to-various-formats)
 
