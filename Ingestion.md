@@ -12,8 +12,13 @@ An example archive that is similar to the ones that the conference organizers wo
 
 ### Ensure that the submitted files have a correct prefix
 
+The ACL Anthology editor maintains a public worksheet to track which events are tied to which prefixes.  Generally, the identifiers are given in serial order, and large venues are accorded their own lettered prefix, and smaller venues associated with the 'W' prefix.  For more details on the naming convention, see [the contributors documentation](https://aclanthology.info/contributors) available in the footer of the current Anthology, under *File Naming*.  In the public worksheet there is a listing of events that have yet to be ingested and another worksheet on those events that have been finished.
 
-We can implement the transformation using the script you can find in this repository under "tools/anthoBibs2xml.pl". Call `perl anthoBibs2xml.pl NODALIDA-1999.bib > W99-10.xml`. What does "W99-10" stand for? This is the file that contains all the **W**orkshop proceedings for 19**99**, where NoDaLiDa is the **10**th designated workshop.  For more details on the naming convention, see [the contributors documentation](https://aclanthology.info/contributors), under *File Naming*.  The `W99-10` label can be found within in the `NODALIDA-1999.bib` master bib file by looking at any of the `url` lines, when the proceedings have been correctly prepared:
+The current public worksheet is linked to from the footer of the Anthology, currently at http://bit.ly/aclAnthologyQ
+
+### Create the XML file
+
+We can implement the transformation using the script you can find in this repository under "tools/anthoBibs2xml.pl". Call `perl anthoBibs2xml.pl NODALIDA-1999.bib > W99-10.xml`. What does "W99-10" stand for? This is the file that contains all the **W**orkshop proceedings for 19**99**, where NoDaLiDa is the **10**th designated workshop.  The `W99-10` prefix can be also found within in the `NODALIDA-1999.bib` master bib file by looking at any of the `url` lines, when the proceedings have been correctly prepared (it show line up with the correct prefix from Step 1):
 
 ```
 @InProceedings{amble:2000:NODALIDA,
