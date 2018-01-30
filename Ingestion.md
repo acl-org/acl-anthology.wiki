@@ -4,7 +4,13 @@
 1. Create the XML file
 1. Insert the XML file into the ingestion directory
 1. Ingest the XML file 
-1. Move the .pdfs and other auxiliary files in the the appropriate place
+1. Rename and move the .pdfs and other auxiliary files in the the appropriate place
+
+There are other steps that are needed for certain types of files and functions.  We may add additional documentation on how to do this.
+
+1. Auxiliary files (posters, presentations, datasets, software, external links and videos)
+1. Apache Solr: Enabling search to function properly after ingesting new files.
+1. Exporting and Importing DOIs.
 
 # Tutorial given the NoDaLiDa 1999 cdrom files
 
@@ -42,7 +48,7 @@ To compile an ingestion file, XML files used by the current Anthology only use a
 
 In general the result must always be a file with a three character name of the form "letter indicating the conference + 2 numbers indicating the year". Once we have generated the .xml file, we move it to our server under `path_to_aclanthology_repository/import/`.
 
-1. Ingest the XML file 
+### Ingest the XML file 
 
 We then have to import the file content. We can do this by calling (in the main folder of the repository): `rake import:xml[true,W99]`. In the general case we can replace "W99" with the name of the conference we are ingesting.  
 This command inserts the contents into the rails database (so individual papers can be found if one knows the direct URL), but another rake command needs to be run to have the ingestion be reflected in the venues for discovery (e.g., browsing the "99" link on the front page of the Anthology for the "W" series.  More details on this are in this wiki under [Seeding: Venues and Events](https://github.com/acl-org/acl-anthology/wiki/Seeding:-Venues-and-Events)
