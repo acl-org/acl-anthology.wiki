@@ -36,9 +36,21 @@ We can implement the transformation using the script you can find in this reposi
 
 The output of the `anthoBibs2xml.pl` script creates the Anthology XML file as output from BibTeX, but it sometimes fails and you need to check its results.  It will sometimes output problematic lines on standard error, or create incorrect entity encodings silently when there are conflicting entity references; hence a manual check of 1) author diacritics and 2) title capitalization, is usually necessary.
 
-For 
-In general the result must always be a file with a three character name of the form "letter indicating the conference + 2 numbers indicating the year". Once we have generated the .xml file, we move it to our server under `path_to_aclanthology_repositiory/import/`.
+### Insert the XML file into the ingestion directory
 
-Finally we have to import the file content. We can do this by calling (in the main folder of the repository): `rake import:xml[true,W99]`. In the general case we can replace "W99" with the name of the conference we are ingesting.
+To compile an ingestion file, XML files used by the current Anthology only use amalgams of a series of individual component volume or event XML files that logically fall under the same prefix and year.  E.g., for the example `W99-10.xml` output is one volume within the `W99.xml` series.  The `W99.xml` series compiles all publications due to the events in the W99 series (https://github.com/acl-org/acl-anthology/blob/master/import/W99.xml): as of Jan 2018, there are 10 events, of which the NoDaLiDa 1999 workshop is the last one that was assigned.
+
+In general the result must always be a file with a three character name of the form "letter indicating the conference + 2 numbers indicating the year". Once we have generated the .xml file, we move it to our server under `path_to_aclanthology_repository/import/`.
+
+1. Ingest the XML file 
+
+We then have to import the file content. We can do this by calling (in the main folder of the repository): `rake import:xml[true,W99]`. In the general case we can replace "W99" with the name of the conference we are ingesting.  
+This command inserts the contents into the rails database (so individual papers can be found if one knows the direct URL), but another rake command needs to be run to have the ingestion be reflected in the venues for discovery (e.g., browsing the "99" link on the front page of the Anthology for the "W" series.  More details on this are in this wiki under [Seeding: Venues and Events](https://github.com/acl-org/acl-anthology/wiki/Seeding:-Venues-and-Events)
+
+```
+$ rake import:venues; rake import:events;
+```
+
 
 The PDF files for the conference are currently being stored inside the `public/pdf` directory. If the import file is called `W99`, then all files should be placed inside the `public/pdf/W/W99/` subdirectory.
+
