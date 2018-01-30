@@ -9,7 +9,7 @@
 There are other steps that are needed for certain types of files and functions.  We may add additional documentation on how to do this.
 
 1. Auxiliary files (posters, presentations, datasets, software, external links and videos)
-1. Apache Solr: Enabling search to function properly after ingesting new files.
+1. Apache Solr: Enabling search to function properly after ingesting new files (see [Indexing: Solr](https://github.com/acl-org/acl-anthology/wiki/Indexing:-Solr---Jetty-on-the-server).)
 1. Exporting and Importing DOIs (see [DOI](https://github.com/acl-org/acl-anthology/wiki/DOI).)
 1. Adding new acronyms to the venue abbreviation tables (see [Minor Notes: Adding Venues](https://github.com/acl-org/acl-anthology/wiki/Minor-notes:-Adding-venues,-Updating-the-popular-pages).)
 1. Starting ingestions for a new year, updating the home page.
