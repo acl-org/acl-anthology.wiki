@@ -11,6 +11,9 @@ There are other steps that are needed for certain types of files and functions. 
 1. Auxiliary files (posters, presentations, datasets, software, external links and videos)
 1. Apache Solr: Enabling search to function properly after ingesting new files.
 1. Exporting and Importing DOIs.
+1. Adding new acronyms to the venue abbreviation tables.
+1. Starting ingestions for a new year, updating the home page.
+1. Updating Special Interest Group listings.
 
 # Tutorial given the NoDaLiDa 1999 cdrom files
 
@@ -50,8 +53,7 @@ In general the result must always be a file with a three character name of the f
 
 ### Ingest the XML file 
 
-We then have to import the file content. We can do this by calling (in the main folder of the repository): `rake import:xml[true,W99]`. In the general case we can replace "W99" with the name of the conference we are ingesting.  
-This command inserts the contents into the rails database (so individual papers can be found if one knows the direct URL), but another rake command needs to be run to have the ingestion be reflected in the venues for discovery (e.g., browsing the "99" link on the front page of the Anthology for the "W" series.  More details on this are in this wiki under [Seeding: Venues and Events](https://github.com/acl-org/acl-anthology/wiki/Seeding:-Venues-and-Events)
+We then have to import the file content. We can do this by calling (in the main folder of the repository): `rake import:xml[true,W99]`. In the general case we can replace "W99" with the name of the conference we are ingesting.  This command inserts the contents into the rails database (so individual papers can be found if one knows the direct URL), but another rake command needs to be run to have the ingestion be reflected in the venues for discovery (e.g., browsing the "99" link on the front page of the Anthology for the "W" series.  More details on this are in this wiki under [Seeding: Venues and Events](https://github.com/acl-org/acl-anthology/wiki/Seeding:-Venues-and-Events)
 
 ```
 $ rake import:venues; rake import:events;
