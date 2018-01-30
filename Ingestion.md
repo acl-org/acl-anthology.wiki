@@ -4,7 +4,7 @@
 1. Create the XML file
 1. Insert the XML file into the ingestion directory
 1. Ingest the XML file 
-1. Rename and move the .pdfs and other auxiliary files in the the appropriate place
+1. Rename and move the .pdfs and other auxiliary files to their appropriate places
 
 There are other steps that are needed for certain types of files and functions.  We may add additional documentation on how to do this.
 
