@@ -10,7 +10,7 @@
 
 An example archive that is similar to the ones that the conference organizers would give to the people responsible for ingestion can be found here: [NoDaLiDa 1999 Example](https://github.com/WING-NUS/acl/files/748603/proceedings_cdrom.zip). In this archive there is a "master" .bib file called "cdrom/NODALIDA-1999.bib" which is the file we will use to generate the necessary .xml file for ingestion.
 
-We can implement the transformation using the script you can find in this repository under "tools/anthoBibs2xml.pl". Call `perl anthoBibs2xml.pl NODALIDA-1999.bib > W99.xml`. What does "W99" stand for? That this is the file that contains all the workshops for 99 - our example resulting file does not actually contain all that information. You would have to create a single joint .bib file for all workshops from 99 for all of this to be correct.
+We can implement the transformation using the script you can find in this repository under "tools/anthoBibs2xml.pl". Call `perl anthoBibs2xml.pl NODALIDA-1999.bib > W99-10.xml`. What does "W99-10" stand for? This is the file that contains all the *W*orkshop proceedings for 19*99*, where NoDaLiDa is the *10*th designated workshop.  For more details on the naming convention, see [the contributors documentation)[https://aclanthology.coli.uni-saarland.de/contributors), under *File Naming*.
 
 In general the result must always be a file with a three character name of the form "letter indicating the conference + 2 numbers indicating the year". Once we have generated the .xml file, we move it to our server under `path_to_aclanthology_repositiory/import/`.
 
