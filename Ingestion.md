@@ -12,17 +12,19 @@ An example archive that is similar to the ones that the conference organizers wo
 
 We can implement the transformation using the script you can find in this repository under "tools/anthoBibs2xml.pl". Call `perl anthoBibs2xml.pl NODALIDA-1999.bib > W99-10.xml`. What does "W99-10" stand for? This is the file that contains all the **W**orkshop proceedings for 19**99**, where NoDaLiDa is the **10**th designated workshop.  For more details on the naming convention, see [the contributors documentation](https://aclanthology.info/contributors), under *File Naming*.  The `W99-10` label can be found within in the `NODALIDA-1999.bib` master bib file by looking at any of the `url` lines, when the proceedings have been correctly prepared:
 
-> @InProceedings{amble:2000:NODALIDA,
->   author    = {Amble, Tore},
->   title     = {BusTUC--A natural language bus route adviser in Prolog},
->   booktitle = {Proceedings of the 12th Nordic Conference of Computational Linguistics (NODALIDA 1999)},
->   month     = {December},
->   year      = {2000},
->   address   = {Trondheim, Norway},
->   publisher = {Department of Linguistics, Norwegian University of Science and Technology, Norway},
->   pages     = {1--12},
->   url       = {http://www.aclweb.org/anthology/W99-1001}
-> }
+```
+@InProceedings{amble:2000:NODALIDA,
+  author    = {Amble, Tore},
+  title     = {BusTUC--A natural language bus route adviser in Prolog},
+  booktitle = {Proceedings of the 12th Nordic Conference of Computational Linguistics (NODALIDA 1999)},
+  month     = {December},
+  year      = {2000},
+  address   = {Trondheim, Norway},
+  publisher = {Department of Linguistics, Norwegian University of Science and Technology, Norway},
+  pages     = {1--12},
+  url       = {http://www.aclweb.org/anthology/W99-1001}
+}
+```
 
 The output of the `anthoBibs2xml.pl` script creates the Anthology XML file as output from BibTeX, but it sometimes fails and you need to check its results.  It will sometimes output problematic lines on standard error, or create incorrect entity encodings silently when there are conflicting entity references; hence a manual check of 1) author diacritics and 2) title capitalization, is usually necessary.
 
