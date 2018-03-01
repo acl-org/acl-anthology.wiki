@@ -86,4 +86,8 @@ Mirrors can serve from the `public/` directory, but the actual Anthology should 
 
 ### Create the bibliographic files
 
-
+```
+rake export:all_volumes[U17-1]
+for n in {000..016}; do rake export:all_papers[U17-1$n]; done
+```
+n.b. 000 should be 00 for workshops since their IDs are in the tens instead of hundreds. Replace 016 with the actual last paper number.
