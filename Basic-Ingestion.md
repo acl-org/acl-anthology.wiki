@@ -5,6 +5,7 @@
 1. Insert the XML file into the ingestion directory
 1. Ingest the XML file 
 1. Rename and move the .pdfs and other auxiliary files to their appropriate places
+1. Create the bibliographic files
 
 There are other steps that are needed for certain types of files and functions.  We may add additional documentation on how to do this.
 
@@ -82,4 +83,7 @@ mv pdf/NOLALIDA00.pdf W99-1000.pdf
 The PDF files for the conference are currently being stored inside the `public/pdf` directory.  
 If the import file is called `W99`, then all files should be placed inside the `public/pdf/W/W99/` subdirectory.
 Mirrors can serve from the `public/` directory, but the actual Anthology should serve the files through the indirection service properly installed on the ACL main website, using the URL prefix `http://aclweb.org/anthology/`.  
+
+### Create the bibliographic files
+
 
