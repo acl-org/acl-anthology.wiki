@@ -30,3 +30,11 @@ grep -vi bot access_log.txt | grep -vi spider | grep -vi slurp > sorted.txt
 grep -vi \.bib sorted.txt | grep "GET /papers/" | cut --delimiter=\" -f2 | sort | uniq -c |sort -nr | head -100 > papers
 grep "GET /people/" sorted.txt |  cut --delimiter=\" -f2 | sort | uniq -c |sort -nr | head -100 > people
 ```
+
+### Creating the bib files for a venue
+
+e.g.
+```
+rake export:all_volumes[U17-1]
+for n in {000..016}; do rake export:all_papers[U17-1$n]; done
+```
