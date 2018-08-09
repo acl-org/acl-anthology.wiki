@@ -21,7 +21,7 @@ _(per ingestion: 3 hours)_
 
   * Copyright Notices
 
-    _ We archive copyright notices into a local drive that is backed up as part of the ingestion log for the Anthology._
+    _We archive copyright notices into a local drive that is backed up as part of the ingestion log for the Anthology._
     _(per ingestion: 10 minutes)_
 
   * Supplemental Links
