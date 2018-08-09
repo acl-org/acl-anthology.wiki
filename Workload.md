@@ -5,7 +5,7 @@ Running the Anthology as the editor requires a significant amount of time, estim
 ## Job Scope (from Min)
 We currently ingest about 4K articles per year, in approximately 75 different venues (15 conferences, 60 workshops).  An ingestion of a venue varies but on average takes about 2-3 hours.  This is why I approximated that it takes roughly 4 hours a week to maintain the Anthology.
 
-*Ingestion of materials
+* Ingestion of materials
 ** Overview: Assigning IDs.  Differences between START versus non-START.   
 We first assign IDs to the Anthology materials.  These are on a public spreadsheet that is accessible from the Anthology’s footer, but also has a shortlink.  This step is done pre-production so that IDs are unique to a venue.
 (per ingestion 10 minutes)
