@@ -18,10 +18,12 @@ We currently ingest about 4K articles per year, in approximately 75 different ve
 
    _Actual ingestion takes the process of receiving the tarball, uploading it to the aclweb.org website and ingesting the metadata on the frontend tech stack (Ruby on Rails, Nginx, Solr).  Contributors often do not name sources correctly and their XML has validation problems.  Troubleshooting these can take several hours per venue.  Also need to generate the reference files (BibTeX), update the single BibTeX file and re-index the database to facilitate search._
 _(per ingestion: 3 hours)_
+
   * Copyright Notices
 
     _ We archive copyright notices into a local drive that is backed up as part of the ingestion log for the Anthology._
     _(per ingestion: 10 minutes)_
+
   * Supplemental Links
     * Naming Convention
     * Attachments: Datasets, Software, Notes and (general) Attachments 
