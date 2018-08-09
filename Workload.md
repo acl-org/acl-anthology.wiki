@@ -30,27 +30,27 @@ _(per ingestion: 3 hours)_
       _Post publication is usually batched but can be one off for urgent matters.  I service about 50 of these per year._  
       _(per edit/fix: 30 minutes; batch edits (inclusive of original ingestion of supplemental materials: 1 hour)_
   * DOI assignment
-Assign DOIs based on ACL Anthology ID.  Need to create the IDs into a CrossRef uploadable XML file and upload to CrossRef.  Then need to import the IDs back into the ACL Anthology so that the DOIs show up in the Anthology web site.  We don’t do this service for Non-ACL venues.  There are scripts that mostly work well for this.
-(per venue ingestion: 30 minutes)
-Anthology Group
-Broadcasts Anthology ingestions, occasional service announcements 
-(per venue ingestion: 15 minutes)
-Volunteer Coordination
-Software Development
-Presence and Organization on Github
-Docker Image
-Git Issues
-Volunteers’ Meetings
-We opportunistically try to clear issues from our Github issues queue, but we depend on volunteers.  Without the ACL Exec’s help to pull volunteers and assign them to the Anthology, we are helpless.  Issues can take 1-5 hours each of development time, given someone is familiar with the codebase, which itself can take a few days of dedicated time to absorb.
-ARC Development
-This is work we’d love to do but depends on the development time.  Creating a new ARC is distributed work and takes a few months and coordination time.
-Reporting / Liasing
-Requests for copyright clearance
-We are CC BY 4.0 so just to reply that it is ok and log the record. 
-(per request: 15 minutes)
-Indexing (Scopus, Google Scholar)
-ACL Exec
-We have to file reports to the ACL Exec in the AdminWiki
-(per report: 2 hours; twice a year if requested)
-Interface with ACL Information Office
-Server Hosting 
+    _Assign DOIs based on ACL Anthology ID.  Need to create the IDs into a CrossRef uploadable XML file and upload to CrossRef.  Then need to import the IDs back into the ACL Anthology so that the DOIs show up in the Anthology web site.  We don’t do this service for Non-ACL venues.  There are scripts that mostly work well for this._
+    _(per venue ingestion: 30 minutes)_
+  * Anthology Group
+    _Broadcasts Anthology ingestions, occasional service announcements_
+    _(per venue ingestion: 15 minutes)_
+  * Volunteer Coordination
+    * Software Development
+      * Presence and Organization on Github
+      * Docker Image
+      * Git Issues
+      * Volunteers’ Meetings
+      _We opportunistically try to clear issues from our Github issues queue, but we depend on volunteers.  Without the ACL Exec’s help to pull volunteers and assign them to the Anthology, we are helpless.  Issues can take 1-5 hours each of development time, given someone is familiar with the codebase, which itself can take a few days of dedicated time to absorb._
+    * ARC Development
+      _This is work we’d love to do but depends on the development time.  Creating a new ARC is distributed work and takes a few months and coordination time._
+  * Reporting / Liasing
+    * Requests for copyright clearance
+      _We are CC BY 4.0 so just to reply that it is ok and log the record._
+      _(per request: 15 minutes)_
+    * Indexing (Scopus, Google Scholar)
+    * ACL Exec
+      _We have to file reports to the ACL Exec in the AdminWiki_
+      _(per report: 2 hours; twice a year if requested)_
+    * Interface with ACL Information Office
+      * Server Hosting 
