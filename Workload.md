@@ -7,13 +7,13 @@ We currently ingest about 4K articles per year, in approximately 75 different ve
 
 * Ingestion of materials
  * Overview: Assigning IDs.  Differences between START versus non-START.   
-   We first assign IDs to the Anthology materials.  These are on a public spreadsheet that is accessible from the Anthology’s footer, but also has a shortlink.  This step is done pre-production so that IDs are unique to a venue.
-(per ingestion 10 minutes)
-     * Material Types
-Conference
-Workshop
-Journals
-Actual ingestion takes the process of receiving the tarball, uploading it to the aclweb.org website and ingesting the metadata on the frontend tech stack (Ruby on Rails, Nginx, Solr).  Contributors often do not name sources correctly and their XML has validation problems.  Troubleshooting these can take several hours per venue.  Also need to generate the reference files (BibTeX), update the single BibTeX file and re-index the database to facilitate search.
+   _We first assign IDs to the Anthology materials.  These are on a public spreadsheet that is accessible from the Anthology’s footer, but also has a shortlink.  This step is done pre-production so that IDs are unique to a venue._
+   _(per ingestion 10 minutes)_
+ * Material Types
+    * Conference
+    * Workshop
+    * Journals
+   Actual ingestion takes the process of receiving the tarball, uploading it to the aclweb.org website and ingesting the metadata on the frontend tech stack (Ruby on Rails, Nginx, Solr).  Contributors often do not name sources correctly and their XML has validation problems.  Troubleshooting these can take several hours per venue.  Also need to generate the reference files (BibTeX), update the single BibTeX file and re-index the database to facilitate search.
 (per ingestion: 3 hours)
 Copyright Notices
 We archive copyright notices into a local drive that is backed up as part of the ingestion log for the Anthology.
