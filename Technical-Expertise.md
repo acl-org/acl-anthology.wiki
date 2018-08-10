@@ -6,8 +6,8 @@ In this section we give an overview of the technologies used in the ACL Antholog
 
 - SQL / PostgreSQL: The Anthology stores data in a PostgreSQL database and every now and then some error during ingestion or a programming bug makes it necessary to make direct changes to this database. This means that it would be great if a volunteer had some knowledge of how to back up/reset a PostgreSQL database and how to inspect/manipulate entries in such a database
 
-- Solr:
+- Solr: We use Solr for indexing and search in the Anthology. There are rarely any issues with this part of the systems once it has been set up, so experience with this tool is less important.
 
-- Docker:
+- Docker: In order to make managing of the Anthology easier, we created a docker image for the Anthology. This can be used to run the Anthology from a specifically created environment - a container- for which most of the work of setting up the Anthology will be done automatically. The Anthology can be used without any use of Docker, but it makes running the Anthology much easier and it is a key part of our plans for creating mirrors for the Anthology.
 
-- Ruby/Ruby on Rails
+- Ruby/Ruby on Rails: The Anthology is implemented using the Ruby on Rails web application framework. It would be really good if we had volunteers with experience in using this framework, since most of the problems/bugs we have to deal with are due to the Ruby code. In the future it will also be necessary to update most of the code to work with never versions of Ruby and the other dependencies. New functionality for the Anthology will also rely primarily on adding Ruby code.
