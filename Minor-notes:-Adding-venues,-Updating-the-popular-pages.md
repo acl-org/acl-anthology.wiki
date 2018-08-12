@@ -38,5 +38,9 @@ e.g.
 rake export:all_volumes[U17-1]
 for n in {000..016}; do rake export:all_papers[U17-1$n]; done
 ```
-
 n.b. 000 should be 00 for workshops since their IDs are in the tens instead of hundreds.  Replace 016 with the actual last paper number.
+
+Sometimes a double loop is helpful for creating the bibfiles for a venue.  This puts all of the variables in the front for multiple execution.
+```
+for y in 38; do for n in {00..17}; do rake export:all_papers["W18-$y$n"];done;done
+```
