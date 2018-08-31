@@ -48,6 +48,11 @@ We can implement the transformation using the script you can find in this reposi
 
 The output of the `anthoBibs2xml.pl` script creates the Anthology XML file as output from BibTeX, but it sometimes fails and you need to check its results.  It will sometimes output problematic lines on standard error, or create incorrect entity encodings silently when there are conflicting entity references; hence a manual check of 1) author diacritics and 2) title capitalization, is usually necessary.
 
+### Validate the XML file
+If you want to check that the creation of the XML file worked or if you want to ingest an XML file that was created in a way that is different from the one described here, we recommend you validate the file against our tentative schema. It can be found under import/schema.rng . A file can be tested for validity by calling:
+
+`xmllint --relaxng schema.rng --noout <filename>`
+
 ### Insert the XML file into the ingestion directory
 
 To compile an ingestion file, XML files used by the current Anthology only use amalgams of a series of individual component volume or event XML files that logically fall under the same prefix and year.  E.g., for the example `W99-10.xml` output is one volume within the `W99.xml` series.  The `W99.xml` series compiles all publications due to the events in the W99 series (https://github.com/acl-org/acl-anthology/blob/master/import/W99.xml): as of Jan 2018, there are 10 events, of which the NoDaLiDa 1999 workshop is the last one that was assigned.
