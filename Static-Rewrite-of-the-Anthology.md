@@ -1,5 +1,3 @@
-# Static Rewrite of the Anthology
-
 The ACL Anthology, hosted at [aclanthology.info](http://aclanthology.info/), is built and deployed within a Ruby on Rails framework. This implementation has served us well for the past few years, but the current pipeline presents two main issues: (1) [the site is slow](https://github.com/acl-org/acl-anthology/issues/66), mainly due to the dynamic generation of pages. Caching has helped, but there are still noticeable delays generating many pages for the first time. Beyond this, the Rails setup involves many aging dependencies that are proving difficult to keep up to date with. (2) the pipeline for BibTeX files and other key outputs of the Anthology is lossy; for example, there are issues [retaining proper BibTeX title case](https://github.com/acl-org/acl-anthology/issues/90) and in [properly exporting the month field](https://github.com/acl-org/acl-anthology/issues/94) that are consequences of our current approach. 
 
 In consultation with the previous volunteers, we therefore propose a new simplified ingest process and static build for the Anthology. We plan to:
