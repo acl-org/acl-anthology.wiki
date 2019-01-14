@@ -41,13 +41,6 @@ This process introduces some problems for publishing authoritative BibTeX (the A
 Our proposal is to generate static pages directly from the authoritative XML.
 This should nicely address both Problems 1 and 2: the static site will not have to dynamically render pages, and the simplified pipeline will have direct access to all the information it needs to generate correct BibTeX files.
 
-We have not yet determined which set of tools to use to generate the site, but our initial thinking is Python + Jekyll.
-Python is a modern programming language with libraries for every conceivable purpose and support for regression testing.
-[Jekyll](https://jekyllrb.com/) is the site-building tool used by Github to build pages.
-One can define HTML or Markdown template files that make use of the [Liquid](https://github.com/Shopify/liquid/wiki) templating system.
-Another similar option is [Netlify](https://www.netlify.com/).
-The section section provides a sketch of how this might be implemented.
-
 Our initial goal is produce a page-by-page replica of the existing [aclanthology.info](http://aclanthology.info/).
 This can be broken into a number of steps which we hope lends itself to volunteering.
 Some of these steps are:
@@ -59,6 +52,12 @@ Some of these steps are:
 These steps and others are tracked in [Project 3](https://github.com/acl-org/acl-anthology/projects/3).
 
 ## A Sketch of a Jekyll Project
+
+We have not yet determined which set of tools to use to generate the site, but our initial thinking is Python + Jekyll.
+Python is a modern programming language with libraries for every conceivable purpose and support for regression testing.
+[Jekyll](https://jekyllrb.com/) is the site-building tool used by Github to build pages.
+One can define HTML or Markdown template files that make use of the [Liquid](https://github.com/Shopify/liquid/wiki) templating system.
+Another similar option is [Netlify](https://www.netlify.com/).
 
 This is a sketch of how we could generate the complete site using Python + Jekyll.
 The top level idea is to use Python scripts to generate the Jekyll data structures and HTML template pages.
@@ -178,3 +177,15 @@ Once all the template files were generated, we could call Jekyll to build the si
 Of course, we could also just have the Python script generate the complete site directly.
 The advantage of using Jekyll is that it has some nice syntax for each inserting code inside template pages.
 But it's not clear what the best option is.
+
+## Other tools
+
+I would like to stick with Python for the generation of the static templated pages.
+But there are many alternatives to Jekyll.
+One of Jekyll's main advantages is that it is built in to Github, which will actually build running websites for you each time you push via the [Github Pages mechanism](https://pages.github.com).
+But we will not be hosting on Github, so we have flexibility for many alternatives.
+
+Here are some (thanks to [Nitin Madnani](https://desilinguist.org)):
+
+- [Pelican](http://docs.getpelican.com/en/stable/), which uses Jinja2 instead of Liquid and is Python-based.
+- [Hugo](https://gohugo.io/): based on Go, no dependencies, and is super fast.
