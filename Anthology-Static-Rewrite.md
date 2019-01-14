@@ -68,7 +68,8 @@ We then run Jekyll to build the site.
    We would have at least a [data file](https://jekyllrb.com/docs/datafiles/) containing a list of all publications, all authors, and all conferences.
    Each conference would have a list of papers IDs associated with it, and the same for authors.
    For example, in `_data/papers.yaml`, we might have:
-```
+
+   ```
 - id: post:2018:WMT
   abstract: The field of machine translation faces an under-recognized problem because...
   address: Belgium, Brussels
@@ -81,7 +82,7 @@ We then run Jekyll to build the site.
   title: A Call for Clarity in Reporting BLEU Scores
   venue: Proceedings of the Third Conference on Machine Translation
   year: '2018'
-```
+   ```
    and in `_data/authors.yaml`:
 ```
 - Post, Matt
@@ -115,8 +116,8 @@ We then run Jekyll to build the site.
   {% endfor %}
 </div>
 ```
-where `_includes/paper.html` would be the template for displaying a single paper.
-For example, here is the shortened version of the code I use [to generate my website](https://mjpost.github.io/pubs.html):
+   where `_includes/paper.html` would be the template for displaying a single paper.
+   For example, here is the shortened version of the code I use [to generate my website](https://mjpost.github.io/pubs.html):
 ```
 <div class="pub">
 {% if include.paper.abstract %}
@@ -150,12 +151,12 @@ For example, here is the shortened version of the code I use [to generate my web
 
 </div>
 ```
-The template receives the current paper object via Jekyll, and can query it for different properties and use it to selectively display them.
-(This could help us avoid printing proceedings PDFs that are 404).
+   The template receives the current paper object via Jekyll, and can query it for different properties and use it to selectively display them.
+   (This could help us avoid printing proceedings PDFs that are 404).
 
 1. The same (or a different) script would generate all the individual conference paper templates (for example, https://aclanthology.info/papers/N18-2046/n18-2046).
 
-Once all the template files were generated, we could call Jekyll to build the site.
-Of course, we could also just have the Python script generate the complete site directly.
-The advantage of using Jekyll is that it has some nice syntax for each inserting code inside template pages.
-But it's not clear what the best option is.
+   Once all the template files were generated, we could call Jekyll to build the site.
+   Of course, we could also just have the Python script generate the complete site directly.
+   The advantage of using Jekyll is that it has some nice syntax for each inserting code inside template pages.
+   But it's not clear what the best option is.
