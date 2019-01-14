@@ -64,10 +64,12 @@ This is a sketch of how we could generate the complete site using Python + Jekyl
 The top level idea is to use Python scripts to generate the Jekyll data structures and HTML template pages.
 We then run Jekyll to build the site.
 
-1. The Python script would convert from the Anthology XML to Jekyll's YAML format.
-   We would have at least a [data file](https://jekyllrb.com/docs/datafiles/) containing a list of all publications, all authors, and all conferences.
-   Each conference would have a list of papers IDs associated with it, and the same for authors.
-   For example, in `_data/papers.yaml`, we might have:
+### Generate Jekyll data structures
+
+The Python script would convert from the Anthology XML to Jekyll's YAML format.
+We would have at least a [data file](https://jekyllrb.com/docs/datafiles/) containing a list of all publications, all authors, and all conferences.
+Each conference would have a list of papers IDs associated with it, and the same for authors.
+For example, in `_data/papers.yaml`, we might have:
 
 ```
 - id: post:2018:WMT
@@ -83,7 +85,9 @@ We then run Jekyll to build the site.
   venue: Proceedings of the Third Conference on Machine Translation
   year: '2018'
 ```
-   and in `_data/authors.yaml`:
+
+and in `_data/authors.yaml`:
+
 ```
 - Post, Matt
    variants:
@@ -94,12 +98,16 @@ We then run Jekyll to build the site.
   - post:2018:WMT
   - [etc.]
 ```
-   A nice feature of this step is that it could [incorporate our list of name variations](https://github.com/acl-org/acl-anthology/projects/4) so as to merge papers of the same names.
 
-1. The script would additionally generate all the Jekyll template files.
-   We would need a template `/people/NAME.html` for every NAME in the Anthology (e.g., https://aclanthology.info/people/marcin-junczys-dowmunt).
-   This template file would include [Liquid](https://jekyllrb.com/docs/liquid/) templating code that would loop through all the authors papers to display each one.
-   For example:
+A nice feature of this step is that it could [incorporate our list of name variations](https://github.com/acl-org/acl-anthology/projects/4) so as to merge papers of the same names.
+
+### Generate Jekyll templates
+
+The script would additionally generate all the Jekyll template files.
+We would need a template `/people/NAME.html` for every NAME in the Anthology (e.g., https://aclanthology.info/people/marcin-junczys-dowmunt).
+This template file would include [Liquid](https://jekyllrb.com/docs/liquid/) templating code that would loop through all the authors papers to display each one.
+For example:
+
 ```
 <div>
   <h1>NAME</h1>
@@ -116,8 +124,10 @@ We then run Jekyll to build the site.
   {% endfor %}
 </div>
 ```
-   where `_includes/paper.html` would be the template for displaying a single paper.
-   For example, here is the shortened version of the code I use [to generate my website](https://mjpost.github.io/pubs.html):
+
+where `_includes/paper.html` would be the template for displaying a single paper.
+For example, here is the shortened version of the code I use [to generate my website](https://mjpost.github.io/pubs.html):
+
 ```
 <div class="pub">
 {% if include.paper.abstract %}
@@ -151,12 +161,12 @@ We then run Jekyll to build the site.
 
 </div>
 ```
-   The template receives the current paper object via Jekyll, and can query it for different properties and use it to selectively display them.
-   (This could help us avoid printing proceedings PDFs that are 404).
+The template receives the current paper object via Jekyll, and can query it for different properties and use it to selectively display them.
+(This could help us avoid printing proceedings PDFs that are 404).
 
-1. The same (or a different) script would generate all the individual conference paper templates (for example, https://aclanthology.info/papers/N18-2046/n18-2046).
+The same (or a different) script would generate all the individual conference paper templates (for example, https://aclanthology.info/papers/N18-2046/n18-2046).
 
-   Once all the template files were generated, we could call Jekyll to build the site.
-   Of course, we could also just have the Python script generate the complete site directly.
-   The advantage of using Jekyll is that it has some nice syntax for each inserting code inside template pages.
-   But it's not clear what the best option is.
+Once all the template files were generated, we could call Jekyll to build the site.
+Of course, we could also just have the Python script generate the complete site directly.
+The advantage of using Jekyll is that it has some nice syntax for each inserting code inside template pages.
+But it's not clear what the best option is.
