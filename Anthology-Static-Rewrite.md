@@ -69,7 +69,7 @@ We then run Jekyll to build the site.
    Each conference would have a list of papers IDs associated with it, and the same for authors.
    For example, in `_data/papers.yaml`, we might have:
 
-   ```
+```
 - id: post:2018:WMT
   abstract: The field of machine translation faces an under-recognized problem because...
   address: Belgium, Brussels
@@ -82,7 +82,7 @@ We then run Jekyll to build the site.
   title: A Call for Clarity in Reporting BLEU Scores
   venue: Proceedings of the Third Conference on Machine Translation
   year: '2018'
-   ```
+```
    and in `_data/authors.yaml`:
 ```
 - Post, Matt
