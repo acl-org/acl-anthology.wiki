@@ -65,16 +65,93 @@ The top level idea is to use Python scripts to generate the Jekyll data structur
 We then run Jekyll to build the site.
 
 1. The Python script would convert from the Anthology XML to Jekyll's YAML format.
-
-1. A Python script converts the authoritative XML to YAML format.
-   It creates data structures [readable by Jekyll](https://jekyllrb.com/docs/datafiles/).
-   We would need a "papers" data structure for every paper in the Anthology.
-   Another data structure for "authors" would include a list of all the paper IDs for each author.
+   We would have at least a [data file](https://jekyllrb.com/docs/datafiles/) containing a list of all publications, all authors, and all conferences.
+   Each conference would have a list of papers IDs associated with it, and the same for authors.
+   For example, in `_data/papers.yaml`, we might have:
+```
+- id: post:2018:WMT
+  abstract: The field of machine translation faces an under-recognized problem because...
+  address: Belgium, Brussels
+  authors: Post, Matt
+  booktitle: Proceedings of the Third Conference on Machine Translation
+  link: http://www.statmt.org/wmt18/pdf/WMT019.pdf
+  month: October
+  pages: 186--191
+  publisher: Association for Computational Linguistics
+  title: A Call for Clarity in Reporting BLEU Scores
+  venue: Proceedings of the Third Conference on Machine Translation
+  year: '2018'
+```
+   and in `_data/authors.yaml`:
+```
+- Post, Matt
+   variants:
+   - Post, Mätt
+   - Pôst, Matt
+   - Post, Matthew J.
+  papers:
+  - post:2018:WMT
+  - [etc.]
+```
+   A nice feature of this step is that it could [incorporate our list of name variations](https://github.com/acl-org/acl-anthology/projects/4) so as to merge papers of the same names.
 
 1. The script would additionally generate all the Jekyll template files.
    We would need a template `/people/NAME.html` for every NAME in the Anthology (e.g., https://aclanthology.info/people/marcin-junczys-dowmunt).
-   A nice feature of this step is that it could [incorporate our list of name variations](https://github.com/acl-org/acl-anthology/projects/4) so as to merge papers of the same names.
    This template file would include [Liquid](https://jekyllrb.com/docs/liquid/) templating code that would loop through all the authors papers to display each one.
+   For example:
+```
+<div>
+  <h1>NAME</h1>
+  {% assign current_year = 0 %}
+  {% assign author = site.data.authors[NAME] %}
+  {% for pub in author.papers %}
+    {% if current_year != pub.year %}
+      <h2>{{ pub.year }}</h2>
+      {% assign current_year = pub.year %}
+    {% endif %}
+
+    {% include paper.html paper=pub id=forloop.index %}
+
+  {% endfor %}
+</div>
+```
+where `_includes/paper.html` would be the template for displaying a single paper.
+For example, here is the shortened version of the code I use [to generate my website](https://mjpost.github.io/pubs.html):
+```
+<div class="pub">
+{% if include.paper.abstract %}
+<span id="paper{{ include.id }}" class="abstract" title="{{ include.paper.abstract }}">
+  <i>{{ include.paper.title }}</i>.<br/>
+</span>
+{% else %}
+<i>{{ include.paper.title }}</i>.<br/>
+{% endif %}
+{% assign authors = include.paper.authors | split: ',' %}
+{% for author in authors %}
+  {% if forloop.last %}
+    {{ authorText }}.
+  {% elsif forloop.first and forloop.length == 2 %}
+    {{ authorText }} and
+  {% elsif forloop.rindex == 2 %}
+    {{ authorText }}, and
+  {% else %}
+    {{ authorText }},
+  {% endif %}
+{% endfor %}
+{{ include.paper.venue }}.<br/>
+
+{% if include.paper.poster %}
+[<a class="paper" href="{{ include.paper.poster }}">POSTER</a>]
+{% endif %}
+
+{% if include.paper.note %}
+&starf; <i>{{ include.paper.note }}</i>.
+{% endif %}
+
+</div>
+```
+The template receives the current paper object via Jekyll, and can query it for different properties and use it to selectively display them.
+(This could help us avoid printing proceedings PDFs that are 404).
 
 1. The same (or a different) script would generate all the individual conference paper templates (for example, https://aclanthology.info/papers/N18-2046/n18-2046).
 
