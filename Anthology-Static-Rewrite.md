@@ -104,8 +104,16 @@ A nice feature of this step is that it could [incorporate our list of name varia
 ### Generate Jekyll templates
 
 The script would additionally generate all the Jekyll template files.
-We would need a template `/people/NAME.html` for every NAME in the Anthology (e.g., https://aclanthology.info/people/marcin-junczys-dowmunt).
-This template file would include [Liquid](https://jekyllrb.com/docs/liquid/) templating code that would loop through all the authors papers to display each one.
+We would need to generate via Python a template `/people/NAME.html` for every NAME in the Anthology (e.g., https://aclanthology.info/people/marcin-junczys-dowmunt).
+We could use the existing HTML pages, substituting instantiated names and papers for [Liquid](https://jekyllrb.com/docs/liquid/) variables
+
+```
+{{ author.name }}
+```
+
+and
+
+templating code that would loop through all the authors papers to display each one.
 For example:
 
 ```
