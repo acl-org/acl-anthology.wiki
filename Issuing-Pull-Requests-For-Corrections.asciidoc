@@ -1,0 +1,18 @@
+If you are reading this page, it is likely because you filed an issue against the ACL Anthology noting an error that needs correcting, and were asked to issue the pull request yourself.
+We sincerely appreciate you taking the time to do this!
+Running the Anthology is a lot of work, and approving a pull request with a correction saves us a little time versus making the correction ourselves.
+This document describes how you can do so.
+
+## Quick Start
+
+1.  A paper ID in the Anthology looks something like `P18-4020`.
+    The `P18` denotes the event.
+1.  Find the XML file containing the authoritative data for the event.
+    These files can be found [in the `import/` directory](https://github.com/acl-org/acl-anthology/tree/master/import) in the root of the Anthology repo.
+1.  Find the XML entry corresponding to your paper.
+    This will be a line like [`<paper id=“4020”>`](https://github.com/acl-org/acl-anthology/blob/3b9eeb7bf1c5ba56d083821f0f6e4140d110d12a/import/P18.xml#L7244).
+1.  Make the corrections.
+    For small corrections, Github allows you to make them in the browser and issue a pull request directly against the repository.
+    For more complicated corrections, you may want to fork the repository, make the corrections on your master branch or some other branch, and then issue a pull request against the Anthology’s master branch.
+1.  When you submit the pull request, please reference the Github you are fixing.
+    You can do this by adding something like “This fixes #XXX”, where XXX is the issue ID.
