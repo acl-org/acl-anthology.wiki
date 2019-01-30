@@ -4,7 +4,7 @@ Running the Anthology is a lot of work, and approving a pull request with a corr
 This document describes how you can do so.
 
 ## Quick Start
-1. Please create a Github issue describing what yon want to see changed and why. This will serve as a reference point for any discussion that might occur.
+1. Please create a Github issue describing what yon want to see changed and why unless you have already done so. This will serve as a reference point for any discussion that might occur.
 1.  A paper ID in the Anthology looks something like `P18-4020`.
     The `P18` denotes the event.
 1.  Find the XML file containing the authoritative data for the event.
