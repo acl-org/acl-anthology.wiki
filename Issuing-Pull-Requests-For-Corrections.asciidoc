@@ -4,7 +4,7 @@ Running the Anthology is a lot of work, and approving a pull request with a corr
 This document describes how you can do so.
 
 ## Quick Start
-
+1. Please create a Github issue describing what yon want to see changed and why. This will serve as a reference point for any discussion that might occur.
 1.  A paper ID in the Anthology looks something like `P18-4020`.
     The `P18` denotes the event.
 1.  Find the XML file containing the authoritative data for the event.
@@ -14,5 +14,5 @@ This document describes how you can do so.
 1.  Make the corrections.
     For small corrections, Github allows you to make them in the browser and issue a pull request directly against the repository.
     For more complicated corrections, you may want to fork the repository, make the corrections on your master branch or some other branch, and then issue a pull request against the Anthology’s master branch.
-1.  When you submit the pull request, please reference the Github you are fixing.
+1.  When you submit the pull request, please reference the Github issue you are fixing.
     You can do this by adding something like “This fixes #XXX”, where XXX is the issue ID.
