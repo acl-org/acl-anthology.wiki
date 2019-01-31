@@ -8,9 +8,9 @@ This document describes how you can do so.
 1.  A paper ID in the Anthology looks something like `P18-4020`.
     The `P18` denotes the event.
 1.  Find the XML file containing the authoritative data for the event.
-    These files can be found [in the `import/` directory](https://github.com/acl-org/acl-anthology/tree/master/import) in the root of the Anthology repo.
+    These files can be found [in the import/ directory](https://github.com/acl-org/acl-anthology/tree/master/import) in the root of the Anthology repo.
 1.  Find the XML entry corresponding to your paper.
-    This will be a line like [`<paper id=“4020”>`](https://github.com/acl-org/acl-anthology/blob/3b9eeb7bf1c5ba56d083821f0f6e4140d110d12a/import/P18.xml#L7244).
+    This will be a line like [<paper id=“4020”>](https://github.com/acl-org/acl-anthology/blob/3b9eeb7bf1c5ba56d083821f0f6e4140d110d12a/import/P18.xml#L7244).
 1.  Make the corrections.
     For small corrections, Github allows you to make them in the browser and issue a pull request directly against the repository.
     For more complicated corrections, you may want to fork the repository, make the corrections on your master branch or some other branch, and then issue a pull request against the Anthology’s master branch.
