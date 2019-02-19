@@ -6,6 +6,8 @@ Reported problems include:
 
 - Citations from Anthology papers (both incoming and outgoing) do not appear in the Scholar citation graphs, or count towards Google's author metrics.
 
+- ACL publications [do not trigger alerts](https://github.com/acl-org/acl-anthology/issues/126) that users have set.
+
 - Papers in the Anthology appear low in search results, often behind sites which are just mirrors.
 
 Discussions with Google suggest that the main problem is that the Anthology is distributed over two sites. The main site, including paper and author information and citation files, are hosted at [aclanthology.info](http://aclanthology.info), but the linked PDFs are hosted at [aclweb.org/anthology](http://aclweb.org/anthology). This apparently raises flags in Google Scholar search.
