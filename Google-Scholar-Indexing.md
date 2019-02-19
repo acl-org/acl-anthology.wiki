@@ -8,6 +8,6 @@ Reported problems include:
 
 - Papers in the Anthology appear low in search results, often behind sites which are just mirrors.
 
-Discussions with Google suggest that the main problem is that the Anthology is distributed over two sites. The main site, including paper and author information and citation files, are hosted at [aclanthology.info](http://aclanthology.info), but the linked PDFs are hosted at [aclweb.org/anthology]. This apparently raises flags in Google Scholar search.
+Discussions with Google suggest that the main problem is that the Anthology is distributed over two sites. The main site, including paper and author information and citation files, are hosted at [aclanthology.info](http://aclanthology.info), but the linked PDFs are hosted at [aclweb.org/anthology](http://aclweb.org/anthology). This apparently raises flags in Google Scholar search.
 
 The reason for this bifurcation is that the Anthology runs on a dynamic engine that cannot be hosted at aclweb.org for technical reasons. We are therefore in the midst of a [static rewrite of the Anthology](https://github.com/acl-org/acl-anthology/wiki/Anthology-Static-Rewrite). This will allow us to publish the entire site under aclweb.org, removing the problems listed above. We also hope that the static site will be faster than the current one.
