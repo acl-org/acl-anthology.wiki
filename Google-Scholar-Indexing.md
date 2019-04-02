@@ -1,3 +1,8 @@
+**Update April 2019**
+
+We believe this issue is now resolved.
+Please feel free to file an issue if you find more problems.
+
 February 2019
 
 We commonly receive reports of problems with Google Scholar indexing. We share the opinion of many that this is a serious problem. This document summarizes our understanding of the nature of the problem and our plans to address it. This is one of our top priorities for 2019, and we believe we will have it fixed by March of 2019.
