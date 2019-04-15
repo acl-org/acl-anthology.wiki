@@ -6,3 +6,7 @@ Also, please let us know if you know of other ACL volumes missing from the Antho
   - 1989
   - 1991
   - 2003
+
+We also have a number of poorly-scanned collections that would be nice to re-ingest, if we could locate a physical copy:
+
+- [ICCL / COLING 1994](https://aclweb.org/anthology/events/coling-1994/)
