@@ -38,3 +38,20 @@ Each author/editor name must have exactly one `<last>` element and at most one `
 - The `<first>` element contains all other names, including middle names/initials.
 
 Ideally, the name should appear in the XML the same way that it does on the original paper. For example, if the original paper has only a first initial and last name, like `A. Joshi`, the XML should also have only a first initial and last name: `<first>A.</first> <last>Joshi</last>`. If you know the full first name, please use the `complete` attribute to record it: `<first complete="Aravind">A.</first> <last>Joshi</last>`. Similarly for middle and last initials.
+
+# Link fields
+
+Paper PDFs are linked in three ways.
+
+- `<url>URL</url>`: URL of Anthology-hosted PDF.
+- `<paper href="URL">...</paper>`: URL of externally-hosted, non-ACL-sponsored PDF (currently used mainly for LREC)
+- `<href>URL</href>`: URL of externally-hosted, ACL-sponsored PDF (currently used mainly for TACL)
+
+Other files can be linked as well:
+
+- `<software>filename</software>`
+- `<dataset>filename</dataset>`
+- `<attachment type="...">filename</attachment>` where the type is 'note', 'presentation', 'poster', 'attachment', or missing
+- `<mrf src="latexml">filename.xhtml</mrf>` (machine readable format?)
+- `<video href="URL" tag="video"/>`
+
