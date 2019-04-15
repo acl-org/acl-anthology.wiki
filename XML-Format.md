@@ -12,20 +12,29 @@ Each `<paper>` element has several child elements:
 - `<editor>`: The editors (see [below](#authors-and-editors) for more details)
 - and others.
 
-# Text
+# Text Fields
 
 Text fields (`<title>`, `<author>`, etc.) are written in Unicode (UTF-8). The following elements are currently allowed for formatting:
 
 - `<tex-math>`: math formulas, coded using TeX (equivalent to TeX `$...$`). For example: `An <tex-math>O(n^3)</tex-math> Algorithm for Parsing Context-Free Grammars`.
-- `<url>`: a URL
-- `<i>`: italics
-- `<b>`: boldface
+- `<url>`: a URL, displayed in <tt>typewriter font</tt> and hyperlinked
+- `<i>`: <i>italics</i>
+- `<b>`: <b>boldface</b>
 
-# Title
+Below are additional guidelines for specific fields.
 
-The title should be written in title-case. The Anthology doesn't currently have strict rules about details of title-casing. The title should follow the [guidelines above for text](#text). Additionally, characters which should be preserved even when a bibliography style uppercases or lowercases the title should be placed inside a `<fixed-case>` element (this serves the same purpose as curly braces in BibTeX). For example:
+## Title
+
+The title should be written in title-case. The Anthology doesn't currently have rules for what "title-case" means exactly, but individual meetings/journals might. Characters whose case should be preserved even when a bibliography style uppercases or lowercases the title should be placed inside a `<fixed-case>` element (this serves the same purpose as curly braces in BibTeX). For example:
 
     <title>The <fixed-case>ACL</fixed-case> <fixed-case>A</fixed-case>nthology: Current State and Future Directions</title>
 
-# Authors and Editors
+## Authors and Editors
 
+Each author/editor name must have exactly one `<last>` element and at most one `<first>` element. 
+
+- The `<last>` element contains the name(s) by which papers are cited and their bibliography entries are sorted alphabetically. If an author has only a single name, that name should go into the `<last>` element. A "lineage" like `Jr.` or `III` should go into the `<last>` element.
+
+- The `<first>` element contains all other names, including middle names/initials.
+
+Ideally, the name should appear in the XML the same way that it does on the original paper. For example, if the original paper has only a first initial and last name, like `A. Joshi`, the XML should also have only a first initial and last name: `<first>A.</first> <last>Joshi</last>`. If you know the full first name, please use the `complete` attribute to record it: `<first complete="Aravind">A.</first> <last>Joshi</last>`. Similarly for middle and last initials.
