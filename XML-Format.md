@@ -52,6 +52,8 @@ Other files can be linked as well:
 - `<software>filename</software>`
 - `<dataset>filename</dataset>`
 - `<attachment type="...">filename</attachment>` where the type is 'note', 'presentation', 'poster', 'attachment', or missing
-- `<mrf src="latexml">filename.xhtml</mrf>` (machine readable format?)
+- `<mrf src="latexml">filename.xhtml</mrf>` (machine readable format? Mr. F?)
 - `<video href="URL" tag="video"/>`
+- `<revision id="2">Q15-1022v2</revision>`
+- `<erratum id="1">Q15-1022e1</erratum>`
 
