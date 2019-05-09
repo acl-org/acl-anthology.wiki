@@ -37,7 +37,32 @@ Each author/editor name must have exactly one `<last>` element and at most one `
 
 - The `<first>` element contains all other names, including middle names/initials.
 
-Ideally, the name should appear in the XML the same way that it does on the original paper. For example, if the original paper has only a first initial and last name, like `A. Joshi`, the XML should also have only a first initial and last name: `<first>A.</first> <last>Joshi</last>`. If you know the full first name, please use the `complete` attribute to record it: `<first complete="Aravind">A.</first> <last>Joshi</last>`. Similarly for middle and last initials.
+The name should appear in the XML the same way that it does on the original paper. For example, if the original paper has only a first initial and last name, like `A. Joshi`, the XML should also have only a first initial and last name: `<first>A.</first> <last>Joshi</last>`.
+
+The Anthology also needs to know what individual a name refers to. There are two ways to do this. 
+
+**Variant method.** If a person goes by multiple names, like `Aravind Joshi` and `Aravind K. Joshi`, all names should be entered into the file `data/yaml/name_variants.yaml`. An example entry would be:
+
+    - canonical: Aravind Joshi
+      id: aravind-joshi
+      variants:
+      - Aravind K. Joshi
+
+The `canonical` name is the one that the Anthology displays by default. Regarding the optional `id`, please see below. The `variants` must be globally unique.
+
+**ID method.** Alternatively, the referent of the name can be indicated in the XML file itself using the `id` attribute:
+
+    <author id="aravind-joshi"><first>A.</first> <last>Joshi</last></author>
+
+When should each of the two methods be used?
+
+- The variant method is better for names that are _likely to be unique_ (because variant names must be unique) and _likely to be reused_ (because variant names don't need special annotation to be resolved correctly).
+
+- The ID method is better for names that are either _likely to be non-unique_ (for example, a name abbreviated to use just a first initial) or _unlikely to be reused_ (for example, a misspelling).
+
+The Anthology enforces the constraint that each name must always use the variant method or always use the ID method. This is to reduce the chance of a newly ingested paper having an author name that is not resolved correctly.
+
+An ID can be any unique string that uses only characters allowed in URLs. Usually it is based on the author's canonical name, but in the case of two authors with a name in common, the ID could add a middle initial to distinguish them, or failing that, the current convention is to append the author's PhD institution to their ID (e.g., `aravind-joshi-upenn`).
 
 # Link fields
 
