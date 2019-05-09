@@ -14,30 +14,29 @@ Using this scheme, there are two tasks:
 
 # DOI Export
 
-We assign a digital object identifier (DOI) for each paper published by ACL and export an XML file for DOI registration on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome). The task can be found in `lib/tasks/doi_export.rake`.
+We assign a digital object identifier (DOI) for each paper published by ACL and export an XML file for DOI registration on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome). 
 
-Usage:
-Pass depositor's name and email, proceeding, and the workshops to be ignored (optional) as parameter. Multiple workshops are separated by a whitespace.  Papers from non-ACL publishers will also be skipped. 
+We need to create a new Python script that reads the XML and finds all papers (perhaps per XML file) that do not have DOIs assigned.
 
-```	
-# <name, email, whole volume to export, offsets to exclude>
+From this, we create a file per DOI format, to upload and get DOI assignments.
+These cost $1 each (ACL pays).
 
-# Export XML for all volumes in W15, except for W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21
-$ rake export:doi_single['name','name@email.com','W15','W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21']
+Example usage:
 
-# Export XML for all volumes in P15
-$ rake export:doi_single['name','name@email.com','P15']
+```bash
+$ ./bin/doi/export.py P15 > doi_upload.xml
 ```
 
-The saved data will be exported to the folder `export/doi` and each volume will be in a single CrossRef Import format XML file. Next, we upload the XML files on [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome) to finish the registration process. After this, CrossRef will email the depositor for the submission status (e.g., successfully registered DOIs).
+Then, we upload the XML files to [CrossRef](https://doi.crossref.org/servlet/useragent?func=showHome) to finish the registration process. 
+After this, CrossRef will email the depositor for the submission status (e.g., successfully registered DOIs).
 
 # DOI Import
-We inject the generated DOIs (as an XML element \<doi\>...\</doi\>) into the Anthology ACL XML files under `import` folder, allowing the DOIs to be imported to the database. The task can be found in `lib/tasks/doi_inject.rake`.  Note that the `import:xml` rake command needs to be re-executed for the DOIs to show up in the database and in the application views.
 
-Usage:
-Please specify the proceeding and the workshops that should be skipped (optional) in the parameter. Multiple workshops are separated by a whitespace. Papers from non-ACL publishers (specified in the second argument), and papers already having DOIs in the ACL Anthology XML input will also be skipped.  The usage roughly follows the previous DOI export format.
+We need to write another script to ingest this data.
+Suggest use case:
 
-```    
-rake import:doi['W15','W15-01 W15-02 W15-03 W15-04 W15-18 W15-19 W15-20 W15-21']
-rake import:doi['P15'] 
+```bash
+$ cat doi_export_file.xml | ./bin/doi/import.py
 ```
+
+The script could infer the Anthology IDs and add them to the XML files, if not already present.
