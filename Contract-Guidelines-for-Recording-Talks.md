@@ -10,21 +10,20 @@ The contractor shall:
 
 ## Uploading videos
 
-The contractor shall contact the director of the ACL Anthology, who will provided shared access to our account. The contractor shall organize all papers into a folder named according to the conference, e.g., "ACL 2018".
+The contractor shall contact the director of the ACL Anthology, who will provided shared access to our account. The contractor shall organize all videos into a folder named according to the conference, e.g., "ACL 2018".
 
 ## Formatting videos
 
 Video metadata shall be entered as follows:
 
 - The title of each conference talk shall be the title of the paper. For invited and plenary talks that are not associated with a paper, the title will be the talk or session title.
-- The video description shall be formatted as follows. On the first line, the word "Authors: ", followed by a comma-separate list of the authors (e.g., "Emily Scallopshammer, Steven P. Burlap, and Xiao Zhang"). This shall be follow by a blank line, and the abstract. Finally, another blank, link, and then a link to the ACL Anthology paper, prefixed by the word "Paper: ", e.g., "Paper: https://www.aclweb.org/anthology/P19-1001
-- Finally, the last line of the video description should be a link to the ACL Anthology paper ID, e.g., `https://www.aclweb.org/anthology/P18-1007`.
+- The video description shall be formatted as follows. On the first line, the word "Authors: ", followed by a comma-separate list of the authors (e.g., "Emily Scallopshammer, Steven P. Burlap, and Xiao Zhang"). This shall be follow by a blank line, and the abstract. Finally, another blank, link, and then a link to the ACL Anthology paper using its canonical URL, prefixed by the word "Paper: ", e.g., "Paper: https://www.aclweb.org/anthology/P19-1001
 
 An example can be found here: https://vimeo.com/285807834
 
 ## Sharing a TSV
 
-The contractor shall provide a TSV or CSV file with two columns. The first column is a link to the public video on Vimeo. The second column is a link to the ACL Anthology paper page. For example:
+The contractor shall provide a TSV or CSV file with two columns. The first column is a link to the public video on Vimeo. The second column is the canonical URL of the corresponding ACL Anthology paper page. For example:
 
 ```
 video,paper
