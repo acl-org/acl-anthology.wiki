@@ -1,6 +1,5 @@
 This document describes a number of contractual items that ACL conferences should include in any agreements with third parties for video recording of talks at conferences. 
 These items simplify the ingestion process into the Anthology, both making the ingestion possible, and vastly reducing the number of valuable volunteer hours needed to do so.
-Importantly, final payment *should not be delivered* before all these items are met. 
 
 The contractor shall:
 
