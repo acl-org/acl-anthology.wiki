@@ -11,6 +11,8 @@ e.g.,
 10.18653/v1/W19-5203
 ```
 
+and can be accessed online via the DOI page (<http://doi.org/10.18653/v1/W19-5203>), which then redirects to the Anthology page (<https://www.aclweb.org/anthology/W19-5203>).
+
 (**Note: Prior to 2016, ACL used the prefix 10.3115**)
 
 Creating DOIs and adding them to our XML is part of the ingestion process.
