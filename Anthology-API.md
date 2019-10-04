@@ -13,3 +13,6 @@ anthology = Anthology(importdir=XML_DIR)
     for id_, paper in anthology.papers.items():
         print(paper.full_id, paper.get_title('text'))
 ```
+
+Here, `XML_DIR` is the directory containing the `xml/` directory.
+This script will print out every paper in the Anthology, along with its title.
