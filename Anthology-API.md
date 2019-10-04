@@ -7,6 +7,7 @@ You can view those scripts for an example usage, for example, for how to iterate
 Here is a quick example:
 
 ```python
+from anthology import Anthology
 
 anthology = Anthology(importdir=XML_DIR)
     for id_, paper in anthology.papers.items():
