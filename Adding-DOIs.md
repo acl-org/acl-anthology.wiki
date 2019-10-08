@@ -28,9 +28,9 @@ We assign a digital object identifier (DOI) for each paper published by ACL and 
 To create these, use the script [generate_crossref_doi_metadata.py](https://github.com/acl-org/acl-anthology/blob/master/bin/generate_crossref_doi_metadata.py), which takes a list of volume IDs and creates the XML file.
 
 ```bash
-$ ./generate_crossref_doi_metadata.py P19-1 P19-2 P19-3 P19-4 $(for num in $(seq 32 54); do echo " W19-$num"; done) > acl2019_doi.xml
-
-```/Users/post/Dropbox/Screenshots/Screenshot 2019-09-12 16.09.05.png
+$ ./bin/generate_crossref_doi_metadata.py P19-1 P19-2 P19-3 P19-4 \
+    $(for num in $(seq 32 54); do echo " W19-$num"; done) > acl2019_doi.xml
+```
 
 Then, navigate to <https://doi.crossref.org/servlet/useragent>, and login. Click on "Upload Submissions". Choose your XML file, and for type select "Metadata" (the default). Upload the file, and it is queued for ingestion.
 
@@ -57,7 +57,8 @@ It iterates through all papers in the volumes, checks whether the DOI URL resolv
 You can then commit this, push to Github, and create a pull request.
 
 ```bash
-$ python3 ./bin/add_dois.py P19-1 P19-2 P19-3 P19-4 $(for num in $(seq 32 54); do echo " W19-$num"; done)
+$ python3 ./bin/add_dois.py P19-1 P19-2 P19-3 P19-4 \
+    $(for num in $(seq 32 54); do echo " W19-$num"; done)
 Attempting to add DOIs for P19-1
 Identified as Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics
 -> [P19-1000] Skipping since DOI http://dx.doi.org/10.18653/v1/P19-1000 doesn't exist
