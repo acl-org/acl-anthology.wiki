@@ -3,9 +3,9 @@ These items simplify the ingestion process into the Anthology, both making the i
 
 The contractor will:
 
-- Upload the videos to our shared Vimeo account.
-- Format each video's title and description according to the details below.
-- Provide a tab-separated value (TSV) file linking the public Vimeo pages with the Anthology paper pages.
+1. Upload the videos to our shared Vimeo account.
+2. Format each video's title and description according to the details below.
+3. Provide a tab-separated value (TSV) file linking the public Vimeo pages with the Anthology paper pages.
 
 ## Uploading videos
 
