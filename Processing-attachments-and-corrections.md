@@ -29,4 +29,25 @@ This is a time-consuming task that is ideally done at least quarterly.
 
 # Corrections
 
-[Coming soon]
+1. Start with the CSV-converted Excel Spreadsheet as above.
+
+2. Run the script `bin/extract_corrections_for_processing.py CSV_FILE`. 
+   This will create a `corrections` directory, with a file for each correction that was submitted.
+   Ideally, this is one line, with three arguments that can be passed to the revision script.
+
+3. Manually inspect each file.
+   Correct the explanation to a short, neutral, third-person, scientific account of the changes.
+   Ensure that the file downloads correctly via `wget`.
+
+4. Run the script `bin/add_revision.py ANTH_ID "DOWNLOAD_PATH" "EXPLANATION"`.
+   Both DOWNLOAD_PATH and EXPLANATION may have shell meta-characters so quote them.
+   The script attempts to validate that downloaded files are PDFs but the checking may not be perfect.
+
+5. Files are again written to `~/anthology-files/pdf/...`.
+   The original is downloaded, copied to v1, and overwritten.
+   The revision is saved as a revision and overwrites the original so it is served by default.
+
+6. Double-check and then commit the XML changes that were made.
+   Create a PR.
+   Once it is cleared, rsync the files as above.
+   Then clean out `~/anthology-files/pdf`.
