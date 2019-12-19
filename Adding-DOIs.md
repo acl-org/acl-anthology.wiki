@@ -32,6 +32,8 @@ $ ./bin/generate_crossref_doi_metadata.py P19-1 P19-2 P19-3 P19-4 \
     $(for num in $(seq 32 54); do echo " W19-$num"; done) > acl2019_doi.xml
 ```
 
+You can validate your XML file [here](https://www.crossref.org/02publishers/parser.html).
+
 Then, navigate to <https://doi.crossref.org/servlet/useragent>, and login. Click on "Upload Submissions". Choose your XML file, and for type select "Metadata" (the default). Upload the file, and it is queued for ingestion.
 
 You can click on the "Administration" tab and hit "Search" (without filling in any boxes) to see the status.
