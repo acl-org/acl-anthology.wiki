@@ -1,7 +1,5 @@
-Welcome to the ACL Anthology wiki. These pages are a combination of user- and developer-facing information.
+Welcome to the ACL Anthology wiki. 
+Most of the pages here pertain to administration and maintenance of the Anthology.
+For more user-facing documentation, you may wish to start with [our FAQ](https://www.aclweb.org/anthology/faq/).
 
-## Information for users of the Anthology
-
-
-## Maintenance and development
 
