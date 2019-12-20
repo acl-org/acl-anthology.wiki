@@ -70,3 +70,5 @@ Adding DOI 10.18653/v1/P19-1003
 Adding DOI 10.18653/v1/P19-1004
 ...
 ```
+
+It takes a while to run because it limits queries to one per second, and will also adhere to 429 "retry-after" complaints from the web server.
