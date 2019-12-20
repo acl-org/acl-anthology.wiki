@@ -51,3 +51,17 @@ This is a time-consuming task that is ideally done at least quarterly.
    Create a PR.
    Once it is cleared, rsync the files as above.
    Then clean out `~/anthology-files/pdf`.
+
+# Reporting
+
+When you're finished, use the script `bin/summarize_additions.py` to produce a list of changes.
+This script takes the git diff with the corrections on `STDIN`, and writes a formatted list of changes to `STDOUT`.
+Assuming you are on a branch and have committed, I suggest:
+
+```bash
+git diff master | ./bin/summarize_additions.py | pbcopy
+```
+
+(`pbcopy` available only on a Mac).
+
+These should then be announced [in the newsgroup](https://groups.google.com/forum/#!forum/acl-anthology).
