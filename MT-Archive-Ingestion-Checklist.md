@@ -21,6 +21,9 @@ Note that there are many special cases for volumes being ingested, partially due
 3. Verify that there is a bijection between the titles on the webpage and in the TSV file.
 
 4. Check name spellings and so on.
+   Names with two parts (e.g., "Matt Post") can stay as they are.
+   Names with more parts should be manually split into last and first names (e.g., "Van Durme, Benjamin").
+   There are many typos, so please take some time to find them.
    Any corrections, please issue as a PR against that repo.
 
 5. Run the ingestion script (you need a copy of the [acl-anthology](https://github.com/acl-org/acl-anthology/) repo).
