@@ -1,5 +1,11 @@
 So you want to help ingest the many conferences in the MT Archive. Wonderful!
 
+## Background
+
+The [MT Archive](http://www.mt-archive.info) is a large collection of papers in machine translation reaching back to the beginning of the field. The site was created and maintained by John Hutchins until around 2015 as a wonderful service to the community. The one downside is that he built all of the resources by hand, using Microsoft Word to make documents and then exporting them to HTML.
+
+Through a collaboration with the [EAMT](http://www.eamt.org), the Anthology has undertaken the two-step task of (a) digitizing the resources in the Archive and (b) ingesting them into the Anthology. We have mostly completed step (a), and are now hoping to crowdsource step (b), ingesting conferences one by one. This document will tell you how to do that.
+
 ## Important resources
 
 We have converted the MT Archive into TSV files, roughly organized by venue and year:
@@ -35,3 +41,14 @@ Note that there are many special cases for volumes being ingested, partially due
 This will do two things: (a) create a file `acl-anthology/data/xml/1994.amta.xml` and (b) download and copy the PDFs to `~/anthology-files/pdf/amta/*`.
 
 6. Add the XML file to the Anthology repo, and create a PR against our master branch. Tarball up the PDF files, and add them to the PR.
+
+## Complications
+
+There are many complications. If you encounter one of these, it will likely have to be handled by the Anthology director, so please move on to a more simple conference.
+
+*  A conference with attached workshops
+*  Conferences with multiple volumes
+
+## Priority
+
+Our first priority is the conferences EAMT, AMTA, and MT Summit. We prefer to ingest them chronologically.
