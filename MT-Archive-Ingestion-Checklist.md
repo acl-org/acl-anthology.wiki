@@ -34,7 +34,7 @@ Note that there are many special cases for volumes being ingested, partially due
 
 5. Run the ingestion script (you need a copy of the [acl-anthology](https://github.com/acl-org/acl-anthology/) repo).
 
-       acl-anthology/bin/ingest_tsv.py mt-archive/data/amta/1994.amta.tsv mt-archive/data/amta/1996.amta.tsv mt-archive/conference-list.tsv
+       acl-anthology/bin/ingest_tsv.py mt-archive/data/amta/1994.amta.tsv mt-archive/conference-list.tsv
 
    (The `conference-list.tsv` file is just the Google spreadsheet above, exported to TSV).
 
