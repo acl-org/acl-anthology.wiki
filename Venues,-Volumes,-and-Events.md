@@ -29,7 +29,7 @@ The raw data for each venue is stored in [XML files](https://github.com/acl-org/
 
 ## Volumes
 
-Venues issue volumes. Prior to 2020, volumes were identified by a two-digit number for `W` and a single-digit number for all other letters. Volumes are listed underneath [https://www.aclweb.org/anthology/volumes]. Example volume names were [P19-5](https://www.aclweb.org/anthology/volumes/P19-5/) and [W19-52](https://www.aclweb.org/anthology/volumes/W19-52/).
+Venues issue volumes. Prior to 2020, volumes were identified by a two-digit number for `W` and a single-digit number for all other letters. Volumes are listed underneath https://www.aclweb.org/anthology/volumes. Example volume names were [P19-5](https://www.aclweb.org/anthology/volumes/P19-5/) and [W19-52](https://www.aclweb.org/anthology/volumes/W19-52/).
 
 Modern volume names are not restricted in this way, but can be named with arbitrary strings under `[a-z0-9]+`. Examples include [2020.acl-main](https://www.aclweb.org/anthology/volumes/2020.acl-main/) and [2020.autosimtrans-1](https://www.aclweb.org/anthology/volumes/2020.autosimtrans-1).
 
