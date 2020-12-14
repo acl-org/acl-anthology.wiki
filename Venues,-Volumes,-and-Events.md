@@ -4,7 +4,7 @@ Venues in the Anthology are conferences and journals where papers are published.
 
 * Main conferences within ACL like [ACL](https://www.aclweb.org/anthology/venues/acl) itself, [NAACL](https://www.aclweb.org/anthology/venues/naacl), and [EMNLP](https://www.aclweb.org/anthology/venues/emnlp), [LREC](https://www.aclweb.org/anthology/venues/, and the journal [Computational Linguistics](https://www.aclweb.org/anthology/venues/cl)
 * Workshops like [SSST](https://www.aclweb.org/anthology/venues/ssst)
-* Non-ACL events like [LREC](https://www.aclweb.org/anthology/venues/lrec).
+* Non-ACL events like [LREC](https://www.aclweb.org/anthology/venues/lrec)
 
 Venues have first-order representation in the Anthology in [data/yaml/venues.yaml](https://github.com/acl-org/acl-anthology/tree/master/data/yaml/venues.yaml). Here is an example entry for [ACL](https://www.aclweb.org/anthology/venues/acl/):
 
@@ -31,7 +31,7 @@ The raw data for each venue is stored in [XML files](https://github.com/acl-org/
 
 Venues issue volumes. Prior to 2020, volumes were identified by a two-digit number for `W` and a single-digit number for all other letters. Volumes are listed underneath [https://www.aclweb.org/anthology/volumes]. Example volume names were [P19-5](https://www.aclweb.org/anthology/volumes/P19-5/) and [W19-52](https://www.aclweb.org/anthology/volumes/W19-52/).
 
-Modern volume names are not restricted in this way, but can be named with arbitrary strings under `[a-z0-9]+`. Examples include [2020.acl-main](https://www.aclweb.org/anthology/volumes/2020.acl-main/) and [2020.autosimtrans-1](https://www.aclweb.org/anthology/volumes/2020-autosimtrans-1).
+Modern volume names are not restricted in this way, but can be named with arbitrary strings under `[a-z0-9]+`. Examples include [2020.acl-main](https://www.aclweb.org/anthology/volumes/2020.acl-main/) and [2020.autosimtrans-1](https://www.aclweb.org/anthology/volumes/2020.autosimtrans-1).
 
 Note that the association between volumes and venues is clear in the new-style ID, and indirect in the old-style one. For venues that have an "oldstyle letter" assigned, the association can be computed, but for those without, this cannot be done. The association with "W"-style volumes with the venues must be done via the `joint.xml` file described in the next section.
 
