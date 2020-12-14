@@ -2,7 +2,7 @@
 
 Venues in the Anthology are conferences and journals where papers are published. Each venue has [its own venue page](https://www.aclweb.org/anthology/venues/). Examples include the following:
 
-* Main conferences within ACL like [ACL](https://www.aclweb.org/anthology/venues/acl) itself, [NAACL](https://www.aclweb.org/anthology/venues/naacl), and [EMNLP](https://www.aclweb.org/anthology/venues/emnlp), [LREC](https://www.aclweb.org/anthology/venues/, and the journal [Computational Linguistics](https://www.aclweb.org/anthology/venues/cl)
+* Main conferences within ACL like [ACL](https://www.aclweb.org/anthology/venues/acl) itself, [NAACL](https://www.aclweb.org/anthology/venues/naacl), and [EMNLP](https://www.aclweb.org/anthology/venues/emnlp), and the journal [Computational Linguistics](https://www.aclweb.org/anthology/venues/cl)
 * Workshops like [SSST](https://www.aclweb.org/anthology/venues/ssst)
 * Non-ACL events like [LREC](https://www.aclweb.org/anthology/venues/lrec)
 
@@ -25,7 +25,7 @@ There are a number of binary variables, which default to `False`. `is_acl` denot
 
 `is_toplevel` determines whether the event is displayed on the front page of the Anthology.
 
-The raw data for each venue is stored in [XML files](https://github.com/acl-org/acl-anthology/tree/master/data/xml), one per year. For example, ACL in 2020 is `2020.acl.xml`; in 2019 and before, it was `Pyy.xml` (`yy` the year).
+The raw data for each venue is stored in [XML files](https://github.com/acl-org/acl-anthology/tree/master/data/xml), one per year. For example, ACL in 2020 is `2020.acl.xml`; in 2019 and before, it was `Pyy.xml` (where `yy` is the year).
 
 ## Volumes
 
@@ -33,7 +33,7 @@ Venues issue volumes. Prior to 2020, volumes were identified by a two-digit numb
 
 Modern volume names are not restricted in this way, but can be named with arbitrary strings under `[a-z0-9]+`. Examples include [2020.acl-main](https://www.aclweb.org/anthology/volumes/2020.acl-main/) and [2020.autosimtrans-1](https://www.aclweb.org/anthology/volumes/2020.autosimtrans-1).
 
-Note that the association between volumes and venues is clear in the new-style ID, and indirect in the old-style one. For venues that have an "oldstyle letter" assigned, the association can be computed, but for those without, this cannot be done. The association with "W"-style volumes with the venues must be done via the `joint.xml` file described in the next section.
+There is a one-to-one association between volumes and venues through their Anthology ID, but in case of the oldstyle "W"-volumes, this venue is always the generic ["workshop" venue](https://www.aclweb.org/anthology/venues/ws/).  To associate these volumes with more specific venues, we need the `joint.yaml` file described in the next section.
 
 ## Events
 
@@ -44,7 +44,7 @@ Events can be joint events. This term unfortunately has two meanings:
 1. Two venues might issue joint proceedings; for example, in 2015, ACL and IJCNLP held a joint conference in Beijing.
 2. Two venues might be co-located; for example, when a workshop is attached to a larger conference.
 
-The file [joint.xml](https://github.com/acl-org/acl-anthology/blob/master/data/yaml/joint.yaml) comes into play in both situations. In the first situation, the proceedings have to be assigned an Anthology ID, so we must choose one of the venue slugs. For ACL-IJCNLP 2015, `P` was used. This automatically associates the venue with ACL. However, we also want the volumes created in this event to be associated with [the IJCNLP venue](https://www.aclweb.org/anthology/venues/ijcnlp). To do this, we create the following entry in [data/yaml/joint.yaml](https://github.com/acl-org/acl-anthology/tree/master/data/yaml/joint.yaml):
+The file [joint.yaml](https://github.com/acl-org/acl-anthology/blob/master/data/yaml/joint.yaml) comes into play in both situations. In the first situation, the proceedings have to be assigned an Anthology ID, so we must choose one of the venue slugs. For ACL-IJCNLP 2015, `P` was used. This automatically associates the venue with ACL. However, we also want the volumes created in this event to be associated with [the IJCNLP venue](https://www.aclweb.org/anthology/venues/ijcnlp). To do this, we create the following entry in [data/yaml/joint.yaml](https://github.com/acl-org/acl-anthology/tree/master/data/yaml/joint.yaml):
 
 ```yaml
 ijcnlp:
@@ -67,7 +67,7 @@ emnlp:
 
 Here, note the alternate but equivalent single-line YAML formatting, as well as the modernized volume ID formats.
 
-The `joint.xml` file is used for one additional purpose: associating old W-style events with their venue codes. For example, the complete volume history of the Conference on Machine Translation (WMT) is established with this entry:
+The `joint.yaml` file is also needed to associate oldstyle "W"-events with their more specific venue codes. For example, the complete volume history of the Conference on Machine Translation (WMT) is established with this entry:
 
 ```yaml
 wmt:
