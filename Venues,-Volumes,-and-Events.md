@@ -15,7 +15,7 @@ acl:
   is_toplevel: true
   name: Annual Meeting of the Association for Computational Linguistics
   oldstyle_letter: P
-``
+```
 
 The top-level key is the venue's [slug](https://wordpress.org/support/article/glossary/#slug). This is used to create its venue name and, since 2020, in the [Anthology ID](https://www.aclweb.org/anthology/info/ids/). Prior to 2020, a single letter was used for Anthology IDs for some venues, e.g., `P` as indicated here for ACL. (The history here is that "P" originally stood for "Proceedings", when there was only ACL to worry about). The default letter was `W` ("workshop"), a catch-all that placed all venues without a top-level letter into a single undifferentiated category. Only one venue can be associated with an "oldstyle letter"; if you add it to two or more venues, it will be used by the last venue it was added to.
 
