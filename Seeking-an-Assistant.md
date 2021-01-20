@@ -1,5 +1,3 @@
-# Anthology Assistant job advertisement
-
 The Association for Computational Linguistics (ACL) is seeking a paid, part-time assistant to help with Anthology operations for about 5–8 a week. The assistant will work with the team of Anthology volunteers and report to the Anthology Director.
 
 ## Example job duties
