@@ -18,3 +18,7 @@ Please create [a Github issue](https://github.com/acl-org/acl-anthology/issues/n
 ### Supported sites and formats
 
 We currently permit linking to [Slideslive](slideslive.com), Vimeo (vimeo.com), or Youtube (YouTube.com).
+
+Please note that at the moment (March 2021), we are unable to ingest videos for plenary talks or other recordings that are not associated with a paper.
+You can submit these videos for private internal archival, but we can't currently display them.
+We have [plans in the works](https://github.com/acl-org/acl-anthology/pull/918) to add this feature, and hope to have it finished by the end of 2021.
