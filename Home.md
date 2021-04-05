@@ -2,4 +2,20 @@ Welcome to the ACL Anthology wiki.
 Most of the pages here pertain to administration and maintenance of the Anthology.
 For more user-facing documentation, you may wish to start with [our FAQ](https://www.aclweb.org/anthology/faq/).
 
+Administrative documentation:
+* [Adding DOIs](https://github.com/acl-org/acl-anthology/wiki/Adding-DOIs)
+* [Ingestion](https://github.com/acl-org/acl-anthology/wiki/Ingestion-Checklist)
+* [Corrections and attachments](https://github.com/acl-org/acl-anthology/wiki/Processing-attachments-and-corrections)
+* [Ingesting video links](https://github.com/acl-org/acl-anthology/wiki/Ingesting-videos)
 
+Information for conference organizers:
+* [Contract Guidelines for Video Recording](https://github.com/acl-org/acl-anthology/wiki/Contract-Guidelines-for-Recording-Talks)
+* [Notes on venues, volumes, and events](https://github.com/acl-org/acl-anthology/wiki/Venues,-Volumes,-and-Events)
+
+For users of the Anthology:
+* [How to issue pull requests for corrections](https://github.com/acl-org/acl-anthology/wiki/Issuing-Pull-Requests-For-Corrections)
+* [Notes on Google Scholar indexing](https://github.com/acl-org/acl-anthology/wiki/Google-Scholar-Indexing)
+
+For Anthology developers:
+* [Python API](https://github.com/acl-org/acl-anthology/wiki/Anthology-API)
+* [Anthology XML format](https://github.com/acl-org/acl-anthology/wiki/XML-Format)
