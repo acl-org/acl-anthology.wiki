@@ -5,8 +5,8 @@ This document describes how to submit videos to the Anthology so that they can b
 Ingestion is simple.
 You need only provide a TSV file with the following fields:
 
-* [Anthology ID](https://www.aclweb.org/anthology/info/ids/), e.g., `2020.acl-main.34` (new style) or `P19-1001` (old style).
-* URL to the video (e.g., http://slideslive.com/38928867).
+* `anthology_id`: [Anthology ID](https://www.aclweb.org/anthology/info/ids/), e.g., `2020.acl-main.34` (new style) or `P19-1001` (old style).
+* `presentation_url`: The URL to the video (e.g., http://slideslive.com/38928867).
 
 Additionally, please provide a link to a tarball, Google Drive, or Dropbox folder containing all of the video files.
 We need these so that we can properly archive them, in case the linked sites are decommissioned.
