@@ -30,3 +30,9 @@ This way, you can verify to posterity that you have gone through these steps.
 - [ ] Go on git, open a new pull request, assign reviewers to acl-org/anthology, choose `ingestion` under `labels`
 - [ ] Under dir `~/anthology-files`, upload all generated attachments and pdfs
 - [ ] Clean out dir `~/anthology-files`
+
+## CL and TACL ingestion
+There are several different steps for CL and TACL ingestion:
+- [ ] Connect to MIT press
+- [ ] Download all new files
+- [ ] Ingest with `ingest_mitpress.py`
