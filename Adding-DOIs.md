@@ -33,7 +33,7 @@ $ ./bin/generate_crossref_doi_metadata.py P19-1 P19-2 P19-3 P19-4 \
 ```
 
 ```
-python bin/generate_crossref_doi_metadata.py 2021.naacl-main 2021.naacl-demos 2021.naacl-srw 2021.naacl-tutorials 2021.naacl-industry 2021.alvr-1 2021.americasnlp-1 2021.autosimtrans-1 2021.bionlp-1 2021.calcs-1 2021.clpsych-1 2021.cmcl-1 2021.dash-1 2021.deelio-1 2021.maiworkshop-1 2021.nlp4if-1 2021.nlpmc-1 2021.nuse-1 2021.privatenlp-1 2021.sdp-1 2021.sigtyp-1 2021.smm4h-1 2021.socialnlp-1 2021.teachingnlp-1 2021.textgraphs-1 2021.trustnlp-1 2021.vigil-1 > naacl2021_doi.xml
+$ python3 bin/generate_crossref_doi_metadata.py 2021.naacl-main 2021.naacl-demos 2021.naacl-srw 2021.naacl-tutorials 2021.naacl-industry 2021.alvr-1 2021.americasnlp-1 2021.autosimtrans-1 2021.bionlp-1 2021.calcs-1 2021.clpsych-1 2021.cmcl-1 2021.dash-1 2021.deelio-1 2021.maiworkshop-1 2021.nlp4if-1 2021.nlpmc-1 2021.nuse-1 2021.privatenlp-1 2021.sdp-1 2021.sigtyp-1 2021.smm4h-1 2021.socialnlp-1 2021.teachingnlp-1 2021.textgraphs-1 2021.trustnlp-1 2021.vigil-1 > naacl2021_doi.xml
 ```
 
 You can validate your XML file [here](https://www.crossref.org/02publishers/parser.html).
