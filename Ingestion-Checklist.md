@@ -28,7 +28,7 @@ This way, you can verify to posterity that you have gone through these steps.
 - [ ] Run command `git commit -m “YOUR_MESSAGE”` to commit your changes
 - [ ] Run command `git push origin YOUR_BRANCH_NAME` to push your changes
 - [ ] Go on git, open a new pull request, assign reviewers to acl-org/anthology, choose `ingestion` under `labels`
-- [ ] Under dir `~/anthology-files`, upload all generated attachments and pdfs
+- [ ] Under dir `~/anthology-files`, upload all generated attachments and pdfs by running e.g. `rsync -ave ssh pdf aclweb:anthology-files`
 - [ ] Clean out dir `~/anthology-files`
 
 ## CL and TACL ingestion
