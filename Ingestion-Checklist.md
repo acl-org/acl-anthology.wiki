@@ -13,6 +13,7 @@ This way, you can verify to posterity that you have gone through these steps.
 - [ ] Unpack DATA.zip in $DATA, create a date-venue folder in Dropbox ingest dir and upload the files
 - [ ] Check out a new branch `git checkout -b YOUR_BRANCH_NAME` under ACL Anthology repo
 - [ ] Run ingestion command `python bin/ingest.py --ingest-date 2020-04-19  PATH/TO/DATA/data/*/proceedings`
+- [ ] Run command `python bin/write_bibkeys_to_xml.py -c` to back ingest bibkey for the newly generated xml file
 - [ ] Run command `git diff data/yaml/venues.yaml` to check file `venues.yaml`. Specifically, remove all numbers of venues e.g. The First, 32th
 - [ ] Update `data/yaml/joint.yaml` when needed
 * Such information can be found in newly generated .xml files. Normally, tutorials, SRW etc are included automatically because they share the same collection ID i.e. 2021-eacl, what aren't included are the workshops that have different collection IDs
