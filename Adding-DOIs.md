@@ -27,6 +27,8 @@ We assign a digital object identifier (DOI) for each paper published by ACL and 
 
 To create these, use the script [generate_crossref_doi_metadata.py](https://github.com/acl-org/acl-anthology/blob/master/bin/generate_crossref_doi_metadata.py), which takes a list of volume IDs and creates the XML file.
 
+`The full volume id = collection id + '-' + volume id, e.g. 2021.naacl-main`
+
 ```bash
 $ ./bin/generate_crossref_doi_metadata.py P19-1 P19-2 P19-3 P19-4 \
     $(for num in $(seq 32 54); do echo " W19-$num"; done) > acl2019_doi.xml
