@@ -42,7 +42,8 @@ You can validate your XML file [here](https://www.crossref.org/02publishers/pars
 
 Then, navigate to <https://doi.crossref.org/servlet/useragent>, and login. Click on "Upload Submissions". Choose your XML file, and for type select "Metadata" (the default). Upload the file, and it is queued for ingestion.
 
-You can click on the "Administration" tab and hit "Search" (without filling in any boxes) to see the status.
+You can click on the "Administration" tab and hit "Search" (without filling in any boxes) to see the status. Note that once it's uploaded, the `started` and `finished` columns will say `Never`. This is normal and the timestamps will be updated once the process is finished.
+
 At the bottom of the message textarea field is a summary that looks like this:
 
 ```xml
