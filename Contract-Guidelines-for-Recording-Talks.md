@@ -8,11 +8,11 @@ In addition to hosting on their own platforms, the contractor will:
 1. Format each video's name according to the details below.
 1. If the third party is hosting, they will provide a tab-separated value (TSV) file linking their hosted page for each video with the page in the Anthology.
 
-## Video archive
+### Video archive
 
 The contractor will contact the director of the ACL Anthology and will arrange for the videos to be sent, say, by downloadable link (using `wget`), or via a mailed hard drive.
 
-## Formatting videos
+### Formatting videos
 
 Each video should be named according to its [Anthology ID](https://aclanthology.org/info/ids/). An example Anthology ID is `2020.acl-main.17`, so the corresponding video could be named `2020.acl-main.17.mp4` (or whatever the appropriate extension is).
 
@@ -22,7 +22,7 @@ For videos hosted on a third-party (non-ACL-Anthology) site, ideally, the page w
 
 An example can be found here: <https://vimeo.com/285807834>.
 
-## Linking videos with the Anthology
+### Linking videos with the Anthology
 
 The contractor will provide a TSV (or CSV) file with two columns. The first column is the URL of the video page on the contractor's hosting site (if any). The second column is the canonical URL of the corresponding ACL Anthology paper page. For example:
 
