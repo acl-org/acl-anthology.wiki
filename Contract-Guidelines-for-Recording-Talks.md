@@ -1,28 +1,30 @@
-This document describes a number of contractual items that ACL conferences should include in any agreements with third parties for video recording of talks at conferences. 
-These items simplify the ingestion process into the Anthology, both making the ingestion possible, and vastly reducing the number of valuable volunteer hours needed to do so.
+It is important that the Anthology have locally-hosted, archival copies of all of the videos recorded during a conference.
+This document describes a number of contractual items that ACL conferences should include in any agreements with third parties in order to facilitate this.
+These items vastly simplify and reduce the number of volunteer hours that need to be spent in this process.
 
-The contractor will:
+In addition to hosting on their own platforms, the contractor will:
 
-1. Upload the videos to our shared Vimeo account.
-2. Format each video's title and description according to the details below.
-3. Provide a tab-separated value (TSV) file linking the public Vimeo pages with the Anthology paper pages.
+1. Provide a complete archive of all videos recorded.
+1. Format each video's name according to the details below.
+1. If the third party is hosting, they will provide a tab-separated value (TSV) file linking their hosted page for each video with the page in the Anthology.
 
-## Uploading videos
+## Video archive
 
-The contractor will contact the director of the ACL Anthology, who will provide shared access to our account. The contractor will organize all videos into a folder named according to the conference, e.g., "ACL 2018".
+The contractor will contact the director of the ACL Anthology and will arrange for the videos to be sent, say, by downloadable link (using `wget`), or via a mailed hard drive.
 
 ## Formatting videos
 
-Video metadata will be entered as follows:
+Each video should be named according to its [Anthology ID](https://aclanthology.org/info/ids/). An example Anthology ID is `2020.acl-main.17`, so the corresponding video could be named `2020.acl-main.17.mp4` (or whatever the appropriate extension is).
 
-- The title of each conference talk will be the title of the paper. For invited and plenary talks that are not associated with a paper, the title will be the talk or session title.
-- The video description will be formatted as follows. On the first line, the word "Authors: ", followed by a comma-separate list of the authors (e.g., "Emily Scallopshammer, Steven P. Burlap, and Xiao Zhang"). This will be follow by a blank line, and the abstract. Finally, another blank, link, and then a link to the ACL Anthology paper using its canonical URL, prefixed by the word "Paper: ", e.g., "Paper: https://www.aclweb.org/anthology/P19-1001".
+Videos of plenary and invited talks, and other events not associated with an Anthology ID, should be named descriptively, e.g., `2020 ACL Business Meeting.m4v`.
+
+For videos hosted on a third-party (non-ACL-Anthology) site, ideally, the page will display the title, list of authors, the abstract, and, importantly, a link back to the Anthology canonical page for the paper. This canonical page is formed by appending the Anthology ID to the website URL, e.g., <https://aclanthology.org/2020.acl-main.17>.
 
 An example can be found here: <https://vimeo.com/285807834>.
 
 ## Linking videos with the Anthology
 
-The contractor will provide a TSV (or CSV) file with two columns. The first column is a link to the public video on Vimeo. The second column is the canonical URL of the corresponding ACL Anthology paper page. For example:
+The contractor will provide a TSV (or CSV) file with two columns. The first column is the URL of the video page on the contractor's hosting site (if any). The second column is the canonical URL of the corresponding ACL Anthology paper page. For example:
 
 ```
 video,paper
