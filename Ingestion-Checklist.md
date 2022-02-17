@@ -13,7 +13,8 @@ This way, you can verify to posterity that you have gone through these steps.
 1. [ ] Add events to their relevant SIGs
 1. [ ] Look at the venue listing for prior years, and ensure that the new volume titles are consistent
 1. [ ] Navigate to the event page preview (e.g., https://preview.aclanthology.org/icnlsp-ingestion/events/icnlsp-2021/), and page through, to see if there are any glaring mistakes
-1. [ ] Download 3–5 PDFs (including the first and last one) and make sure they match the page
+1. [ ] Download the frontmatter and verify that the table of contents matches at least three randomly-selected papers
+1. [ ] Download 3–5 PDFs (including the first and last one) and make sure they are correct (title, authors, page numbers).
 
 ## Process
 
