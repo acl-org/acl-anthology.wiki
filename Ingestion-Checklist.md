@@ -10,6 +10,7 @@ This way, you can verify to posterity that you have gone through these steps.
 
 1. [ ] Ensure that there are editors listed in the `<meta>` block
 1. [ ] Update `joint.yaml` if there are workshops that need to be listed together with the parent event
+1. [ ] Update `joint.yaml` to ensure that workshops are also colisted with `WS`
 1. [ ] Add events to their relevant SIGs
 1. [ ] Look at the venue listing for prior years, and ensure that the new volume titles are consistent
 1. [ ] Navigate to the event page preview (e.g., https://preview.aclanthology.org/icnlsp-ingestion/events/icnlsp-2021/), and page through, to see if there are any glaring mistakes
