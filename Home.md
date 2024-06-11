@@ -15,6 +15,7 @@ Information for conference organizers:
 For users of the Anthology:
 * [How to issue pull requests for corrections](https://github.com/acl-org/acl-anthology/wiki/Issuing-Pull-Requests-For-Corrections)
 * [Notes on Google Scholar indexing](https://github.com/acl-org/acl-anthology/wiki/Google-Scholar-Indexing)
+* [Name variants](https://github.com/acl-org/acl-anthology/wiki/Name-Variants)
 
 For Anthology developers:
 * [Python API](https://github.com/acl-org/acl-anthology/wiki/Anthology-API)
