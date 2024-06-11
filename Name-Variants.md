@@ -27,7 +27,7 @@ Only the `canonical` field is required. The `variants` lines specify different n
 
 When a name (whether canonical or variant) is shared between different persons, the `id` field is required to separate them into different author pages. This is done by adding the `id` attribute to each `<author>` instance on papers in the Anthology database, as in the following:
 
-    <author id="aravind-joshi"><first>A.</first> <last>Joshi</last></author>
+    <author id="aravind-joshi"><first>A.</first><last>Joshi</last></author>
 
 This `id` is then used to create that author's page, e.g., [Yang Liu](https://aclanthology.org/people/yang-liu-edinburgh). For this reason, we attempt to use the institution of the author's highest degree, which is normally the Ph.D.-granting institution. (We haven't yet dealt with a name conflict within the same institution).
 
