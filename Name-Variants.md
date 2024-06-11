@@ -2,7 +2,7 @@ Names in the Anthology are handled using the following conventions:
 
 - Names are split into "first" and "last" fields, which correspond more generally to "given" and "family" names
 - If an author has only one name, the first name field is omitted
-- Names on the PDF files are considered authoritative; the metadata in the [XML database](https://github.com/acl-org/acl-anthology/blob/master/data/xml/) should match it (if the names don't match, please file [a metadata fix issue](https://github.com/acl-org/acl-anthology/issues/new?assignees=anthology-assist&labels=correction%2Cmetadata&projects=&template=02-name-correction.yml&title=Author+Metadata%3A+%7Breplace+with+author+name%7D)])
+- Names on the PDF files are considered authoritative; the metadata in the [XML database](https://github.com/acl-org/acl-anthology/blob/master/data/xml/) should match it (if the names don't match, please file [a metadata fix issue](https://github.com/acl-org/acl-anthology/issues/new?assignees=anthology-assist&labels=correction%2Cmetadata&projects=&template=02-name-correction.yml&title=Author+Metadata%3A+%7Breplace+with+author+name%7D))
 - The full name is produced by concatenating the first and last names with an intervening space
 - A separate author page is created for every unique name that appears in paper metadata
 
