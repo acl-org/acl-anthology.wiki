@@ -1,4 +1,4 @@
-[Corrections to the ACL Anthology](https://aclanthology.org/info/corrections/) are accumulated over each month and then merged and made live at the beginning of each new month.
+[Corrections to the ACL Anthology](https://aclanthology.org/info/corrections/) are accumulated in batches and then merged and made live at the beginning of each month.
 
 If you want your correction to go live faster, and the correction relates only to the paper's metadata (authors, title, abstract, etc), and does not require changes to the PDF, you can expedite the process by fixing it yourself and [creating a pull request (PR)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). These we can quickly merge and approve, and your fix can be made live as quickly as 20 minutes, if we see it right away.
 
