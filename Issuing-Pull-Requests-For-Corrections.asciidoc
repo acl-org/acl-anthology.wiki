@@ -8,6 +8,6 @@ To do this, follow these instructions.
 
 2. Find the XML file that contains the entry for your paper. For all IDs, this is the portion before the hyphen (e.g., P19 or 2024.acl), followed by the `.xml` extension (e.g., `P19.xml` or `2024.acl.xml`). All XML files are stored under [data/xml](https://github.com/acl-org/acl-anthology/tree/master/data/xml).
 
-3. Find your paper's entry in that file by searching for the Anthology ID from step 1. Make the appropriate edits, save and commit them, and then initiate a pull request
+3. Find your paper's entry in that file by searching for the Anthology ID from step 1. Make the appropriate edits, save and commit them, and then initiate a pull request. For smaller XML files, you may be able to issue your correction [by directly editing the XML file in your browser](https://help.github.com/en/github/managing-files-in-a-repository/editing-files-in-another-users-repository).
 
 That's it! Anthology staff will notice the PR and will approve it or provide feedback, if necessary.
