@@ -1,18 +1,13 @@
-If you are reading this page, it is likely because you filed an issue against the ACL Anthology noting an error that needs correcting, and were asked to issue the pull request yourself.
-We sincerely appreciate you taking the time to do this!
-Running the Anthology is a lot of work, and approving a pull request with a correction saves us a little time versus making the correction ourselves.
-This document describes how you can do so.
+[Corrections to the ACL Anthology](https://aclanthology.org/info/corrections/) are accumulated over each month and then merged and made live at the beginning of each new month.
 
-## Quick Start
-1. Please create a Github issue describing what yon want to see changed and why unless you have already done so. This will serve as a reference point for any discussion that might occur.
-1.  A paper ID in the Anthology looks something like `P18-4020`.
-    The `P18` denotes the event.
-1.  Find the XML file containing the authoritative data for the event.
-    These files can be found [in the import/ directory](https://github.com/acl-org/acl-anthology/tree/master/import) in the root of the Anthology repo.
-1.  Find the XML entry corresponding to your paper.
-    This will be a line like [<paper id=“4020”>](https://github.com/acl-org/acl-anthology/blob/3b9eeb7bf1c5ba56d083821f0f6e4140d110d12a/import/P18.xml#L7244).
-1.  Make the corrections.
-    For small corrections, Github allows you to make them in the browser and issue a pull request directly against the repository.
-    For more complicated corrections, you may want to fork the repository, make the corrections on your master branch or some other branch, and then issue a pull request against the Anthology’s master branch.
-1.  When you submit the pull request, please reference the Github issue you are fixing.
-    You can do this by adding something like “This fixes #XXX”, where XXX is the issue ID.
+If you want your correction to go live faster, and the correction relates only to the paper's metadata (authors, title, abstract, etc), and does not require changes to the PDF, you can expedite the process by fixing it yourself and [creating a pull request (PR)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). These we can quickly merge and approve, and your fix can be made live as quickly as 20 minutes, if we see it right away.
+
+To do this, follow these instructions.
+
+1. Locate the Anthology ID for your paper. It is in the paper's URL, and will have either the pre-2020 format (e.g., P19-1001) or the new format (e.g., 2024.acl-long.1).
+
+2. Find the XML file that contains the entry for your paper. For all IDs, this is the portion before the hyphen (e.g., P19 or 2024.acl), followed by the `.xml` extension (e.g., `P19.xml` or `2024.acl.xml`). All XML files are stored under [data/xml](https://github.com/acl-org/acl-anthology/tree/master/data/xml).
+
+3. Find your paper's entry in that file by searching for the Anthology ID from step 1. Make the appropriate edits, save and commit them, and then initiate a pull request
+
+That's it! Anthology staff will notice the PR and will approve it or provide feedback, if necessary.
