@@ -11,6 +11,7 @@ Administrative documentation:
 Information for conference organizers:
 * [Contract Guidelines for Video Recording](https://github.com/acl-org/acl-anthology/wiki/Contract-Guidelines-for-Recording-Talks)
 * [Notes on venues, volumes, and events](https://github.com/acl-org/acl-anthology/wiki/Venues,-Volumes,-and-Events)
+* [Checklist for evaluating the preview of your volumes' ingestion](https://github.com/acl-org/acl-anthology/wiki/Ingestion-preview-checklist)
 
 For users of the Anthology:
 * [How to issue pull requests for corrections](https://github.com/acl-org/acl-anthology/wiki/Issuing-Pull-Requests-For-Corrections)
