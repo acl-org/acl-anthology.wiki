@@ -42,7 +42,7 @@ We will add a mandatory `id` attribute to every `<author>` and `<editor>` tag th
 
 ### Names database
 
-We will maintain a file, `data/yaml/canonical.yml`, whose keys are identifiers and whose values are canonical name variants, e.g.,
+We will maintain a file, `data/yaml/canonical_names.yml`, whose keys are identifiers and whose values are canonical name variants, e.g.,
 
 ```
 0000-0002-1297-6794: matt-post
@@ -60,7 +60,7 @@ TODO
 
 ### Name grouping
 
-Name merging is when we group multiple names under a single person. This is always the result of an explicit request. In the new setting, we require an ORCID to do so. We can then update the `id` attributes on all papers and create an entry in `canonical.yml` to reflect the canonical variant.
+Name merging is when we group multiple names under a single person. This is always the result of an explicit request. In the new setting, we require an ORCID to do so. We can then update the `id` attributes on all papers and create an entry in `canonical_names.yml` to reflect the canonical variant.
 
 ### Name changes
 
