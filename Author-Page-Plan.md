@@ -1,60 +1,67 @@
-## Goals
+## Introduction
 
-A forward-looking, future-proof author management scheme that also fits in with our current Github + static web page framework and also incorporates our push lately in the direction of user serviceability. Disambiguating names needs to be less work for Anthology staff.
+### Goals
+
+We want to build a new author page format. This format should
+
+1. Center human names rather than IDs
+1. Fit within our current Github + static web page framework
+1. Make it easy to
+   a. Consolidate multiple names under a single author profile
+   b. Allow a particular name to be used by multiple authors
+1. Maximize user-serviceability
+1. Minimize demands on Anthology staff time
+
+### Current problems
+
+First, some terminology. 
+* A *name* is a surface string displayed on a PDF and recorded verbatim in a paper or talk's metadata.
+* A *person* is a human being. 
+* A person may have multiple names, in which case each is called a *variant*, one of which is the *canonical variant*, typically selected by that person for current use.
+
+We have the following problems:
+1. _Name resolution_. Names can be ambiguous in multiple ways: a name can be used by multiple people, and a single person can have multiple names. We therefore have an issue at ingestion time of determining which person a given name belongs to.
+2. _Cumbersome disambiguation process_. Our current resolution process is cumbersome and time-consuming. The IDs are assigned haphazardly, usually using an individual's Ph.D.-granting institution (e.g., [Yang Liu/Edinburgh](https://aclanthology.org/people/y/yang-liu-edinburgh/)). The ID is largely hidden in our representation and is inconsistent in display (only some authors have a distinguisher). The process is hard to explain to users.
+2. _Author pages_. We have no permanent, consistent landing page for each author that we can point to. There is increasing demand for such a page from both people and from reviewing bodies.
 
 ## Proposal
 
-First, terminology. We distinguish between a name, which is a surface string printed on a PDF, and a person, which is a human being. A person may have one or more names, and a name may belong to one or more persons.
-
 ### Author URL format
 
-We need to decide on an external format. I suggest aclanthology.org/people/{name}/{identifier}, where {name} lists all the papers with that name on the PDF, and {identifier} is some canonical identifier that belongs to a person, ideally ORCID.
+Each author in the Anthology will have a page with the format `aclanthology.org/people/{name}/{identifier}`. A person is known to the Anthology when we have their [ORCID](https://orcid.org). This leaves two situations:
 
-A person's main page will nested underneath the canonical variant of their name.
+* If the person is known to the Anthology, `{name}` is their canonical name variant and `{identifier}` is the ORCID.
+* Otherwise, `{name}` is the name found on a paper, and `{identifier}` is a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) that is designed to be uglier than an ORCID.
+* In certain situations (e.g., for prominent deceased authors), we may choose a more usable UUID (for example, we may wish to use `/people/aravind-joshi/1`).
 
-The name page (aclanthology.org/people/{name}) will contain a list of known people with that name, similar to what it does now. It will also group together all people who have not yet been identified, and who may never be identified. I think this is key to make the work tractable: we need to be able to have a page for past authors who have passed, who those who don't have or won't get ORCIDs, etc.
+The name page (aclanthology.org/people/{name}) will serve as a "disambiguation page. It will present a list of all known people with that name. It will not display any papers, in order to discourage people from using that page as their main author page.
 
-For the vast majority of names, then, the id tag will just be the surface form's slug.
+### XML format
 
-For names that have been disambiguated under our current system, where we somewhat informally make use of the Ph.D.-granting institution (e.g., matt-post-rochester), I am not quite sure what to do. I think we would want to retain this work, which is the result of a lot of manual effort, but I fear that if we move to something like aclanthology.org/people/matt-post/rochester, it will look a lot nicer than ORCIDs and people will want them.
+We will add a mandatory `id` attribute to every `<author>` and `<editor>` tag that identifies the person. This tag will have the form `{name}/{identifier}`, based on whether the author is known or unknown.
 
-Maybe we should just make that possible? If people could choose their own monicker, subject to staff approval, that could be desirable. They could redirect to each other, with one listed as canonical, e.g.,
+### Names database
 
-/people/matt-post/rochester <> /people/matt-post/0000-0002-1297-6794
+We will maintain a file, `data/yaml/canonical.yml`, whose keys are identifiers and whose values are canonical name variants, e.g.,
 
-XML format
+```
+0000-0002-1297-6794: matt-post
+```
 
-I suggest we add a mandatory id attribute to every <author> tag that identifies the person. The <first> and <last> tags will continue to reflect what's on the PDF.
+## Processes
 
-The id tag format will be {canonical name}/{identifier}. Here are some example entries:
+In this section, we list how common operations will be carried out.
 
-<author id="matt-post/0000-0002-1297-6794"><first>Matthew J.</first><last>Post</last><author>
-<author id="matt-post"><first>Matt</first><last>Post</last></author>
-<author id="matthew-post"><first>Matt</first><last>Post</last></author>
-In (1), we point to a disambiguated author page from a different name. In (2), we don't know which Matt Post this is, so just point to the default page (the name's slug). (3) is illegal: the identifier is not a disambiguated one, and it doesn't match the slug of the name.
+### Ingestion
 
-The nice thing about having a file for each canonical name is you have via a directory listing the complete list of names, and they also match the IDs in the XML files, so it's easy to link things together.
+Ideally, ingestion materials will carry ORCIDs.
 
-Names database
+TODO
 
-We revamp name_variants.yml to data/yaml/people/{name}.yml. There will be be one such file for every PDF name variant among the Anthology XML files. Each file will contain a list of all the people who have the file name's name variant as their canonical, along with disambiguating information. Here's one way it might look:
+### Name grouping
 
-data/yaml/people/matt-post.yml
+Name merging is when we group multiple names under a single person. This is always the result of an explicit request. In the new setting, we require an ORCID to do so. We can then update the `id` attributes on all papers and create an entry in `canonical.yml` to reflect the canonical variant.
 
-- orcid: 0000-0002-1297-6794
-  vanity-id: rochester
-  softconf-id: post
-  comment: sacre bleu!
-There is no need to explicitly list the name variants because they can be inferred from the <author> tag attributes. We could do that for completeness but it might create issues with consistency.
+### Name changes
 
-Process
-
-To disambiguate, we would create a new entry for a person under the file corresponding to their canonical name variant. If vanity-id is present, we would use that for the vanity URL. If not, we'd use ORCID. One or the other needs to be present.
-
-Changing the canonical variant would just involve moving their name from one file to another.
-
-Name changes would update the PDF, which would update the surface string, and the author tag attribute.
-
-Other issues
-
-There is another issue: names often do not first first/last, which is largely a western convention. I don't share the view that this is bad or evil (every system develops along some set of assumptions, and this one is reasonable), but if its possible and not too complicated, we may want to think about how to support a more general name format, i.e., just a single name, with a separate record of the first/last split for BibTeX purposes. We might also update the field names from "first/last" to "given/family", which might be more general? I don't know.
+TODO
