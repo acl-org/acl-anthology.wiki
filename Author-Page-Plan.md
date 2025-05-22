@@ -59,9 +59,15 @@ Ideally, ingestion materials will carry ORCIDs. Here is the process for handling
 * If the ORCID exists, find its entry in `canonical_names.yml` and use that as the identifier.
 Note that this needs to be done iteratively _within_ each ingestion, because we could have a new ORCID that maps to multiple variants. In this case, the first name will be adopted arbitrarily as canonical.
 
+### Disambiguation
+
+There really is no disambiguation problem any more. Every paper assigned to a known person should be correct. The name ambiguity problem should be solved. The remaining problem is name grouping, e.g., when a name is assigned to an unknown person via UUID.
+
 ### Name grouping
 
-Name merging is when we group multiple names under a single person. This is always the result of an explicit request. In the new setting, we require an ORCID to do so. We can then update the `id` attributes on all papers and create an entry in `canonical_names.yml` to reflect the canonical variant.
+Name grouping is when we group multiple names under a single person. This is always the result of an explicit request. In the new setting, we require an ORCID to do so. We can then update the `id` attributes on all papers and create an entry in `canonical_names.yml` to reflect the canonical variant.
+
+We would ideally present a nice UI for this. It would be a dynamically updated text search box, similar to when you type addresses. It would allow a user to select all of their papers for grouping together under the new ID. This would take some work to work out.
 
 ### Name changes
 
