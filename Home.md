@@ -21,3 +21,6 @@ For users of the Anthology:
 For Anthology developers:
 * [Python API](https://github.com/acl-org/acl-anthology/wiki/Anthology-API)
 * [Anthology XML format](https://github.com/acl-org/acl-anthology/wiki/XML-Format)
+
+Planning
+* [[Author Page Plan]]
