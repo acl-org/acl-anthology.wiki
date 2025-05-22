@@ -54,9 +54,10 @@ In this section, we list how common operations will be carried out.
 
 ### Ingestion
 
-Ideally, ingestion materials will carry ORCIDs.
-
-TODO
+Ideally, ingestion materials will carry ORCIDs. Here is the process for handling that:
+* If the ORCID is new, create an entry for it, mapping to the name's slug.
+* If the ORCID exists, find its entry in `canonical_names.yml` and use that as the identifier.
+Note that this needs to be done iteratively _within_ each ingestion, because we could have a new ORCID that maps to multiple variants. In this case, the first name will be adopted arbitrarily as canonical.
 
 ### Name grouping
 
