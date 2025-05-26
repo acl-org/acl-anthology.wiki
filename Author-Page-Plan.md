@@ -1,4 +1,4 @@
-# v2
+# v2 (2025-05-26)
 
 From the continued discussion on [#623](https://github.com/acl-org/acl-anthology/issues/623):
 
@@ -69,6 +69,8 @@ I think both of these could be handled by a text search-box, similar to our "fix
 There is an editorial decision related to a newly-created person ID (e.g., full or abbreviated name of the university). This can just be worked out based on aesthetics. I don't think it matters.
 
 There can still be a conflict if two people with the same name have the same university. I would say we just deal with this if we come across it. We could have one of them choose a different institution.
+
+# v1
 
 ## Introduction
 
