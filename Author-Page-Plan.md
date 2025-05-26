@@ -1,6 +1,6 @@
 # v2
 
-From the continued discussion on #623:
+From the continued discussion on [#623](https://github.com/acl-org/acl-anthology/issues/623):
 
 The basic new idea is that we keep the current ID system. We pretend the current state of the Anthology is completely disambiguated. Every page currently under `/people/` is a person who we assume is known and correct. There is no UUID for unknown people. There are people for whom we do and don't have ORCIDs, but that is just a tool to facilitate ingestions. It is not a first-order concept.
 
