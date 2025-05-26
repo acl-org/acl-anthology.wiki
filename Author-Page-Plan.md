@@ -10,7 +10,7 @@ I think things get a lot simpler with this approach. Goals (1) and (2) below are
 
 We have two core tasks:
 1. _Assigning papers to people_. This is easy for any unambiguous name, and hard for ambiguous names. We want to fix that.
-2. Disambiguating people when we find a mistake. This is possible in our system, but it is cumbersome.
+2. _Disambiguating people when we find a mistake_. This is possible in our system, but it is cumbersome.
 
 I think it will be helpful to work through every scenario from a workflow perspective. Here, I am careful to use our established terminology, distinguishing a name ("Yang Liu"), its slug (`yang-liu`), and all the people who use that name (`yang-liu`, `yang-liu-edinburgh`, `yang-liu-hk`, etc). Every person has an ID, comprising their canonical name slug and optionally some distinguishing decorator (`yang-liu`, `yang-liu-edinburgh`, etc). For the vast majority of Anthology entries, the name slug _is_ the ID.
 
@@ -25,7 +25,7 @@ We have a set of new papers. One of the following situations will apply. A "name
 
 Every situation here is straightforward except (3). However, we also expect it to be rare. (1) should be our most common situation. Anything exported from Open Review should no longer require manual disambiguation.
 
-To support, the above, we need a database of every name ID. I suggest a file, `data/yaml/people.yaml`, which records them in [the format Marcel suggested](https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2901445717):
+To support the above, we need a database of every name ID. I suggest a file, `data/yaml/people.yaml`, which records them in [the format Marcel suggested](https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2901445717):
 
 ```yaml
 person-id:
@@ -39,9 +39,9 @@ person-id:
 - other info: ...
 ```
 
-We could split this into "known" and "unknown" files, but maybe this is unnecessary. We might also want to split other ways, e.g., `data/yaml/people/{a.yaml,b.yaml,...}`, etc, which could help with handling merge requests. We might also record all known name variants for readability and quick loading purposes.
+There is no need to split into "known" and "unknown" because this isn't the primary organizational principle. Every ID is a real person; ORCIDs are nice for ingestion, but they are secondary. We might also want to split other ways, e.g., `data/yaml/people/{a.yaml,b.yaml,...}`, etc, which could help with handling merge requests. We might also record all known name variants for readability and quick loading purposes.
 
-There is one issue with (3): we risk over assigning papers without an ORCID to the person with the base name slug. I don't see how this is avoidable. To resolve this, we should push submitters to obtain ORCIDs, and we should build a small ML model that can help with this. It should not be difficult, from paper metadata alone (e.g., coauthors, titles, abstracts). I bet a customized but off-the-shelf LLM query could resolve this for us.
+There is one issue with (3): we risk over-assigning papers without an ORCID to the person with the base name slug if we use that default assignment approach. I don't see how this is avoidable. To resolve this, we should push submitters to obtain ORCIDs, and we should build a small ML model that can help with this. It should not be difficult, from paper metadata alone (e.g., coauthors, titles, abstracts). I bet a customized but off-the-shelf LLM query could resolve this for us.
 
 ## Disambiguation
 
