@@ -4,7 +4,16 @@ From the continued discussion on [#623](https://github.com/acl-org/acl-anthology
 
 The basic new idea is that we keep the current ID system. We pretend the current state of the Anthology is completely disambiguated. Every page currently under `/people/` is a person who we assume is known and correct. There is no UUID for unknown people. There are people for whom we do and don't have ORCIDs, but that is just a tool to facilitate ingestions. It is not a first-order concept.
 
-As [Marcel noted](https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2906967666), every paper currently points to a **person**, either explicitly (e.g., `id=yang-liu-edinburgh`) or implicitly (every `<author>` tag without an ID, where the ID is the name slug). We will make all of these explicit. Essentially, the default case is that `name == person`. This is actually a pretty safe assumption. Of the 371,280 `<author>` tags in the Anthology, only 1,958 currently have an `id` attribute: 0.5%. People actually seem to have pretty distinct names.
+As [Marcel noted](https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2906967666), every paper currently points to a **person**, either explicitly (e.g., `id=yang-liu-edinburgh`) or implicitly (every `<author>` tag without an ID, where the ID is the name slug). We will make all of these explicit; every paper will look like
+
+```xml
+<paper>
+  <author id="matt-post">...
+  <author id="david-chiang">...
+  <author id="nathan-schneider-cuboulder">...
+```
+
+Essentially, the baked-in assumption is that in most situations, `name == person`. This is actually a pretty safe assumption. Of the 371,280 `<author>` tags in the Anthology, only 1,958 currently have an `id` attribute: 0.5%. People actually seem to have pretty distinct names.
 
 I think things get a lot simpler with this approach. Goals (1) and (2) below are met trivially: we are keeping the current system, which is name-centric, and uses no numeric IDs. We will not use numeric IDs in the future. What we are doing is updating the structures to support it.
 
