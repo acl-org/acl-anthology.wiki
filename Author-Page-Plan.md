@@ -2,25 +2,25 @@
 
 From the continued discussion on #623:
 
-The basic new idea is that we treat the current state of the Anthology as completely disambiguated. Every paper currently points to a person, either explicitly (e.g., `id=yang-liu-edinburgh`) or implicitly (every `<author>` tag without an ID). We will make all of these explicit, e.g., every `<author>` tag will now have an `id` attribute that records the person who rote that paper. 
+The basic new idea is that we keep the current ID system. We pretend the current state of the Anthology is completely disambiguated. Every page currently under `/people/` is a person who we assume is known and correct. There is no UUID for unknown people. There are people for whom we do and don't have ORCIDs, but that is just a tool to facilitate ingestions. It is not a first-order concept.
 
-An important change from the current discussion is that we do away entirely with the UUID idea. There are people for whom we don't have ORCIDs, but we don't change their identifier. There is no need to. The default case is that `name == person`. This is actually a pretty safe assumption. Of the 371,280 `<author>` tags in the Anthology, only 1,958 currently have an `id` attribute: 0.5%. People actually seem to have pretty distinct names.
+As [Marcel noted](https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2906967666), every paper currently points to a **person**, either explicitly (e.g., `id=yang-liu-edinburgh`) or implicitly (every `<author>` tag without an ID, where the ID is the name slug). We will make all of these explicit. Essentially, the default case is that `name == person`. This is actually a pretty safe assumption. Of the 371,280 `<author>` tags in the Anthology, only 1,958 currently have an `id` attribute: 0.5%. People actually seem to have pretty distinct names.
 
-Goals (1) and (2) below are met trivially: we are keeping the current system, which is name-centric, and uses no numeric IDs. What we are doing is updating the structures to support it. The rest of this update discusses the technical changes.
+I think things get a lot simpler with this approach. Goals (1) and (2) below are met trivially: we are keeping the current system, which is name-centric, and uses no numeric IDs. We will not use numeric IDs in the future. What we are doing is updating the structures to support it. The rest of this update discusses the technical changes.
 
 We have two core tasks:
 1. _Assigning papers to people_. This is easy for any unambiguous name, and hard for ambiguous names. We want to fix that.
 2. Disambiguating people when we find a mistake. This is possible in our system, but it is cumbersome.
 
-I think it will be helpful to work through every scenario from a technical perspective. Here, I am careful to use our established terminology, distinguishing a name ("Yang Liu"), its slug (`yang-liu`), and all the people who use that name (`yang-liu`, `yang-liu-edinburgh`, `yang-liu-hk`, etc). Every person has an ID, comprising their canonical name slug and optionally some distinguishing decorator (`yang-liu`, `yang-liu-edinburgh`, etc). For the vast majority of Anthology entries, the name slug _is_ the ID.
+I think it will be helpful to work through every scenario from a workflow perspective. Here, I am careful to use our established terminology, distinguishing a name ("Yang Liu"), its slug (`yang-liu`), and all the people who use that name (`yang-liu`, `yang-liu-edinburgh`, `yang-liu-hk`, etc). Every person has an ID, comprising their canonical name slug and optionally some distinguishing decorator (`yang-liu`, `yang-liu-edinburgh`, etc). For the vast majority of Anthology entries, the name slug _is_ the ID.
 
 ## Ingestion
 
 We have a set of new papers. One of the following situations will apply. A "name match" means the slugged name on the ingesting paper matches one in the Anthology.
 
 1. _ORCID match_. Easy. Assign the paper to the matched ID.
-2. _Name match, unambiguous_. Easy. If the ingested paper has an ORCID, the person is now known, and we add them to the DB.
-3. _Name match, ambiguous_. Hard. We default to the matching name slug, resolve manually (as we do currently), or employ some ML. If the ingested paper has an ORCID, we assign it to the chosen name.
+2. _Name match, unambiguous_. Easy, since `name==person`. If the ingested paper has an ORCID, the person is now known, and we add that info to the DB.
+3. _Name match, ambiguous_. Hard. We default to the matching name slug (as we mostly currently do), resolve manually (as we theoretically currently do), or employ some ML. If the ingested paper has an ORCID, we assign it to the chosen name (in this situation, we could also filter out matching names that have ORCIDs).
 4. _No match_. Easy. We create a new person. If the ingested paper has an ORCID, that person is known.
 
 Every situation here is straightforward except (3). However, we also expect it to be rare. (1) should be our most common situation. Anything exported from Open Review should no longer require manual disambiguation.
