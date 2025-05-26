@@ -1,3 +1,75 @@
+# v2
+
+From the continued discussion on #623:
+
+The basic new idea is that we treat the current state of the Anthology as completely disambiguated. Every paper currently points to a person, either explicitly (e.g., `id=yang-liu-edinburgh`) or implicitly (every `<author>` tag without an ID). We will make all of these explicit, e.g., every `<author>` tag will now have an `id` attribute that records the person who rote that paper. 
+
+An important change from the current discussion is that we do away entirely with the UUID idea. There are people for whom we don't have ORCIDs, but we don't change their identifier. There is no need to. The default case is that `name == person`. This is actually a pretty safe assumption. Of the 371,280 `<author>` tags in the Anthology, only 1,958 currently have an `id` attribute: 0.5%. People actually seem to have pretty distinct names.
+
+Goals (1) and (2) below are met trivially: we are keeping the current system, which is name-centric, and uses no numeric IDs. What we are doing is updating the structures to support it. The rest of this update discusses the technical changes.
+
+We have two core tasks:
+1. _Assigning papers to people_. This is easy for any unambiguous name, and hard for ambiguous names. We want to fix that.
+2. Disambiguating people when we find a mistake. This is possible in our system, but it is cumbersome.
+
+I think it will be helpful to work through every scenario from a technical perspective. Here, I am careful to use our established terminology, distinguishing a name ("Yang Liu"), its slug (`yang-liu`), and all the people who use that name (`yang-liu`, `yang-liu-edinburgh`, `yang-liu-hk`, etc). Every person has an ID, comprising their canonical name slug and optionally some distinguishing decorator (`yang-liu`, `yang-liu-edinburgh`, etc). For the vast majority of Anthology entries, the name slug _is_ the ID.
+
+## Ingestion
+
+We have a set of new papers. One of the following situations will apply. A "name match" means the slugged name on the ingesting paper matches one in the Anthology.
+
+1. _ORCID match_. Easy. Assign the paper to the matched ID.
+2. _Name match, unambiguous_. Easy. If the ingested paper has an ORCID, the person is now known, and we add them to the DB.
+3. _Name match, ambiguous_. Hard. We default to the matching name slug, resolve manually (as we do currently), or employ some ML. If the ingested paper has an ORCID, we assign it to the chosen name.
+4. _No match_. Easy. We create a new person. If the ingested paper has an ORCID, that person is known.
+
+Every situation here is straightforward except (3). However, we also expect it to be rare. (1) should be our most common situation. Anything exported from Open Review should no longer require manual disambiguation.
+
+To support, the above, we need a database of every name ID. I suggest a file, `data/yaml/people.yaml`, which records them in [the format Marcel suggested](https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2901445717):
+
+```yaml
+person-id:
+- orcid: ...
+- canonical-name: ...
+  first: ...
+  last: ...
+- variants:
+  - first: ...
+    last: ...
+- other info: ...
+```
+
+We could split this into "known" and "unknown" files, but maybe this is unnecessary. We might also want to split other ways, e.g., `data/yaml/people/{a.yaml,b.yaml,...}`, etc, which could help with handling merge requests. We might also record all known name variants for readability and quick loading purposes.
+
+There is one issue with (3): we risk over assigning papers without an ORCID to the person with the base name slug. I don't see how this is avoidable. To resolve this, we should push submitters to obtain ORCIDs, and we should build a small ML model that can help with this. It should not be difficult, from paper metadata alone (e.g., coauthors, titles, abstracts). I bet a customized but off-the-shelf LLM query could resolve this for us.
+
+## Disambiguation
+
+We have the following kinds of disambiguation:
+1. One person, many names (handled by merging pages)
+2. One name, many persons (handled by creating a new ID)
+
+### Merging pages
+
+Easy. We require the person to obtain an ORCID, for our own purposes. We then update the relevant paper IDs, set the canonical name, and extend the person's list of variant names.
+
+### Creating a new ID
+
+Easy. This is still a manual process, but not that it's not _that_ common. We require the person to obtain an ORCID, and get their canonical name variant (basically, we fill out the missing info). We then ask them for the institution of their highest degree, and use that to create a custom ID, e.g., (the nonexistent) `matt-post-slu`. We then update the person IDs on all relevant papers.
+
+### Interface
+
+I think both of these could be handled by a text search-box, similar to our "fix data" button:
+
+- A popup would ask for the name, ORCID, terminal degree institution, and then a list of all Anthology IDs for their papers
+- This would get used to create a Github issue via a PR template
+
+### Issues
+
+There is an editorial decision related to a newly-created person ID (e.g., full or abbreviated name of the university). This can just be worked out based on aesthetics. I don't think it matters.
+
+There can still be a conflict if two people with the same name have the same university. I would say we just deal with this if we come across it. We could have one of them choose a different institution.
+
 ## Introduction
 
 ### Goals
