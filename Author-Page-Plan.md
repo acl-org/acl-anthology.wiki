@@ -44,7 +44,7 @@ To transition to this new system, we can use the currently assigned IDs and the 
 
 As for URLs, I've glossed over one detail above, which is that an author without an ORCID on any of their papers would always receive an `-unverified` ID, breaking current author pages.  Here's one way to solve that:
 
-1. An unverified Yang Liu's could appear under a URL like `https://aclanthology.org/people/unverified/yang-liu/`.
+1. An unverified Yang Liu's papers could appear under a URL like `https://aclanthology.org/people/unverified/yang-liu/`.
 2. As long as there is no explicit ID `yang-liu` (in `people.yaml`), `https://aclanthology.org/people/yang-liu/` could redirect/be rewritten to `https://aclanthology.org/people/unverified/yang-liu/`.
 
 This means that existing URLs will continue to function, but redirecting to `/unverified/` URLs could discourage authors from using such URLs in the future, and encourage them to provide us with an ORCID and verify that the papers are actually theirs. We'd have an interface on these pages that links to/creates a GitHub issue providing us with the information needed for verification.
