@@ -49,6 +49,16 @@ As for URLs, I've glossed over one detail above, which is that an author without
 
 This means that existing URLs will continue to function, but redirecting to `/unverified/` URLs could discourage authors from using such URLs in the future, and encourage them to provide us with an ORCID and verify that the papers are actually theirs. We'd have an interface on these pages that links to/creates a GitHub issue providing us with the information needed for verification.
 
+### One concrete example
+
+Let's say I currently do not have an explicit ID and my name is not ambiguous, which is actually true for me (`marcel-bollmann`). My author URL `https://aclanthology.org/people/marcel-bollmann/` would still work, but redirect to `https://aclanthology.org/people/unverified/marcel-bollmann/`. If I don't submit my ORCID to the Anthology, but I have it on my OpenReview profile, and a new paper of mine gets ingested with my ORCID, the following would happen:
+
+- An explicit ID `marcel-bollmann` would be created in `people.yaml` and assigned to my new paper.
+- The URL `https://aclanthology.org/people/marcel-bollmann/` would no longer redirect, since there now is a `marcel-bollmann` with an explicit entry in `people.yaml`.
+- Per the "Name and person logic" above, my old papers would still appear on that page, but marked as unverified somehow. I can fix this through an interface on that page that allows me to check all the papers that belong to me on that page (which would be all of them) and submit a Github issue.
+
+Only if a _second_ Marcel Bollmann with a different ORCID comes along, my old papers would be removed from my page (since there is now a _known_ ambiguity) and only appear on `https://aclanthology.org/people/unverified/marcel-bollmann/`, until I submit the information that they all belong to me.
+
 
 # v2 (2025-05-26)
 
