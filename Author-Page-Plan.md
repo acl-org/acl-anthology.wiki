@@ -1,3 +1,55 @@
+# v3 (2025-06-05)
+
+Based on https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2940518999 via [@mbollmann](https://github.com/mbollmann).
+
+As in v2, we keep the current name-centric ID system. However, we do _not_ pretend the current state of the Anthology is completely disambiguated. We only assume that for people we have already manually disambiguated now; I explain the process below under "Transition". Instead of "disambiguated", I will use the term **"verified"** from now on, so that we can better use it to refer to all persons whose identity has been established (e.g. through an ORCID), _even if their name is currently not ambiguous._
+
+## Name and person logic
+
+In the XML, **we assign IDs only to verified authors,** i.e. when we are certain of the identity of this person. This is similar to what we do now, except that (i) so far we don't always assign an explicit ID when we merge 2+ names onto a single person, and (ii) the ID assignment will be primarily based on ORCID data in the future. We will store all _verified_ authors in a file like `data/yaml/people.yaml`, which records them in the format suggested in v2, including ORCIDs if we have them.
+
+This approach means that we will always be able to infer from the XML if an author identity has been verified or not. It also means that we still need to _implicitly_ map authors without IDs to a person. To do this, we take the author's name on the paper, let's say "Yang Liu", and check if there are any persons with an **identical canonical name** in `data/yaml/people.yaml`. _(It could also be the slugified version of the canonical name, which matches more closely what we do now.)_
+
+We distinguish three scenarios:
+
+1. If there are none, we create a new person instance. We give this an ID that makes it clear that it is an unverified person, let's call it `yang-liu-unverified` for now. (If this sounds like it would change everyone's current IDs to one with `-unverified`, I have a solution for that below.)
+
+2. If there is exactly one, then by default, we assign the paper to that existing person. **_This will prevent breaking things for people whose name is currently not ambiguous, a.k.a. most people._** However, as this has the potential to introduce mistakes:
+
+   - We can indicate that this particular paper has not been verified to belong to that person, e.g. through some icon on the website.
+   - We can add a flag to that person's YAML entry, let's call it `all_verified: true` for now, once we know that all papers belonging to that person have been given their ID in the XML; in that case, we _do not assign unverified instances_ of that name to this person any longer.
+
+3. If there is more than one, we _do not_ assign the paper to any of them, but to a `yang-liu-unverified`. This will prevent mistakenly assigning a paper to someone **_who is known to have an ambiguous name_**.
+
+This approach is a compromise between not breaking things for most people, but still making _verified_ author identities clear in the XML through an explicit ID attribute.
+
+## Ingestion
+
+We have a set of new papers. One of the following situations will apply.
+
+1. _ORCID match._ Easy. Assign the paper to the matched ID.
+2. _No match, with ORCID._ We create a new entry in `people.yaml`, generating a new ID. This could default to the name slug, if it doesn't exist as an explicit ID yet. If it does, we could decide on it manually, or add a number to the name slug.
+3. _No match, without ORCID._ Easy. Simply record the name without an ID; the algorithm described above will decide which person this will be assigned to.
+
+## Disambiguation
+
+1. _Merging pages:_ Easy. We add an entry in `people.yaml` if it doesn't exist yet, and set the `id=` attribute to that person's ID on each of their papers.
+2. _Separating pages:_ Easy. This means that the person doesn't have an explicit ID yet, and all their papers will be under `yang-liu-unverified`, potentially together with other Yang Liu's papers. We create a new ID for them and assign that to their papers the same way as suggested in v2.
+
+Since in both cases, we ask the author to confirm _all_ the Anthology papers belonging to them, we can also set the `all_verified: true` flag at this point.
+
+## Transition and URLs
+
+To transition to this new system, we can use the currently assigned IDs and the data from `name_variants.yaml` as a starting point, since nothing in this system _technically_ requires an ORCID.  We can write explicit IDs to the XML for every person currently inferred through `name_variants.yaml`, with the exception of the "catch-all" entries (the ones that normally say "May refer to multiple people").  Notably, _no new papers would be assigned to these IDs unless we also add an ORCID for them_, as the ingestion only matches by ORCID. However, if these people do provide us with an ORCID at some point, it is as easy as adding a line to `people.yaml` — their IDs and author URLs will continue to work, and future ingestions with their ORCID will correctly assign their papers to them.
+
+As for URLs, I've glossed over one detail above, which is that an author without an ORCID on any of their papers would always receive an `-unverified` ID, breaking current author pages.  Here's one way to solve that:
+
+1. An unverified Yang Liu's could appear under a URL like `https://aclanthology.org/people/unverified/yang-liu/`.
+2. As long as there is no explicit ID `yang-liu` (in `people.yaml`), `https://aclanthology.org/people/yang-liu/` could redirect/be rewritten to `https://aclanthology.org/people/unverified/yang-liu/`.
+
+This means that existing URLs will continue to function, but redirecting to `/unverified/` URLs could discourage authors from using such URLs in the future, and encourage them to provide us with an ORCID and verify that the papers are actually theirs. We'd have an interface on these pages that links to/creates a GitHub issue providing us with the information needed for verification.
+
+
 # v2 (2025-05-26)
 
 From the continued discussion on [#623](https://github.com/acl-org/acl-anthology/issues/623):
