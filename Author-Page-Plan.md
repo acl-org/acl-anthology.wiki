@@ -61,7 +61,9 @@ Only if a _second_ Marcel Bollmann with a different ORCID comes along, my old pa
 
 ### Why am I proposing an `all_verified: true` flag?
 
-Let's say I am a first-time author named Zhao Xinping. I have my ORCID linked to OpenReview and now get my first Anthology paper ingested. I now go to `https://aclanthology.org/people/zhao-xinping/` and notice that there other papers by people named Zhao Xinping. **They are listed on my page due to Scenario 2, which was desirable for "Marcel Bollmann" above, but here results in a mistake.** I open an issue to clarify that these other papers are not mine. How do we fix this?
+Let's say I am a first-time author named Zhao Xinping. I have my ORCID linked to OpenReview and now get my first Anthology paper ingested. Since the ID `zhao-xinping` didn't exist yet in `people.yaml`, the ingestion will have created it and put my name and ORCID under it.
+
+I now go to `https://aclanthology.org/people/zhao-xinping/` and notice that there other papers by people named Zhao Xinping. These were in the Anthology without an explicit ID, since we have not verified their identities yet. **They are listed on my page due to Scenario 2, which was desirable for "Marcel Bollmann" above, but here results in a mistake.** I open an issue to clarify that these other papers are not mine. How do we fix this?
 
 1. We could add an explicit ID to the other Zhao Xinping instances. However, this means we either need to find out the correct identities for all of them (and they’re not the ones who got in contact with us, so we can’t easily ask them), or we will start assigning "placeholder" IDs, like we do now. I think that’s not great, because it conflates verified persons with "catch-all persons" that just exist for technical purposes, i.e. to distinguish them from persons whose identities we _do_ know.
 
