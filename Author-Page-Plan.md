@@ -67,8 +67,7 @@ I now go to `https://aclanthology.org/people/zhao-xinping/` and notice that ther
 
 1. We could add an explicit ID to the other Zhao Xinping instances. However, this means we either need to find out the correct identities for all of them (and they’re not the ones who got in contact with us, so we can’t easily ask them), or we will start assigning "placeholder" IDs, like we do now. I think that’s not great, because it conflates verified persons with "catch-all persons" that just exist for technical purposes, i.e. to distinguish them from persons whose identities we _do_ know.
 
-2. We add a flag to the new Zhao Xinping's entry in `people.yaml` that expresses that all of their papers have an ID, so any remaining papers with the same name are not theirs. **This would prevent the automatic name-matching from Scenario 2 from triggering, thereby fixing this mistake.** This is the `all_verified: true` flag I am proposing.
-
+2. We add a flag to the new Zhao Xinping's entry in `people.yaml` that expresses that all of their papers have an ID, so any remaining papers with the same name are not theirs. **This would prevent the automatic name-matching from Scenario 2 from triggering, thereby fixing this mistake.** This is the `all_verified: true` flag I am proposing. I have no strong opinion on what it's called, but it seems crucial for this proposal to work.
 
 
 # v2 (2025-05-26)
