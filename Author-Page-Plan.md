@@ -12,14 +12,14 @@ This approach means that we will always be able to infer from the XML if an auth
 
 We distinguish three scenarios:
 
-1. If there are none, we create a new person instance. We give this an ID that makes it clear that it is an unverified person, let's call it `yang-liu-unverified` for now. (If this sounds like it would change everyone's current IDs to one with `-unverified`, I have a solution for that below.)
+1. If there are none, we create a new person instance. Internally, we give this an ID that makes it clear that it is an unverified person, let's call it `unverified/yang-liu` for now. (The slash would prevent this from being confused with an explicitly defined ID, since slashes are disallowed there. See below for what this means for the URLs.)
 
 2. If there is exactly one, then by default, we assign the paper to that existing person. **_This will prevent breaking things for people whose name is currently not ambiguous, a.k.a. most people._** However, as this has the potential to introduce mistakes:
 
    - We can indicate that this particular paper has not been verified to belong to that person, e.g. through some icon on the website.
    - We can add a flag to that person's YAML entry, let's call it `all_verified: true` for now, once we know that all papers belonging to that person have been given their ID in the XML; in that case, we _do not assign unverified instances_ of that name to this person any longer.
 
-3. If there is more than one, we _do not_ assign the paper to any of them, but to a `yang-liu-unverified`. This will prevent mistakenly assigning a paper to someone **_who is known to have an ambiguous name_**.
+3. If there is more than one, we _do not_ assign the paper to any of them, but to a `unverified/yang-liu`. This will prevent mistakenly assigning a paper to someone **_who is known to have an ambiguous name_**.
 
 This approach is a compromise between not breaking things for most people, but still making _verified_ author identities clear in the XML through an explicit ID attribute.
 
@@ -34,7 +34,7 @@ We have a set of new papers. One of the following situations will apply.
 ## Disambiguation
 
 1. _Merging pages:_ Easy. We add an entry in `people.yaml` if it doesn't exist yet, and set the `id=` attribute to that person's ID on each of their papers.
-2. _Separating pages:_ Easy. This means that the person doesn't have an explicit ID yet, and all their papers will be under `yang-liu-unverified`, potentially together with other Yang Liu's papers. We create a new ID for them and assign that to their papers the same way as suggested in v2.
+2. _Separating pages:_ Easy. This means that the person doesn't have an explicit ID yet, and all their papers will be under `unverified/yang-liu`, potentially together with other Yang Liu's papers. We create a new ID for them and assign that to their papers the same way as suggested in v2.
 
 Since in both cases, we ask the author to confirm _all_ the Anthology papers belonging to them, we can also set the `all_verified: true` flag at this point.
 
@@ -42,7 +42,7 @@ Since in both cases, we ask the author to confirm _all_ the Anthology papers bel
 
 To transition to this new system, we can use the currently assigned IDs and the data from `name_variants.yaml` as a starting point, since nothing in this system _technically_ requires an ORCID.  We can write explicit IDs to the XML for every person currently inferred through `name_variants.yaml`, with the exception of the "catch-all" entries (the ones that normally say "May refer to multiple people").  Notably, _no new papers would be assigned to these IDs unless we also add an ORCID for them_, as the ingestion only matches by ORCID. However, if these people do provide us with an ORCID at some point, it is as easy as adding a line to `people.yaml` — their IDs will stay the same, their author URLs will continue to work, and future ingestions with their ORCID will correctly assign their papers to them.
 
-As for URLs, I've glossed over one detail above, which is that an author without an ORCID on any of their papers would always receive an `-unverified` ID, breaking current author pages.  Here's one way to solve that:
+As for URLs, I've glossed over one detail above, which is that an author without an ORCID on any of their papers would always receive an `unverified/` ID, breaking current author pages.  Here's one way to solve that:
 
 1. An unverified Yang Liu's papers could appear under a URL like `https://aclanthology.org/people/unverified/yang-liu/`.
 2. As long as there is no explicit ID `yang-liu` (in `people.yaml`), `https://aclanthology.org/people/yang-liu/` could redirect/be rewritten to `https://aclanthology.org/people/unverified/yang-liu/`.
@@ -58,6 +58,15 @@ Let's say I currently do not have an explicit ID and my name is not ambiguous, w
 - Per the "Name and person logic" above, my old papers would still appear on that page, but marked as unverified somehow. I can fix this through an interface on that page that allows me to check all the papers that belong to me on that page (which would be all of them) and submit a Github issue.
 
 Only if a _second_ Marcel Bollmann with a different ORCID comes along, my old papers would be removed from my page (since there is now a _known_ ambiguity) and only appear on `https://aclanthology.org/people/unverified/marcel-bollmann/`, until I submit the information that they all belong to me.
+
+### Why am I proposing an `all_verified: true` flag?
+
+Let's say I am a first-time author named Zhao Xinping. I have my ORCID linked to OpenReview and now get my first Anthology paper ingested. I now go to `https://aclanthology.org/people/zhao-xinping/` and notice that there other papers by people named Zhao Xinping. **They are listed on my page due to Scenario 2, which was desirable for "Marcel Bollmann" above, but here results in a mistake.** I open an issue to clarify that these other papers are not mine. How do we fix this?
+
+1. We could add an explicit ID to the other Zhao Xinping instances. However, this means we either need to find out the correct identities for all of them (and they’re not the ones who got in contact with us, so we can’t easily ask them), or we will start assigning "placeholder" IDs, like we do now. I think that’s not great, because it conflates verified persons with "catch-all persons" that just exist for technical purposes, i.e. to distinguish them from persons whose identities we _do_ know.
+
+2. We add a flag to the new Zhao Xinping's entry in `people.yaml` that expresses that all of their papers have an ID, so any remaining papers with the same name are not theirs. **This would prevent the automatic name-matching from Scenario 2 from triggering, thereby fixing this mistake.** This is the `all_verified: true` flag I am proposing.
+
 
 
 # v2 (2025-05-26)
