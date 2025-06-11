@@ -10,6 +10,7 @@ In the XML, **we assign IDs only to verified authors,** i.e. when we are certain
 
 This approach means that we will always be able to infer from the XML if an author identity has been verified or not. It also means that we still need to _implicitly_ map authors without IDs to a person. To do this, we take the author's name on the paper, let's say "Yang Liu", and check if there are any persons with an **identical canonical name** in `data/yaml/people.yaml`. _(It could also be the slugified version of the canonical name, which matches more closely what we do now.)_
 
+### Three scenarios
 We distinguish three scenarios:
 
 1. If there are none, we create a new person instance. Internally, we give this an ID that makes it clear that it is an unverified person, let's call it `unverified/yang-liu` for now. (The slash would prevent this from being confused with an explicitly defined ID, since slashes are disallowed there. See below for what this means for the URLs.)
