@@ -104,7 +104,7 @@ At ingestion time, we have a set of new papers, each with a set of authors. One 
 ### Disambiguation
 
 1. **Merging pages** _(i.e., an author has published under multiple names that are wrongly shown on separate author pages)_. We set the `id="..."` attribute to that person's ID on each of their papers, adding an entry in `people.yaml` if it doesn't exist yet. We always ask the person to provide their ORCID, so that future ingestions will be able to correctly assign their papers to them.
-2. **Separating pages** _(i.e., an author page lists papers that actually belong to different people)_. Under this proposal, this should only happen on `/unverified/` pages, meaning that these papers have no explicit ID recorded in the XML yet. We create a new entry in `people.yaml` for the author reporting this mistake, ask them to provide their ORCID, and set the `id="..."` attribute to that person's ID on each of the papers actually belonging to them. 
+2. **Separating pages** _(i.e., an author page lists papers that actually belong to different people)_. Under this proposal, this should only happen for papers that have no explicit ID recorded in the XML yet. These will either be on `/unverified/` pages, or on pages with "exactly one match" under the name resolution logic. We create a new entry in `people.yaml` for the author reporting this mistake, ask them to provide their ORCID, and set the `id="..."` attribute to that person's ID on each of the papers actually belonging to them. 
 
 To create new IDs, we:
 - Use the person's name slug if it doesn't exist as an explicit ID yet, e.g. `yang-liu`.
