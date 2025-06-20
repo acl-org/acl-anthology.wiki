@@ -1,3 +1,170 @@
+# Consolidated version (2025-06-20)
+
+## Introduction
+
+First, some terminology:
+- A _name_ is a surface string displayed on a PDF and recorded in a paper's metadata.
+- A _person_ is a human being that may have published under one or more names. When we use the word _author_, we always mean a person.
+
+### Current problems
+
+1. **Name resolution.** In our metadata, we currently record _names_ (and sometimes affiliation), but on the website we want to expose pages for _persons_. It's not trivial to map between names and persons: a name can be used by multiple persons, and a single person can have published under multiple names.
+2. **Disambiguation process.** At the time of writing, there are 389 [open issues for corrections to author pages](https://github.com/acl-org/acl-anthology/issues?q=sort%3Aupdated-desc%20is%3Aissue%20is%3Aopen%20label%3Ametadata%20%22Author%20Page%22). We have a backlog up to April 2024 (= 14 months). The current process is time-consuming and cumbersome because we need to manually assign IDs to disambiguate an author, and sometimes also make decisions for other instances of the name(s) of the affected person.
+3. **Author pages.** Our current landing pages for authors are based on their internal IDs (usually a slug of their name), but these can change if we need to disambiguate authors. This means there is no (guaranteed-to-be) permanent, consistent landing page for each author that we can point to. There is increasing demand for such a page from both authors and reviewing bodies.
+
+### Goals of this proposal
+
+1. **ORCID-centered system for identifying persons.** We want to move to using ORCIDs as the main piece of information for disambiguating persons. ARR has been collecting ORCIDs via OpenReview for a while, but we have not recorded this information so far. The main advantage is that ORCIDs correspond to a _person_, so at ingestion time, we do not have to heuristically and/or manually resolve _names_ (provided they come with an ORCID).
+2. **Persistent, name-centered URLs for authors.** Author pages for people whose identity has been established (e.g. through an ORCID) should have persistent URLs. We want to continue to center human names, rather than numerical identifiers, in our author page URLs. Besides keeping the "human element", this also helps with backward compatibility.
+3. **Backward compatibility.** We want, to the extent possible, to not break existing URLs that people are already using e.g. in OpenReview. We have also already manually disambiguated many authors based on previous requests, and we do not want to lose this information even if those disambiguations did not record ORCIDs for those authors.
+
+## XML and YAML metadata
+
+### Current status
+
+Our XML metadata currently records _names_, which our [Python library](https://acl-anthology.readthedocs.io/) resolves to _persons_. Some key points of the current functionality are:
+
+- We use heuristics¹ to automatically map "similar" names to the same person. For example, the names _"Ludek Muller"_ and _"Luděk Müller"_ are automatically [resolved to the same person](https://aclanthology.org/people/l/ludek-muller/). This is done based on the empirical observation that e.g. names with diacritics do not always use them consistently in our metadata, but in our experience usually refer to the same person.
+- We have a [YAML file for recording known name variants](https://github.com/acl-org/acl-anthology/blob/master/data/yaml/name_variants.yaml) that is used to map multiple names to the same person.
+- We can manually assign IDs in our metadata to disambiguate persons with the same name.
+
+While this provides the functionality we need to disambiguate authors, it is hard to reason about because of the different mechanisms at play, cumbersome to work with, and does not make use of ORCIDs. (Seven ORCIDs are currently recorded in the name variants file, but they are not currently used for anything.)
+
+_¹Concretely, we map names that produce the same [slug](https://pypi.org/project/python-slugify/) to a single person._
+
+### Proposed changes
+
+1. **Explicit distinction between _verified_ and _unverified_ persons.** We introduce the following conceptual distinction:
+    - A _verified_ person is a person whose identity has been established, either through an ORCID or through manual disambiguation that we have performed in the past.
+    - An _unverified_ person is a person that has been inferred automatically from a name; this implies that there might be mistakes: they may actually be identical to another person, or they may be linked to papers that actually belong to different persons.
+2. **Explicit IDs in the XML for _all verified authors_, and _only_ verified authors.** This makes it clear in our XML which authors are verified. It is slightly different from our current system in that
+	- we so far haven't always assigned an explicit ID when mapping 2+ names to a single person (as this could be expressed in `name_variants.yaml` without requiring an explicit ID), and
+	- we have sometimes assigned explicit IDs to unverified authors to distinguish them from verified ones (for example, [this Dan Zhang](https://aclanthology.org/people/d/dan-zhang/)).
+3. **New database for recording _all_ verified persons.** This database replaces our current `name_variants.yaml`. We will store all verified authors in a YAML file (e.g. `people.yaml`) with a format like the following:
+
+   ```yaml
+     {person-id}:
+     - orcid: ...
+       names:
+       - first: ...
+         last: ...
+       - first: ...
+         last: ...
+       other info: ...
+     ```
+   The `{person-id}` corresponds to the ID we record on individual author tags in the XML. The first entry in the `names` list will be considered the _canonical name_, which is the name that appears at the top (and in the title) of the author page. The `orcid` entry will be used at ingestion time to assign papers to authors in this database.
+
+Our long-term goal is to have as many authors as possible be "verified" and thereby be explicitly recorded in the `people.yaml` file, together with an ORCID whenever possible.
+
+## Name-to-person logic
+
+### Important considerations
+
+1. **We still need some kind of name resolution.** When an explicit ID is recorded in the XML, the person is assumed to be _verified_ and must appear in `people.yaml`, so there is no ambiguity. However, we will still need to implicitly resolve names to persons when no explicit ID is recorded for them, because:
+	1. It won't be feasible to verify all authors in all existing proceedings.
+	2. Non-ACL venues might continue to deliver new material to us without ORCID information, in which case we cannot link any authors there to explicit IDs.
+2. **Many authors will have a mix of papers with and without IDs.** Authors that appear _with_ an ORCID in new ingestion materials will be considered verified and get an explicit ID, but many of them will have existing publications in the Anthology _without_ an explicit ID. 
+
+This means that there is a trade-off to be made here: We want to use ORCIDs to disambiguate persons, but we also do not want to break things for most people by putting their papers with and without ORCIDs on separate pages. This motivates the following approach.
+
+### Proposed name resolution logic
+
+When we encounter an author without an explicit ID, we need to resolve their _name_ to a _person_. To do this, we **match** their name against the verified persons in `people.yaml`. "Matching" will be done by comparing name slugs.² How we resolve the name to a person depends on the outcome of this matching:
+
+1. If there is **no match**, we create a new _unverified_ person instance. We derive an ID for this person of the format `unverified/{name-slug}`. The slash makes it clear that this ID was implicitly created, because slashes are disallowed in explicit IDs.
+2. If there is **exactly one match**, there are two possibilities:
+	1. By default, we resolve this name to the existing, matching person in `people.yaml`. **_This will prevent breaking things for people whose name is currently not ambiguous, i.e. most people._** However, as it has the potential to introduce mistakes (= the paper does not actually belong to that person), we will visually indicate on the author page that this particular paper has not been verified to belong to that person.
+	2. If the existing, matching person in `people.yaml` has an attribute `disable_name_matching: true`, we resolve the name to `unverified/{name-slug}` instead. **_This will prevent mistakenly assigning papers to this person if we already know that there is at least one other person with their name_** (e.g., the verified author has opened a GitHub issue about this).
+3. If there is **more than one match**, we always resolve the name to `unverified/{name-slug}`. Again, this will prevent mistakenly assigning a paper to someone who is already _known to have an ambiguous name_.
+
+_²A note on name matching: Using slugs as the basis for matching is closest to what we currently do, and will keep conflating e.g. "Muller" and "Müller" automatically. Alternatively, we could do the matching based on names, which would remove the heuristics and make it easier to infer what is happening, but this would change some of the current author pages by e.g. inferring two different persons for "Ludek Muller" and "Luděk Müller"._
+
+## Author page URLs
+
+The approach proposed above means that we can end up with both verified and unverified person instances for the same name, e.g., a `yang-liu` who is explicitly defined in `people.yaml`, and an `unverified/yang-liu` who was implicitly created from a paper that has the name "Yang Liu" without an explicit ID.
+
+We propose that:
+1. An `unverified/yang-liu`'s papers will appear under a URL like `https://aclanthology.org/people/unverified/yang-liu/`.
+2. A verified `yang-liu`'s papers will appear under a URL like `https://aclanthology.org/people/yang-liu/`.
+3. If there is only an `unverified/yang-liu` without an explicit, verified `yang-liu` in our data (= the "no match" case in the proposed name resolution logic above), `https://aclanthology.org/people/yang-liu/` will be a temporary redirect to `https://aclanthology.org/people/unverified/yang-liu/`. This means that existing URLs will continue to function even if the author is not in our `people.yaml` file, but redirecting to `/unverified/` URLs could discourage authors from using such URLs on e.g. OpenReview, and encourage them to provide us with an ORCID and verify that the papers are actually theirs.
+
+This approach means that author page URLs that do _not_ include or redirect to an `/unverified/` URL are guaranteed to be persistent, while `/unverified/` URLs may disappear or change at any time.
+
+## Processes
+
+### Ingestion
+
+At ingestion time, we have a set of new papers, each with a set of authors. One of the following situations will apply:
+1. **ORCID in the ingestion material, matches an ORCID in our `people.yaml`.** We assign the paper to the ID with the matching ORCID, adding it explicitly to the XML with an `id="..."` attribute.
+2. **ORCID in the ingestion material, no match in our `people.yaml`.** We create a new entry in `people.yaml` with the name and ORCID, generating a new ID for it that we add to the XML. To generate the ID:
+	- We will generate the name slug and use this as the ID if it doesn't exist as an explicit ID yet. This is important for the proposed name resolution logic to "not break things" for most authors.
+	- Otherwise, we will use the name slug plus the last four digits of the ORCID to generate the ID, e.g. `yang-liu-045X`. The author may be able to change the ID later to a more semantic one, like e.g. `yang-liu-edinburgh`, but this approach allows us to automatically generate IDs without manual intervention being required during ingestion.
+3. **No ORCID in the ingestion material.** We simply record the name without an ID in the XML; the name resolution logic described above will decide which person this will be resolved to.
+
+### Disambiguation
+
+1. **Merging pages** _(i.e., an author has published under multiple names that are wrongly shown on separate author pages)_. We set the `id="..."` attribute to that person's ID on each of their papers, adding an entry in `people.yaml` if it doesn't exist yet. We always ask the person to provide their ORCID, so that future ingestions will be able to correctly assign their papers to them.
+2. **Separating pages** _(i.e., an author page lists papers that actually belong to different people)_. Under this proposal, this should only happen on `/unverified/` pages, meaning that these papers have no explicit ID recorded in the XML yet. We create a new entry in `people.yaml` for the author reporting this mistake, ask them to provide their ORCID, and set the `id="..."` attribute to that person's ID on each of the papers actually belonging to them. 
+
+To create new IDs, we:
+- Use the person's name slug if it doesn't exist as an explicit ID yet, e.g. `yang-liu`.
+- Use the person's name slug plus "their institution of highest degree" otherwise, e.g. `yang-liu-edinburgh`. This is consistent with how we have previously created these explicit IDs.
+
+This means that the first person to have an explicit ID created for their name will "lock in" that ID (e.g. `yang-liu`) to themselves, while other persons with the same name will need a disambiguator appended to it.
+
+## Technical implementation
+
+### Transitioning the metadata
+
+We use our current `name_variants.yaml` and the explicitly assigned IDs in the XML to infer _verified_ persons under the new system. For this, we need to:
+1. Write explicit IDs to the XML for _every_ person currently inferred through `name_variants.yaml`.
+2. _Remove_ explicit IDs from the XML for IDs that are currently "catch-all" entries, i.e. those that normally say "May refer to multiple people" in `name_variants.yaml`.
+3. Write all inferred verified persons to the new `people.yaml`.
+
+This makes sure we don't lose the manual disambiguation work we have already done. Notably, _no new papers will be assigned to these persons unless we also add an ORCID for them_, as the ingestion will only match by ORCID. However, if these people do provide us with an ORCID at some point, it is as easy as adding a line to `people.yaml` — their IDs will stay the same, their author URLs will continue to work, and future ingestions with their ORCID will correctly assign their papers to them.
+
+We can also **back-fill ORCIDs** for a number of recent conferences where ORCIDs were already provided in the ingestion materials, but simply not used by us up until now.
+- _Optionally_, we could also query ORCIDs API to find (more) Anthology papers. We would not do this as a regular part of ingestion or build, but more as a one-time thing to pre-populate the database.
+
+### Changes to the Python library
+
+In the Python library, the changes primarily affect the `acl_anthology/people/` submodule. Concretely:
+
+- `Person` objects need to get an `orcid` field.
+- `PersonIndex._load_variant_list()` should be removed.
+- `PersonIndex.load()` should load the new `people.yaml` before calling `self.build()`, and `self.build()` should no longer call `_load_variant_list()`.
+- `PersonIndex.get_or_create_person()` is the place where the new name resolution logic needs to be implemented, and needs to be refactored accordingly.
+- We probably want a `PersonIndex.find_by_orcid()`.
+- For the ingestion logic, I believe it would be preferable if `PersonIndex.get_or_create_person()` would also incorporate the name resolution logic there, which means it also needs to optionally accept an ORCID. If this turns out to be too messy, we can move it into a separate function.
+- `PersonIndex.save()` should be refactored to save the new `people.yaml`.
+
+Since the Python library includes a lot of test cases, including a [toy version of the data files](https://github.com/acl-org/acl-anthology/tree/master/python/tests/data/anthology), I would suggest a _test-driven development_ approach where we:
+1. Use the steps under "Transitioning of metadata" on the toy data files.
+2. Update existing test cases and create new ones that test the different cases under the name resolution logic and ingestion logic.
+3. Implement the changes.
+
+After the changes are implemented:
+1. Documentation should be updated where appropriate; maybe check for references to `name_variants.yaml` etc. and update accordingly.
+2. We should release these changes as a new major/minor version on PyPI, since these are breaking changes w.r.t. parsing the Anthology data files.
+
+### Changes to the build pipeline
+
+- Make sure `bin/create_hugo_data.py` writes out ORCIDs and whether the ID was explicit or not for each person.
+- Make sure `bin/create_hugo_data.py` writes out for each author on a paper whether it had an explicit ID set or not. (This means checking if the `id` attribute was set on the `NameSpecification` and might already exist, not sure.)
+
+The redirection logic could maybe also be implemented in `bin/create_hugo_data.py` by writing page stubs that redirect to the `/unverified/` version of an author page where appropriate.
+
+### Changes to the Hugo templates
+
+- The [author page template](https://github.com/acl-org/acl-anthology/blob/master/hugo/layouts/people/single.html) should show a person's ORCID, if available. We should probably try to follow [ORCID brand guidelines](https://info.orcid.org/brand-guidelines/) wherever reasonable, i.e. show the ORCID logo and the full ORCID URL.
+- A [paper entry on an author page](https://github.com/acl-org/acl-anthology/blob/master/hugo/layouts/papers/list-entry-author.html) should indicate visually if it is verified or not (= the XML entry had an explicit ID or not). The exact visual appearance is still up for debate, but could be one or more of the following:
+	- Mark _verified_ entries with some icon, e.g. a green checkmark which shows a popup on-hover to explain what it means.
+	- Mark _unverified_ entries with some icon, e.g. a grey question mark which shows a popup on-hover to explain what it means.
+	- Make _unverified_ papers have subtly greyed-out/desaturated colors.
+
+We have a [separate slide deck](https://docs.google.com/presentation/d/1pK6MbDyMPC2Z78xVxCr3tHiXy6tMUMCsOkdju08jz90/edit?usp=sharing) containing some mockups for this.
+
+
 # v3 (2025-06-05)
 
 Based on https://github.com/acl-org/acl-anthology/issues/623#issuecomment-2940518999 via [@mbollmann](https://github.com/mbollmann).
