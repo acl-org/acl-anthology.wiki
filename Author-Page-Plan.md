@@ -5,6 +5,7 @@
 First, some terminology:
 - A _name_ is a surface string displayed on a PDF and recorded in a paper's metadata.
 - A _person_ is a human being that may have published under one or more names. When we use the word _author_, we always mean a person.
+- A _(person) ID_ is an internal identifier that we use to refer to a _person_, and which we expose via the author page URLs.  Identifiers are currently of the form `{first name}-{last name}-{optional disambiguator}`, where our policy is to use the person's institution of highest degree as the disambiguator, if needed (e.g. [`yang-liu-blcu`](https://aclanthology.org/people/y/yang-liu-blcu/)).
 
 ### Current problems
 
@@ -73,8 +74,8 @@ When we encounter an author without an explicit ID, we need to resolve their _na
 
 1. If there is **no match**, we create a new _unverified_ person instance. We derive an ID for this person of the format `unverified/{name-slug}`. The slash makes it clear that this ID was implicitly created, because slashes are disallowed in explicit IDs.
 2. If there is **exactly one match**, there are two possibilities:
-	1. By default, we resolve this name to the existing, matching person in `people.yaml`. **_This will prevent breaking things for people whose name is currently not ambiguous, i.e. most people._** However, as it has the potential to introduce mistakes (= the paper does not actually belong to that person), we will visually indicate on the author page that this particular paper has not been verified to belong to that person.
-	2. If the existing, matching person in `people.yaml` has an attribute `disable_name_matching: true`, we resolve the name to `unverified/{name-slug}` instead. **_This will prevent mistakenly assigning papers to this person if we already know that there is at least one other person with their name_** (e.g., the verified author has opened a GitHub issue about this).
+	1. By default, we resolve this name to the existing, matching person in `people.yaml`. **_This will prevent breaking things for people whose name is currently not ambiguous, i.e. most people._** However, as it has the potential to introduce mistakes (= the paper does not actually belong to that person), we will visually indicate on the author page that this particular paper-to-author assignment is not verified.
+	2. If the existing, matching person in `people.yaml` has a flag set (`disable_name_matching: true`), we resolve the name to `unverified/{name-slug}` instead. **_This will prevent mistakenly assigning papers to this person if we already know that there is at least one other person with their name._** In other words, it will allow an author to tell us which of the papers are actually theirs, and we will only need to assign an explicit ID _to those papers_, without requiring us to ID the others (since the latter is a lot of work and requires us to find out the institution of highest degree, as per our ID format). It will then also prevent future publications from those "other" persons with that name from showing up on the verified person's page.
 3. If there is **more than one match**, we always resolve the name to `unverified/{name-slug}`. Again, this will prevent mistakenly assigning a paper to someone who is already _known to have an ambiguous name_.
 
 _²A note on name matching: Using slugs as the basis for matching is closest to what we currently do, and will keep conflating e.g. "Muller" and "Müller" automatically. Alternatively, we could do the matching based on names, which would remove the heuristics and make it easier to infer what is happening, but this would change some of the current author pages by e.g. inferring two different persons for "Ludek Muller" and "Luděk Müller"._
@@ -104,7 +105,7 @@ At ingestion time, we have a set of new papers, each with a set of authors. One 
 ### Disambiguation
 
 1. **Merging pages** _(i.e., an author has published under multiple names that are wrongly shown on separate author pages)_. We set the `id="..."` attribute to that person's ID on each of their papers, adding an entry in `people.yaml` if it doesn't exist yet. We always ask the person to provide their ORCID, so that future ingestions will be able to correctly assign their papers to them.
-2. **Separating pages** _(i.e., an author page lists papers that actually belong to different people)_. Under this proposal, this should only happen for papers that have no explicit ID recorded in the XML yet. These will either be on `/unverified/` pages, or on pages with "exactly one match" under the name resolution logic. We create a new entry in `people.yaml` for the author reporting this mistake, ask them to provide their ORCID, and set the `id="..."` attribute to that person's ID on each of the papers actually belonging to them. 
+2. **Separating pages** _(i.e., an author page lists papers that actually belong to different people)_. Under this proposal, this should only happen for papers that have no explicit ID recorded in the XML yet. These will either be on `/unverified/` pages, or on pages with "exactly one match" under the name resolution logic. We create a new entry in `people.yaml` for the author reporting this mistake, ask them to provide their ORCID, set `disable_name_matching: true`, and set the `id="..."` attribute to that person's ID on each of the papers actually belonging to them. 
 
 To create new IDs, we:
 - Use the person's name slug if it doesn't exist as an explicit ID yet, e.g. `yang-liu`.
