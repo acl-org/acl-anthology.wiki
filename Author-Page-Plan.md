@@ -37,7 +37,7 @@ _¹Concretely, we map names that produce the same [slug](https://pypi.org/projec
 
 1. **Explicit distinction between _verified_ and _unverified_ persons.** We introduce the following conceptual distinction:
     - A _verified_ person is a person whose identity has been established, either through an ORCID or through manual disambiguation that we have performed in the past.
-    - An _unverified_ person is a person that has been inferred automatically from a name; this implies that there might be mistakes: they may actually be identical to another person, or they may be linked to papers that actually belong to different persons.
+    - An _unverified_ person is a person that has been inferred automatically from a name; this implies that there might be mistakes: the name might actually belong to another (verified or unverified) person, or the different instances of that name might actually belong to different persons.
 2. **Explicit IDs in the XML for _all verified authors_, and _only_ verified authors.** This makes it clear in our XML which authors are verified. It is slightly different from our current system in that
 	- we so far haven't always assigned an explicit ID when mapping 2+ names to a single person (as this could be expressed in `name_variants.yaml` without requiring an explicit ID), and
 	- we have sometimes assigned explicit IDs to unverified authors to distinguish them from verified ones (for example, [this Dan Zhang](https://aclanthology.org/people/d/dan-zhang/)).
