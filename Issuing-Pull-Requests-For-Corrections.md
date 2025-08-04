@@ -10,4 +10,6 @@ To do this, follow these instructions.
 
 3. Find your paper's entry in that file by searching for the Anthology ID from step 1. Make the appropriate edits, save and commit them, and then initiate a pull request. For smaller XML files, you may be able to issue your correction [by directly editing the XML file in your browser](https://help.github.com/en/github/managing-files-in-a-repository/editing-files-in-another-users-repository).
 
+   - If editing the contents of a field containing formatted text, TeX math, or (in the title) a proper name that should always be capitalized, refer to the [XML format docs](https://github.com/acl-org/acl-anthology/wiki/XML-Format#text-fields).
+
 That's it! Anthology staff will notice the PR and will approve it or provide feedback, if necessary.
