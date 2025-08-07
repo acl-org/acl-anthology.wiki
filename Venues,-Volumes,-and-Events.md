@@ -37,70 +37,52 @@ There is a one-to-one association between volumes and venues through their Antho
 
 ## Events
 
-An event is a meeting of a venue in a particular year, e.g., [EMNLP 2020](https://www.aclweb.org/anthology/events/emnlp-2020/). Events are not represented as first order objects, but are inferred from the file representation for venues, so there is one event per venue per year.
+An event is a meeting of a venue in a particular year, e.g., [EMNLP 2020](https://www.aclweb.org/anthology/events/emnlp-2020/). Events are not represented as first order objects, but are inferred from the file representation for venues, so there is one event per venue per year. There can be, however, an `<event>` block inside each collection file (e.g., [2025.acl.xml](https://github.com/acl-org/acl-anthology/blob/master/data/xml/2025.acl.xml)) that lists both metadata for an event (location, dates, website URL) and a set of volumes that were presented at the event.
 
 Events can be joint events. This term unfortunately has two meanings:
 
-1. Two venues might issue joint proceedings; for example, in 2015, ACL and IJCNLP held a joint conference in Beijing.
+1. Two venues might issue joint proceedings or volume; for example, in 2015, ACL and IJCNLP held a joint conference in Beijing.
 2. Two venues might be co-located; for example, when a workshop is attached to a larger conference.
 
-The file [joint.yaml](https://github.com/acl-org/acl-anthology/blob/master/data/yaml/joint.yaml) comes into play in both situations. In the first situation, the proceedings have to be assigned an Anthology ID, so we must choose one of the venue slugs. For ACL-IJCNLP 2015, `P` was used. This automatically associates the venue with ACL. However, we also want the volumes created in this event to be associated with [the IJCNLP venue](https://www.aclweb.org/anthology/venues/ijcnlp). To do this, we create the following entry in [data/yaml/joint.yaml](https://github.com/acl-org/acl-anthology/tree/master/data/yaml/joint.yaml):
+### Joint volumes
 
-```yaml
-ijcnlp:
-  2015:
-  - P15-1
-  - P15-2
-  - P15-3
-  - P15-4
-  - P15-5
+Volumes are associated with venues using the `<venue>` tag in the volume's `<meta>` block. This is used to determine (a) what venue pages a volume will be displayed on and (b) what event pages a volume will be displayed on. A joint venue is handled by adding multiple `<venue>` tags such that the volume appears under both venues. The Anthology ID itself much choose one of the venues for its name. For example, in 2024, [MWE](https://aclanthology.org/venues/mwe/) and [UDW](https://aclanthology.org/venues/udw/) held a joint workshop. The Anthology ID used `mwe`, but [multiple venue tags](https://aclanthology.org/volumes/2024.mwe-1/) cause the volume to be displayed under both venues.
+
+An interesting use of the "venue" tag is the `ws` venue. Any workshop volume is assigned this venue in addition to its own venue. This causes the volume to appear under both venues. For example, the [2025 volume](https://aclanthology.org/volumes/2025.africanlp-1/) of the [AfricaNLP](https://aclanthology.org/venues/africanlp/) is tagged with both `<venue>africanlp</venue>` and `<venue>ws</venue>`. The `ws` venue allows easy browsing of all workshop volumes introduced in a year.
+
+### Colocated volumes
+
+Second, events can be colocated. This is done using a `<colocated>` block under the `<collection>` tag in the XML file. The parent venue will list all the workshops that appeared with it. So, for EMNLP 2020, we use a block like this in `2020.emnlp.xml`:
+
+```xml
+<collection id="2020.emnlp">
+  <!-- elided -->
+  <event id="emnlp-2020">
+    <colocated>
+      <volume-id>2020.findings-emnlp</volume-id>
+      <volume-id>2020.alw-1</volume-id>
+      <volume-id>2020.blackboxnlp-1</volume-id>
+      <volume-id>2020.clinicalnlp-1</volume-id>
+      <volume-id>2020.cmcl-1</volume-id>
+      <volume-id>2020.codi-1</volume-id>
+      <volume-id>2020.deelio-1</volume-id>
+      <volume-id>2020.eval4nlp-1</volume-id>
+      <volume-id>2020.insights-1</volume-id>
+      <volume-id>2020.intexsempar-1</volume-id>
+      <volume-id>2020.louhi-1</volume-id>
+      <volume-id>2020.nlpbt-1</volume-id>
+      <volume-id>2020.nlpcovid19-2</volume-id>
+      <volume-id>2020.nlpcss-1</volume-id>
+      <volume-id>2020.nlposs-1</volume-id>
+      <volume-id>2020.privatenlp-1</volume-id>
+      <volume-id>2020.scai-1</volume-id>
+      <volume-id>2020.sdp-1</volume-id>
+      <volume-id>2020.sigtyp-1</volume-id>
+      <volume-id>2020.splu-1</volume-id>
+      <volume-id>2020.spnlp-1</volume-id>
+      <volume-id>2020.sustainlp-1</volume-id>
+      <volume-id>2020.wmt-1</volume-id>
+      <volume-id>2020.wnut-1</volume-id>
 ```
 
-This associates the five volumes of ACL 2015 with IJCNLP.
-
-Second, events can be colocated. This is done in the same way. For example, to cause all EMNLP 2020 workshops to display on the EMNLP page, we use:
-
-```yaml
-emnlp:
-  2020: [2020.findings-emnlp, 2020.alw-1, 2020.blackboxnlp-1, 2020.clinicalnlp-1, 2020.cmcl-1, 2020.codi-1, 2020.deelio-1, 2020.eval4nlp-1, 2020.insights-1, 2020.intexsempar-1, 2020.louhi-1, 2020.nlpbt-1, 2020.nlpcovid19-2, 2020.nlpcss-1, 2020.nlposs-1, 2020.privatenlp-1, 2020.scai-1, 2020.sdp-1, 2020.sigtyp-1, 2020.splu-1, 2020.spnlp-1, 2020.sustainlp-1, 2020.wnut-1]
-```
-
-Here, note the alternate but equivalent single-line YAML formatting, as well as the modernized volume ID formats.
-
-The `joint.yaml` file is also needed to associate oldstyle "W"-events with their more specific venue codes. For example, the complete volume history of the Conference on Machine Translation (WMT) is established with this entry:
-
-```yaml
-wmt:
-  2006:
-  - W06-31
-  2007:
-  - W07-07
-  2008:
-  - W08-03
-  2009:
-  - W09-04
-  2010:
-  - W10-17
-  2011:
-  - W11-21
-  2012:
-  - W12-31
-  2013:
-  - W13-22
-  2014:
-  - W14-33
-  2015:
-  - W15-30
-  2016:
-  - W16-22
-  - W16-23
-  2017:
-  - W17-47
-  2018:
-  - W18-63
-  - W18-64
-  2019:
-  - W19-52
-  - W19-53
-  - W19-54
-```
+This causes all of these volumes to appear on the [event page](https://aclanthology.org/events/emnlp-2020) for EMNLP 2020, but not on [the EMNLP 2020 venue pages](https://aclanthology.org/venues/emnlp/). The venue page just lists volumes emanated under that venue ID, whereas the event page lists volumes that were associated by virtue of being presented at a shared event. 
