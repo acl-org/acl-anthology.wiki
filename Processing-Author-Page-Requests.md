@@ -1,5 +1,3 @@
-# Processing Author Page Requests
-
 Authors find their papers under a so-called *author page* in the format `https://aclanthology.org/people/slug`, e.g. https://aclanthology.org/people/matt-post 
 
 Users can open issues by clicking the "Fix author" button on this site to report problems.
