@@ -10,8 +10,8 @@ Usually these requests are:
 
 ## Background Information
 
-As of fall 2025, authors are represented as described in [Name Variants](Name-Variants.md), based on string matching and recording variants (e.g. additional middle name) of the same name under a human-readable ID like `matt-post`.
-It is planned to switch to a system relying mainly on ORCIDs for matching (cf. [Author Page Plan](Author-Page-Plan.md)).
+As of fall 2025, authors are represented as described in [Name Variants](https://github.com/acl-org/acl-anthology/wiki/Name-Variants), based on string matching and recording variants (e.g. additional middle name) of the same name under a human-readable ID like `matt-post`.
+It is planned to switch to a system relying mainly on ORCIDs for matching (cf. [Author Page Plan](https://github.com/acl-org/acl-anthology/wiki/Author-Page-Plan)).
 
 Since users would like only their papers to be listed on this page and to have *exactly one* page per author (including papers with all name variants), an explicit representation of authors is needed. 
 
@@ -37,7 +37,7 @@ See also: https://aclanthology.org/faq/ and more elaborate https://aclanthology.
       > Hi, can you please provide your preferred name / ORCID / highest degree institution (e.g. where obtained or are about to obtain PhD, might be different from current affiliation) / list of all the papers that are yours as ACL anthology links 
       (providing Google Scholar profile etc. or all papers that are not yours won't do)  ? You can edit the original post to do so.
 3. **Branch** Create a branch `firstname-lastname-affiliation` (often mirroring the later author page suffix)
-4. **Name Variants file** Add or update the relevant entry/entries in `name_variants.yaml` (cf. [Name Variants wiki page](Name-Variants.md)) This can include: 
+4. **Name Variants file** Add or update the relevant entry/entries in `name_variants.yaml` (cf. [Name Variants wiki page](https://github.com/acl-org/acl-anthology/wiki/Name-Variants)) This can include: 
     - `canonical` name: will become the heading. Users might mention a preferred name. If not, check most recently used names.
     - `id` in the form `slug` or `slug-institution`, e.g. `jane-doe` or `jane-doe-mit`
     - `orcid`: just the number, not the full URL
@@ -45,7 +45,7 @@ See also: https://aclanthology.org/faq/ and more elaborate https://aclanthology.
     - `comment`: optional field, content can be automatically added(?) 
       - No need to add anything if the name is not ambiguous
       - Can be same as institution or a short version thereof: beware of to not incentivize authors to request changes when they change affiliation. 
-      - Right now "May refer to several people" is used for a generic catch-all author page, but this will change with the new author setup (cf. [Author Page Plan](Author-Page-Plan.md))
+      - Right now "May refer to several people" is used for a generic catch-all author page, but this will change with the new author setup (cf. [Author Page Plan](https://github.com/acl-org/acl-anthology/wiki/Author-Page-Plan))
     - if applicable (e.g. when merging author pages): list name variants
     - if applicable (rare): authors with same (canonical) names will show up automatically under "People with similar names", but e.g. if there are persons with not-exactly identical name, decide whether they should be listed under `similar`
 5. **Change IDs on paper level**
@@ -85,5 +85,5 @@ Previews are only generated if the PR does not come from a fork and automatic ch
 
 ## See also
 - https://aclanthology.org/info/corrections/
-- [Name Variants](Name-Variants.md)
-- [Issuing PRs for (metadata) corrections](Issuing-Pull-Requests-For-Corrections.md)
+- [Name Variants](https://github.com/acl-org/acl-anthology/wiki/Name-Variants)
+- [Issuing PRs for (metadata) corrections](https://github.com/acl-org/acl-anthology/wiki/Issuing-Pull-Requests-For-Corrections)
