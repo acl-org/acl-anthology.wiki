@@ -78,6 +78,7 @@ Notes on general procedure
 
 - check that the number of tags are matching
 - open up a few papers randomly, the first and last paper to make sure that the right papers are in the right place. 
+- close any linked issues that are resolved. 
 
 There is a preview which makes verifying things very easy.
 Previews are only generated if the PR does not come from a fork and automatic checks pass.
