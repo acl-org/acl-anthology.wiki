@@ -36,7 +36,7 @@ See also: https://aclanthology.org/faq/ and more elaborate https://aclanthology.
       - Example:
       > Hi, can you please provide your preferred name / ORCID / highest degree institution (e.g. where obtained or are about to obtain PhD, might be different from current affiliation) / list of all the papers that are yours as ACL anthology links 
       (providing Google Scholar profile etc. or all papers that are not yours won't do)  ? You can edit the original post to do so.
-3. **Branch** Create a branch `firstname-lastname-affiliation` (often mirroring the later author page suffix)
+3. **Branch** Create a branch `author-page-firstname-lastname-affiliation` (often mirroring the later author page suffix)
 4. **Name Variants file** Add or update the relevant entry/entries in `name_variants.yaml` (cf. [Name Variants wiki page](https://github.com/acl-org/acl-anthology/wiki/Name-Variants)) This can include: 
     - `canonical` name: will become the heading. Users might mention a preferred name. If not, check most recently used names.
     - `id` in the form `slug` or `slug-institution`, e.g. `jane-doe` or `jane-doe-mit`
