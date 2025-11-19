@@ -78,11 +78,14 @@ Notes on general procedure
 
 - check that the number of tags are matching
 - open up a few papers randomly, the first and last paper to make sure that the right papers are in the right place. 
-- close any linked issues that are resolved. 
+- close any linked issues that are resolved
 
 There is a preview which makes verifying things very easy.
 Previews are only generated if the PR does not come from a fork and automatic checks pass.
 
+- if there is a preview one can additionally check:
+  - no paper missed: check total number of papers in preview matches the old author page(s). One can count the number of "bib" on a page as a proxy for the number of papers. For requests on merging pages the total needs to be the sum of previous pages, for splitting pages vice versa.
+  - comment field filled: if there are people with similar names, does the preview show helpful information after the name for all namesakes? (e.g. degree institution or "may refer to several persons")
 
 ## See also
 - https://aclanthology.org/info/corrections/
