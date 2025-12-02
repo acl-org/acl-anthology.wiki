@@ -1,3 +1,5 @@
+Addition: Each person should have no more than one ORCID iD. See issue #6662 on how to deal with multiple ORCID iDs per person.
+
 # Consolidated version (2025-06-20)
 
 ## Introduction
