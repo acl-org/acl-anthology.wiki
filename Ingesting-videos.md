@@ -19,9 +19,9 @@ The TSV file should have the following format.
 
 We currently permit linking to [Slideslive](slideslive.com), Vimeo (vimeo.com), or Youtube (YouTube.com).
 
-Please note that at the moment (June 2021), we are unable to display videos for plenary talks or other recordings that are not associated with a paper.
+Please note that at the moment (January 2026), we are not yet able to display videos for plenary talks or other recordings that are not associated with a paper.
 You can submit these videos for private internal archival, and we will display them at some later point.
-We have [plans in the works](https://github.com/acl-org/acl-anthology/pull/918) to add this feature, and hope to have it finished by the end of 2021.
+We have [plans in the works](https://github.com/acl-org/acl-anthology/pull/5612) to add this feature, and it is part of our roadmap for 2026.
 
 #### Tarball
 
