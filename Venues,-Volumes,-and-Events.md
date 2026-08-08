@@ -1,3 +1,12 @@
+## Overview
+
+- A **volume** is a grouping of papers published as a unit in a particular year, with a title and editors. The papers may be conference/workshop papers or journal articles. A conference may publish its proceedings across several volumes (e.g., long papers, short papers, industry track, demo track, tutorial abstracts, student research workshop). All metadata for a volume and its papers is stored as XML.
+- A **venue** is a name of a journal, conference, or workshop abstracted away from the occurrence (a venue may recur over multiple iterations). The list of venues is declared in venues.json. In the XML, venues label volumes. Each volume belongs to at least one venue—possibly multiple, as when two conferences or workshops share a joint proceedings. Workshops should list the special "WS" venue in addition to the more specific venue. A workshop colocated with a main conference generally should NOT list the main conference venue. Findings is considered a distinct venue from ACL, EMNLP, etc.
+- A **collection** is a grouping of volumes stored together in an XML file with a common base ID (e.g., `2026.acl` or `P96`). The collection ID usually derives from the venue name (note that old-style `W` encompassed workshops generally).
+- An **event** is a grouping of proceedings volumes that happened in a common time and place. (Journals do not have events.) Event IDs are denoted with a hyphen: `acl-2026`. By default, an event is generated as a combination of each venue ID and year. A collection XML file may specify information about colocated volumes from another collection that should be included under the same event. This causes some volumes to be associated with multiple events, e.g. workshop volumes belonging to the event of the workshop and to the event of the overall conference. Similarly, Findings volumes belong to both the year's overall Findings event and the event for the particular associated conference.
+
+NOTE: some of the details below need to be updated. For example, we have transitioned YAML data to JSON format.
+
 ## Venues
 
 Venues in the Anthology are conferences and journals where papers are published. Each venue has [its own venue page](https://www.aclweb.org/anthology/venues/). Examples include the following:
