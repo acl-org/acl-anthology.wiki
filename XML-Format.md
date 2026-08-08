@@ -14,12 +14,16 @@ Each `<paper>` element has several child elements:
 
 # Text Fields
 
-Text fields (`<title>`, `<author>`, etc.) are written in Unicode (UTF-8). The following elements are currently allowed for formatting:
+Text fields (`<title>`, `<author>`, etc.) are written in Unicode (UTF-8). The following inline elements are currently allowed for formatting:
 
 - `<tex-math>`: math formulas, coded using TeX (equivalent to TeX `$...$`). For example: `An <tex-math>O(n^3)</tex-math> Algorithm for Parsing Context-Free Grammars`.
 - `<url>`: a URL, displayed in <tt>typewriter font</tt> and hyperlinked
+- `<a href="...">`: hyperlinked text
 - `<i>`: <i>italics</i>
 - `<b>`: <b>boldface</b>
+- `<u>`: <u>underline</u>
+- `<tt>`: <tt>typewriter text</tt>
+- `<sc>`: small caps
 
 Below are additional guidelines for specific fields.
 
@@ -44,6 +48,16 @@ The name should generally appear in the XML the same way that it does on the ori
 - Names abbreviated to initials may be expanded to full names if it's known that this is one of the author's preferred way of writing their name. There are many reasons why an author might prefer an initial, so if there's any doubt, the XML should preserve the spelling on the original paper.
 
 The Anthology also needs to know what individual a name refers to. Please see the page on [[Name Variants]].
+
+## Abstract
+
+The abstract, if present, may contain inline formatting as well as paragraph breaks:
+
+- `<par/>` indicates a break between paragraphs
+
+Line breaks (HTML `<br/>`), lists (`<ul>`, `<ol>`), and text color are not currently supported. They are extremely rare in abstracts. (Lists mainly occur in tutorial abstracts for which there is no accompanying paper.)
+
+It is not recommended to include raw newlines in the abstract (these may be prohibited in the future).
 
 # Link fields
 
