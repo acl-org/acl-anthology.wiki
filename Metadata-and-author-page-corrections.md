@@ -40,7 +40,10 @@ These issues should be manually reviewed by checking/editing to ensure that:
 
 In addition, click through to the author page and perform sanity checks on the papers:
 
-- Do they really all belong to the same author? (Usually institutions are a good cue; sometimes coauthors as well.) If it is a very prolific author I wouldn't necessarily look at every single paper, but look at some newer and older papers.
+- Do they really all belong to the same author?
+   * Usually institutions are a good cue; sometimes coauthors as well.
+   * If it is a very prolific author I wouldn't necessarily look at every single paper, but look at some newer and older papers.
+   * Sometimes the issue creator assumes you can disambiguate them from others by affiliations. Ask for clarification if the name looks ambiguous and they haven't specified which papers are theirs.
 - Do the papers have a correct author list? Opening up the Fix data dialog is a good way to preview and check that the author list matches the PDF.
    * Open up a metadata issue if there are any errors with a paper.
    * If a metadata issue corrects something about the author in question, link it as a child of the author page issue. (Right sidebar > Relationships > Add parent)
