@@ -6,6 +6,7 @@ Administrative documentation:
 * [Adding DOIs](https://github.com/acl-org/acl-anthology/wiki/Adding-DOIs)
 * [Ingestion](https://github.com/acl-org/acl-anthology/wiki/Ingestion-Checklist)
 * [Corrections and attachments](https://github.com/acl-org/acl-anthology/wiki/Processing-attachments-and-corrections)
+* [Metadata and author page corrections](https://github.com/acl-org/acl-anthology/wiki/Metadata-and-author-page-corrections) (2026)
 * [Ingesting video links](https://github.com/acl-org/acl-anthology/wiki/Ingesting-videos)
 
 Information for conference organizers:
