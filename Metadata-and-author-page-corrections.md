@@ -53,7 +53,7 @@ If the author page issue is complete, label it as __approved__.
 The script [bulk_process_simple_verifications.py](https://github.com/acl-org/acl-anthology/blob/master/bin/correct/bulk_process_simple_verifications.py) will loop over the approved simple verification issues and create a commit for each.
    * If an issue title does not end in "/unverified", the ORCID URL is not in the correct format, or the checkboxes do not identify it as a simple issue, it will be skipped.
 
-Push the branch with commits (not master) to GitHub and open a PR for it. You can combine metadata and author requests in the same PR.
+Push the branch with commits (not master) to GitHub and open a PR for it. You can combine metadata and author commits in the same PR.
 
 In the PR, request a review from @nschneid or @mjpost.
 
