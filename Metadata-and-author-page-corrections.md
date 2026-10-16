@@ -60,4 +60,11 @@ In the PR, request a review from @nschneid or @mjpost.
 
 ### Other author page issues
 
-TODO
+Non-simple issues should be assigned to @nschneid, who will subsequently assign one or more of the labels:
+
+- `meta:dnm` (disable name matching for a verified author: only keep explicitly linked papers on their page and move others to an unverified page)
+- `meta:move` (move specific papers to a currently verified author page)
+- `meta:merge` (multiple author pages have papers that should all be consolidated under a single author, who is already verified)
+- `meta:vermove` (verify the author and assign specific papers to their page)
+- `meta:vermerge` (verify the author and combine with another author page)
+- `meta:canonical` (change something about names listed on the author page)
