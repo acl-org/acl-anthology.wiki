@@ -3,9 +3,57 @@ This page describes how to respond to issues that request changes to (a) metadat
 Metadata corrections
 --------------------
 
-A metadata correction is requested by opening an issue—one issue per paper—using the "Fix data" button to launch the dialog that fills in an issue template with JSON data.
+A metadata correction is requested by opening an issue—one issue per paper—using the "Fix data" button to launch the dialog that fills in an issue template with JSON data. Metadata corrections then follow [this issue template](https://github.com/acl-org/acl-anthology/blob/master/.github/ISSUE_TEMPLATE/99-bulk-metadata-correction.yml).
 
-...
+Corrections may be requested for the following three items: `title`, `author`, and `abstract`. In each case, they are reviewed manually. We have a hard rule that all approved metadata corrections must reflect the same information as the PDF found in the anthology. If the requested changes diverge from the PDF, the requester will be asked to submit a [PDF correction](https://aclanthology.org/info/corrections/#pdf-corrections) to be completed before approval of the new metadata. In such a case, the issue should be labeled as **waiting**. In cases where the reviewer of the correction believes the intent of an author requesting a correction is unclear, they should leave a comment asking for clarification and label the issue as **waiting**.
+
+### Title corrections
+
+Title corrections are generally quite simple. There are only a few things we check for:
+
+- Wording
+- Spelling
+- Fixed-case words (e.g., LLM)
+
+After ensuring the title appears the same as in the PDF, it can be labeled **approved**.
+
+
+### Author corrections
+
+Author corrections can either take the form of a correction to the appearance of some name(s) or the ordering of the names. As usual, we do our best to ensure that the correction is accurately reflecting the PDF. The items we check for are:
+
+- All names in the PDF appear in the metadata
+- All names are spelled correctly (including diacritics)
+- Forenames and surnames are separated properly
+- Single-name author names fall in the `last` field
+- Names are ordered in the same manner as the PDF
+
+To fix these items, the reviewer should edit the `first`, `last`, and `authors_new` fields. The `id` field can generally be ignored as it is reflecting a temporary id that will be automatically matched to the new setting of the name later on.
+
+In the case that the requester has missed some corrections, they should be added manually to conform with the appearance of the PDF. Once the metadata is set to match the PDF, the issue should be labeled **approved**.
+
+We also occasionally get authors who request author page corrections through comments on their created issue. We direct those people to our [written instructions](https://aclanthology.org/info/author-pages/) and follow the process outlined in the section below.
+
+
+### Abstract corrections
+
+These are generally the most time-consuming changes to review as we need to check both the text and the formatting. To ensure the text matches the PDF, we check the difference between the requested text and the text in the PDF (e.g., using [Diffchecker](https://www.diffchecker.com/)). We then verify side-by-side that any formatting found in the PDF that our system allows for is represented in the metadata correction. These include:
+
+- LaTeX `<tex-math>...</tex-math>`
+- Bold `<b>...</b>`
+- Italics: `<i>...</i>`
+- Underline: `<u>...</u>`
+- Small caps: `<sc>...</sc>`
+- Typewriter text: `<tt>...</tt>`
+- Paragraph breaks: `<par/>`
+
+We also allow abstracts to contain:
+
+- URLs: `<url>...</url>`
+- Hyperlinks: `<a href=...>`
+
+For these, we generally follow the requested correction. If the correction request does not include the URL or hyperlink, we respect that omission as it's usually coming from an author of the paper, and they might have reasons for not wanting the inclusion of a link (e.g., avoiding naïve scraping). In cases where the request is not coming from the author, we default to matching the PDF exactly. Once the abstract metadata is set to match the PDF, the issue should be labeled **approved**.
+
 
 Author page corrections
 -----------------------
