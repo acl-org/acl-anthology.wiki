@@ -1,4 +1,7 @@
-This page describes how to respond to issues that request changes to (a) metadata for a paper/volume or (b) one or more author pages. Processes for ingesting new data, updating PDFs/attachments, and creating DOIs are described elsewhere.
+This page describes how to respond to issues that request changes to (a) metadata for a paper/volume or (b) one or more author pages. 
+Scripts to support these tasks live in [bin/correct](https://github.com/acl-org/acl-anthology/tree/master/bin/correct).
+
+_Processes for ingesting new data, updating PDFs/attachments, and creating DOIs are described elsewhere._
 
 Metadata corrections
 --------------------
