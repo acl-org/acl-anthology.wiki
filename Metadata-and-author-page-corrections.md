@@ -122,6 +122,8 @@ Non-simple issues should be assigned to @nschneid, who will subsequently assign 
 
 Currently, we do not scrape non-simple issues; we manually run scripts as necessary to address each issue. The main script is `bin/correct/verify_author.py`, which takes an ORCID and maps it to a set of papers (indicated by one or more existing author IDs, or a list of paper IDs), updating the people database as necessary (e.g. to create a new person or merge multiple persons). Other scripts assist with rarer scenarios encountered in this process, like the need to change an existing verified author ID, or to unlink an explicit author ID from a paper.
 
+The issue will be labeled __approved__ when its contents have been confirmed and __pending__ once implemented in a branch/PR.
+
 ### Auto-verification from OpenReview
 
 For recent OpenReview-based proceedings (reliably from 2025, and for a subset of venues in 2022–2024), we have author profile IDs in the XML. `bin/correct/refresh_or_orcids.py` queries openreview.org to look for ORCID links for any of these authors who do not already have an ORCID in our database. (Currently this is >20k authors.) Once the author adds an ORCID link to their OpenReview profile, we can therefore automatically create a verified person and link it explicitly to papers from many recent venues.
