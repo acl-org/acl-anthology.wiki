@@ -124,7 +124,7 @@ Currently, we do not scrape non-simple issues; we manually run scripts as necess
 
 ### Auto-verification from OpenReview
 
-For recent OpenReview-based proceedings (reliably from 2025, and for a subset of venues in 2022–2024), we have author profile IDs in the XML. `bin/correct/refresh_or_orcids.py` queries openreview.org to look for ORCID links for any of these authors who do not have an ORCID in our database. (Currently this is >20k authors.) Once the author adds an ORCID link to their OpenReview profile, we can therefore automatically create a verified person and link it explicitly to papers from many recent venues.
+For recent OpenReview-based proceedings (reliably from 2025, and for a subset of venues in 2022–2024), we have author profile IDs in the XML. `bin/correct/refresh_or_orcids.py` queries openreview.org to look for ORCID links for any of these authors who do not already have an ORCID in our database. (Currently this is >20k authors.) Once the author adds an ORCID link to their OpenReview profile, we can therefore automatically create a verified person and link it explicitly to papers from many recent venues.
 
 Notes about the script:
 
