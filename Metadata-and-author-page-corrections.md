@@ -31,7 +31,7 @@ Author corrections can either take the form of a correction to the appearance of
 - Single-name author names fall in the `last` field
 - Names are ordered in the same manner as the PDF
 
-To fix these items, the reviewer should edit the `first`, `last`, and `authors_new` fields. The `id` field can generally be ignored as it is reflecting a temporary id that will be automatically matched to the new setting of the name later on.
+To fix these items, the reviewer should edit the `first`, `last`, and `authors_new` fields. The `id` field should not be modified: it indicates the _current_ ID so that the script can align entries between the old and new author lists.
 
 In the case that the requester has missed some corrections, they should be added manually to conform with the appearance of the PDF. Once the metadata is set to match the PDF, the issue should be labeled **approved**.
 
