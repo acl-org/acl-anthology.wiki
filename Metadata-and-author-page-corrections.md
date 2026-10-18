@@ -119,3 +119,21 @@ Non-simple issues should be assigned to @nschneid, who will subsequently assign 
 - `meta:vermove` (verify the author and assign specific papers to their page)
 - `meta:vermerge` (verify the author and combine with another author page)
 - `meta:canonical` (change something about names listed on the author page)
+
+Currently, we do not scrape non-simple issues; we manually run scripts as necessary to address each issue. The main script is `bin/correct/verify_author.py`, which takes an ORCID and maps it to a set of papers (indicated by one or more existing author IDs, or a list of paper IDs), updating the people database as necessary (e.g. to create a new person or merge multiple persons). Other scripts assist with rarer scenarios encountered in this process, like the need to change an existing verified author ID, or to unlink an explicit author ID from a paper.
+
+### Auto-verification from OpenReview
+
+For recent OpenReview-based proceedings (reliably from 2025, and for a subset of venues in 2022–2024), we have author profile IDs in the XML. `bin/correct/refresh_or_orcids.py` queries openreview.org to look for ORCID links for any of these authors who do not have an ORCID in our database. (Currently this is >20k authors.) Once the author adds an ORCID link to their OpenReview profile, we can therefore automatically create a verified person and link it explicitly to papers from many recent venues.
+
+Notes about the script:
+
+- Each run will create up to 500 new person entries. This means that large imports will be batched. Once data from the last batch is correct, rerun for the next batch.
+- Take care to review warnings/errors logged by the script. These include
+   * New ORCID-verified persons that resemble legacy-verified persons but cannot be positively linked with OpenReview data (can be merged with `verify_author.py`)
+   * Conflicts when a current verified author includes explicit papers from distinct OpenReview profiles with conflicting ORCIDs (usually this means disambiguation is necessary)
+   * Automatic merges of an existing legacy-verified author and an existing ORCID-verified author who share an OpenReview ID.
+
+Currently the script finds 10 invalid ORCID links in OpenReview, which we simply ignore.
+
+Note that the script that queries openreview.org obtains ORCIDs only; it does not consult institutional or publication metadata in OpenReview profiles.
