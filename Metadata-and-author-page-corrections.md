@@ -87,7 +87,7 @@ These issues should be manually reviewed by checking/editing to ensure that:
    * Note that we are looking for the PhD institution (or highest degree below that if the author is not yet in a PhD program). Some authors (e.g., faculty) provide their _current_ institution by mistake.
 - Correction type checkboxes: Only "Verification" is checked.
 - OpenReview profile URL is provided unless the author really doesn't have such a profile. Check a few URLs based on the name (<https://openreview.net/profile?id=~Joe_Schmoe1>, <https://openreview.net/profile?id=~Joe_Schmoe2>, ...) to confirm that the profile really does not exist.
-   * Check that the ORCID URL is linked from the OpenReview profile. If this is missing, leave a comment in the issue asking for it (but don't wait to approve the request).
+   * Check that the ORCID URL is linked from the OpenReview profile. If this is missing, leave a comment in the issue asking for it (but don't wait to approve the request). If present, it should match the ORCID in the issue.
 
 In addition, click through to the author page and perform sanity checks on the papers:
 
